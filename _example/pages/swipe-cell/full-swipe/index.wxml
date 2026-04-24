@@ -1,0 +1,40 @@
+<!-- 数组 · 单操作项 -->
+<t-swipe-cell
+  class="full-swipe-cell"
+  full-swipe
+  left="{{singleAction}}"
+  right="{{singleAction}}"
+  bind:click="onActionClick"
+>
+  <t-cell title="左右滑到底删除" note="数组 · 单操作项" bordered="{{false}}" />
+</t-swipe-cell>
+
+<!-- 数组 · 多操作项 -->
+<t-swipe-cell
+  class="full-swipe-cell"
+  full-swipe
+  left="{{multiActions}}"
+  right="{{multiActions}}"
+  style="margin-top: 32rpx"
+  bind:click="onActionClick"
+>
+  <t-cell title="左右滑到底删除（最外侧项）" note="数组 · 多操作项" bordered="{{false}}" />
+</t-swipe-cell>
+
+<!-- 插槽 · 单操作项 -->
+<t-swipe-cell class="full-swipe-cell" full-swipe style="margin-top: 32rpx" bind:click="onSlotFullSwipe">
+  <t-cell title="左右滑到底删除" note="插槽 · 单操作项" bordered="{{false}}" />
+  <view slot="left" class="btn delete-btn slot-pin slot-pin--end" data-action="删除" bind:tap="onSlotTap">删除</view>
+  <view slot="right" class="btn delete-btn slot-pin slot-pin--start" data-action="删除" bind:tap="onSlotTap">删除</view>
+</t-swipe-cell>
+
+<!-- 插槽 · 多操作项 -->
+<t-swipe-cell class="full-swipe-cell" full-swipe style="margin-top: 32rpx" bind:click="onSlotFullSwipe">
+  <t-cell title="左右滑到底删除（最外侧项）" note="插槽 · 多操作项" bordered="{{false}}" />
+  <view slot="left" class="btn favor-btn" data-action="收藏" bind:tap="onSlotTap">收藏</view>
+  <view slot="left" class="btn edit-btn" data-action="编辑" bind:tap="onSlotTap">编辑</view>
+  <view slot="left" class="btn delete-btn slot-pin slot-pin--end" data-action="删除" bind:tap="onSlotTap">删除</view>
+  <view slot="right" class="btn favor-btn" data-action="收藏" bind:tap="onSlotTap">收藏</view>
+  <view slot="right" class="btn edit-btn" data-action="编辑" bind:tap="onSlotTap">编辑</view>
+  <view slot="right" class="btn delete-btn slot-pin slot-pin--start" data-action="删除" bind:tap="onSlotTap">删除</view>
+</t-swipe-cell>

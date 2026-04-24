@@ -1,0 +1,33 @@
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 0 32rpx;
+  color: #fff;
+}
+
+.delete-btn {
+  background-color: var(--td-error-color, #e34d59);
+}
+
+.edit-btn {
+  background-color: #ed7b2f;
+}
+
+.favor-btn {
+  background-color: var(--td-brand-color, #0052d9);
+}
+
+/* 插槽写法：组件逻辑层无法触达插槽节点，拉伸时由使用方给最外侧操作项补齐占位 */
+.slot-pin {
+  flex: 1 1 auto;
+}
+
+.slot-pin--start {
+  justify-content: flex-start;
+}
+
+.slot-pin--end {
+  justify-content: flex-end;
+}

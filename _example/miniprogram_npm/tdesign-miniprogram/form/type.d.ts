@@ -1,9 +1,13 @@
-import { IsEmailOptions } from 'validator/es/lib/isEmail';
-import { IsURLOptions } from 'validator/es/lib/isURL';
+import type { IsEmailOptions } from 'validator/es/lib/isEmail';
+import type { IsURLOptions } from 'validator/es/lib/isURL';
 export interface TdFormProps<FormData extends Data = Data> {
     colon?: {
         type: BooleanConstructor;
         value?: boolean;
+    };
+    contentAlign?: {
+        type: StringConstructor;
+        value?: 'left' | 'center' | 'right';
     };
     data?: {
         type: ObjectConstructor;

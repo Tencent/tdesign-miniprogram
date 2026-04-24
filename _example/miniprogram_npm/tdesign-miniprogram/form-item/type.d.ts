@@ -1,8 +1,12 @@
-import { FormRule } from '../form/index';
+import type { FormRule } from '../form/index';
 export interface TdFormItemProps {
     arrow?: {
         type: BooleanConstructor;
         value?: boolean;
+    };
+    contentAlign?: {
+        type: StringConstructor;
+        value?: 'left' | 'center' | 'right';
     };
     help?: {
         type: StringConstructor;

@@ -3,6 +3,10 @@ export interface TdSwipeCellProps {
         type: BooleanConstructor;
         value?: boolean;
     };
+    fullSwipe?: {
+        type: BooleanConstructor;
+        value?: boolean;
+    };
     left?: {
         type: ArrayConstructor;
         value?: Array<SwipeActionItem>;
