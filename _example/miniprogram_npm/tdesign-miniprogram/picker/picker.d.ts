@@ -15,10 +15,10 @@ export default class Picker extends SuperComponent {
         prefix: string;
         classPrefix: string;
         defaultPopUpProps: {};
-        defaultPopUpzIndex: number;
         indicatorTop: number;
     };
     methods: {
+        flushWheel(activeChild?: any): void;
         updateChildren(): void;
         getSelectedValue(): any[];
         getColumnIndexes(): any;

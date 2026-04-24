@@ -1,4 +1,4 @@
-import { OverlayProps } from '../overlay/index';
+import type { OverlayProps } from '../overlay/index';
 export interface TdPopupProps {
     closeBtn?: {
         type: BooleanConstructor;
@@ -15,6 +15,10 @@ export interface TdPopupProps {
     duration?: {
         type: NumberConstructor;
         value?: number;
+    };
+    maxWidth?: {
+        type: null;
+        value?: string | number;
     };
     overlayProps?: {
         type: ObjectConstructor;

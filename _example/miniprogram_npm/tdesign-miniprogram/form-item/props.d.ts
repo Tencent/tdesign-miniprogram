@@ -1,3 +1,3 @@
-import { TdFormItemProps } from './type';
+import type { TdFormItemProps } from './type';
 declare const props: TdFormItemProps;
 export default props;
