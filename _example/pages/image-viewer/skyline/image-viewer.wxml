@@ -1,5 +1,5 @@
 <view class="skyline">
-  <t-navbar class="demo-navbar" title="ImageViewer" leftArrow />
+  <t-navbar class="demo-navbar" title="ImageViewer" leftArrow placeholder />
   <scroll-view scroll-y type="list" class="scroll-view">
     <view class="demo">
       <view class="demo-title">ImageViewer 图片预览</view>

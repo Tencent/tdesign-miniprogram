@@ -5,7 +5,6 @@
   arrow
   data-mode="date"
   bindtap="showPicker"
-  class="test"
   t-class="panel-item"
 />
 

@@ -38,6 +38,10 @@ export default class QRCode extends SuperComponent {
             value: number;
         };
     };
+    data: {
+        prefix: string;
+        classPrefix: string;
+    };
     lifetimes: {
         ready(): void;
     };

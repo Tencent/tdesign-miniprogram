@@ -1,4 +1,4 @@
-<t-navbar class="demo-navbar" title="ChatSender" leftArrow placeholder zIndex="{{99}}" />
+<t-navbar class="demo-navbar" title="ChatSender" leftArrow placeholder zIndex="{{999}}" />
 <view class="demo">
   <t-demo-header
     title="ChatSender 对话输入"
@@ -16,5 +16,8 @@
   </t-demo>
   <t-demo desc="文件引用">
     <file-citation />
+  </t-demo>
+  <t-demo desc="语音输入">
+    <record />
   </t-demo>
 </view>

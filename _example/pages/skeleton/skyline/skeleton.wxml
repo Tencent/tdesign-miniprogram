@@ -1,5 +1,5 @@
 <view class="skyline">
-  <t-navbar class="demo-navbar" title="Skeleton" leftArrow />
+  <t-navbar class="demo-navbar" title="Skeleton" leftArrow placeholder />
   <scroll-view scroll-y type="list" class="scroll-view">
     <view class="demo">
       <view class="demo-title">Skeleton 骨架屏</view>

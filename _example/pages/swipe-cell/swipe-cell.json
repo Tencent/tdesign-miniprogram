@@ -4,6 +4,7 @@
     "left": "./left",
     "right": "./right",
     "double": "./double",
-    "iconDemo": "./icon"
+    "iconDemo": "./icon",
+    "full-swipe": "./full-swipe"
   }
 }

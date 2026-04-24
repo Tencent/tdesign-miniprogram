@@ -1,5 +1,14 @@
+/// <reference types="miniprogram-api-typings" />
 import { SuperComponent, RelationsOptions, ComponentsOptionsType } from '../common/src/index';
 import { PickerItemOption } from './type';
+declare type PickerWheelEvent = WechatMiniprogram.BaseEvent & {
+    detail: {
+        deltaX: number;
+        deltaY: number;
+        deltaZ: number;
+        deltaMode?: number;
+    };
+};
 export default class PickerItem extends SuperComponent {
     relations: RelationsOptions;
     options: ComponentsOptionsType;
@@ -45,10 +54,14 @@ export default class PickerItem extends SuperComponent {
         detached(): void;
     };
     methods: {
+        resetWheel(): void;
+        flushWheel(): void;
+        onWheel(event: PickerWheelEvent): void;
         onClickItem(event: WechatMiniprogram.TouchEvent): void;
         onTouchStart(event: any): void;
         onTouchMove(event: any): void;
         onTouchEnd(event: any): void;
+        scrollToIndex(index: number, isFastScroll?: boolean): void;
         formatOption(options: PickerItemOption[], columnIndex: number, format: any): any[];
         updateSelected(index: number, trigger: boolean): void;
         update(): void;
@@ -65,3 +78,4 @@ export default class PickerItem extends SuperComponent {
         };
     };
 }
+export {};

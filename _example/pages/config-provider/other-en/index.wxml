@@ -18,16 +18,7 @@
   <t-cell arrow title="Single select date" note="{{_this.formatTimestamp(value)}}" bind:tap="handleCalendar" />
 
   <!-- date-time-picker -->
-  <t-cell
-    title="Select time"
-    hover
-    note="{{dateText || 'YY-MM-DD'}}"
-    arrow
-    data-mode="date"
-    bindtap="showPicker"
-    class="test"
-    t-class="panel-item"
-  />
+  <t-cell title="Select time" hover note="{{dateText || 'YY-MM-DD'}}" arrow data-mode="date" bindtap="showPicker" />
 
   <t-date-time-picker
     auto-close
@@ -44,4 +35,27 @@
     bindcancel="hidePicker"
     bindclose="handleClose"
   />
+
+  <!-- comment -->
+  <view class="comment-demo">
+    <t-comment
+      avatar="{{commentAvatar}}"
+      author="Name1"
+      content="This is a comment content."
+      datetime="Today 16:38"
+      folds="{{commentFold}}"
+      bind:folds="handleUpdateFold"
+    >
+      <view slot="reply">
+        <view wx:for="{{visibleReplies}}" wx:key="author">
+          <t-comment
+            avatar="{{item.avatar}}"
+            author="{{item.author}}"
+            content="{{item.content}}"
+            datetime="{{item.datetime}}"
+          />
+        </view>
+      </view>
+    </t-comment>
+  </view>
 </t-config-provider>

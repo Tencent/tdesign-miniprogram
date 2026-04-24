@@ -17,4 +17,7 @@
   <t-demo desc="带图标的滑动操作">
     <iconDemo />
   </t-demo>
+  <t-demo desc="滑动到底自动执行操作">
+    <full-swipe />
+  </t-demo>
 </view>

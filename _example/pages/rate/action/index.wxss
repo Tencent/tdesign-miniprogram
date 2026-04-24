@@ -9,9 +9,3 @@
   margin-top: 32rpx;
   margin-bottom: 32rpx;
 }
-
-.demo-rate__transparent {
-  background-color: transparent;
-  padding-left: 32rpx;
-  border: 0;
-}

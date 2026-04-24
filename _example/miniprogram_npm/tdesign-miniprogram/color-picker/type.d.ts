@@ -1,18 +1,10 @@
-import { PopupProps } from '../popup/index';
+import type { PopupProps } from '../popup/index';
 export interface TdColorPickerProps {
     autoClose?: {
         type: BooleanConstructor;
         value?: boolean;
     };
-    colorModes?: {
-        type: null;
-        value?: colorModesEnum | colorModesEnum[];
-    };
     enableAlpha?: {
-        type: BooleanConstructor;
-        value?: boolean;
-    };
-    enableMultipleGradient?: {
         type: BooleanConstructor;
         value?: boolean;
     };
@@ -53,5 +45,4 @@ export interface TdColorPickerProps {
         value?: boolean;
     };
 }
-export declare type colorModesEnum = 'monochrome' | 'linear-gradient';
 export declare type TypeEnum = 'base' | 'multiple';
