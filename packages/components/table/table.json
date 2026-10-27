@@ -3,6 +3,7 @@
   "styleIsolation": "apply-shared",
   "usingComponents": {
     "t-loading": "../loading/loading",
-    "t-popup": "../popup/popup"
+    "t-popup": "../popup/popup",
+    "t-icon": "../icon/icon"
   }
 }
