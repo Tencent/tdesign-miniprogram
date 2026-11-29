@@ -88,8 +88,8 @@ export default {
         ]);
       },
       popupClasses() {
-        const { classPrefix, placement, maxWidth, transitionClass, tClass } = this;
-        return `${tools.cls(classPrefix, [placement, ['with-max-width', popup.hasMaxWidth(placement, maxWidth)]])} ${transitionClass} ${tClass}`;
+        const { classPrefix, placement, transitionClass, tClass } = this;
+        return `${tools.cls(classPrefix, [placement])} ${transitionClass} ${tClass}`;
       },
       innerPreventScrollThrough() {
         const { preventScrollThrough, overlayProps } = this;

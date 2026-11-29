@@ -1,9 +1,3 @@
-function hasMaxWidth(placement, maxWidth) {
-  return (
-    (placement === 'top' || placement === 'bottom') && maxWidth !== null && maxWidth !== undefined && maxWidth !== ''
-  );
-}
-
 function getPopupStyles(zIndex, distanceTop, placement, duration, maxWidth) {
   var zIndexStyle = zIndex ? 'z-index:' + zIndex + ';' : '';
   if ((placement === 'top' || placement === 'left' || placement === 'right') && distanceTop) {
@@ -12,7 +6,12 @@ function getPopupStyles(zIndex, distanceTop, placement, duration, maxWidth) {
   if (duration) {
     zIndexStyle = zIndexStyle + '--td-popup-transition:all ' + duration + 'ms ease;';
   }
-  if (hasMaxWidth(placement, maxWidth)) {
+  if (
+    (placement === 'top' || placement === 'bottom') &&
+    maxWidth !== null &&
+    maxWidth !== undefined &&
+    maxWidth !== ''
+  ) {
     zIndexStyle = zIndexStyle + 'max-width:' + (typeof maxWidth === 'number' ? maxWidth + 'px' : maxWidth) + ';';
   }
   return zIndexStyle;
@@ -25,7 +24,6 @@ function onContentTouchMove(e) {
 }
 
 module.exports = {
-  hasMaxWidth: hasMaxWidth,
   getPopupStyles: getPopupStyles,
   onContentTouchMove: onContentTouchMove,
 };
