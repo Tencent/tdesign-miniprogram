@@ -1,5 +1,10 @@
 import path from 'path';
 import simulate from 'miniprogram-simulate';
+import * as Util from '../../common/utils';
+import * as Wechat from '../../common/wechat';
+
+const mockGetRect = jest.spyOn(Util, 'getRect');
+const mockGetObserver = jest.spyOn(Wechat, 'getObserver');
 
 describe('pull-down-refresh', () => {
   const pullDownRefresh = load(path.resolve(__dirname, `../pull-down-refresh`), 't-pull-down-refresh');
@@ -169,6 +174,52 @@ describe('pull-down-refresh', () => {
       await simulate.sleep(300);
       expect(handleChange).toHaveBeenCalledTimes(1);
 
+      comp.detach();
+    });
+  });
+
+  describe('distanceTop fallback', () => {
+    afterEach(() => {
+      mockGetRect.mockReset();
+      mockGetObserver.mockReset();
+    });
+
+    it('keeps distanceTop 0 when rect.top and observer top are undefined', async () => {
+      mockGetRect.mockResolvedValue({ top: undefined });
+      mockGetObserver.mockResolvedValue({ intersectionRatio: 1, boundingClientRect: { top: undefined } });
+
+      const id = simulate.load({
+        template: `<t-pull-down-refresh id="t-pull-down-refresh" />`,
+        usingComponents: {
+          't-pull-down-refresh': pullDownRefresh,
+        },
+      });
+      const comp = simulate.render(id);
+      comp.attach(document.createElement('parent-wrapper'));
+      await simulate.sleep();
+
+      const $comp = comp.querySelector('#t-pull-down-refresh');
+      const $scrollView = $comp.querySelector('.t-pull-down-refresh');
+      expect($scrollView.dom.getAttribute('style')).toContain('calc(100vh - 0px)');
+      comp.detach();
+    });
+
+    it('uses rect.top when it is a valid number', async () => {
+      mockGetRect.mockResolvedValue({ top: 120 });
+
+      const id = simulate.load({
+        template: `<t-pull-down-refresh id="t-pull-down-refresh" />`,
+        usingComponents: {
+          't-pull-down-refresh': pullDownRefresh,
+        },
+      });
+      const comp = simulate.render(id);
+      comp.attach(document.createElement('parent-wrapper'));
+      await simulate.sleep();
+
+      const $comp = comp.querySelector('#t-pull-down-refresh');
+      const $scrollView = $comp.querySelector('.t-pull-down-refresh');
+      expect($scrollView.dom.getAttribute('style')).toContain('calc(100vh - 120px)');
       comp.detach();
     });
   });
