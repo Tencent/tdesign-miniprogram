@@ -1,7 +1,7 @@
 <template>
   <view :style="'' + tools._style([customStyle])" :class="[classPrefix, tClass]">
     <view
-      :class="[tools.cls(classPrefix + '__inner', [['active', innerActive]])]"
+      :class="[tools.cls(classPrefix + '__inner', [['long-press', innerActive]])]"
       @longpress="handleLongPress"
       @touchend="handlePressEnd"
       @touchcancel="handlePressEnd"
@@ -60,7 +60,7 @@
                   <t-icon
                     v-if="action.iconData"
                     :custom-style="action.iconData.style || ''"
-                    :t-class="action.iconData.tClass || ''"
+                    :t-class="action.iconData.tClass || classPrefix + '__actions-item-icon'"
                     :prefix="action.iconData.prefix || ''"
                     :name="action.iconData.name || ''"
                     :size="action.iconData.size || ''"
@@ -150,6 +150,7 @@ export default {
         event: 'folds',
       },
     ],
+    emits: ['long-press'],
     mixins: [usingConfig({ componentName })],
     props: {
       ...props,
@@ -287,8 +288,9 @@ export default {
     },
     // #endif
     methods: {
-      handleLongPress() {
+      handleLongPress(e) {
         this.innerActive = true;
+        this.$emit('long-press', { e });
       },
       handlePressEnd() {
         if (this.innerActive) {

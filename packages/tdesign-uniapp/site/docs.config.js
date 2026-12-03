@@ -467,6 +467,7 @@ export const docs = [
         meta: { docType: 'data' },
         path: '/uniapp/components/comment',
         component: () => import('@/comment/README.md'),
+        componentEn: () => import('@/comment/README.en-US.md'),
       },
       {
         title: 'Empty 空状态',
