@@ -170,6 +170,11 @@
       "import": "./dist/color-picker/color-picker.vue",
       "default": "./dist/color-picker/color-picker.vue"
     },
+    "./comment/comment.vue": {
+      "types": "./dist/types/comment.d.ts",
+      "import": "./dist/comment/comment.vue",
+      "default": "./dist/comment/comment.vue"
+    },
     "./config-provider/config-provider.vue": {
       "types": "./dist/types/config-provider.d.ts",
       "import": "./dist/config-provider/config-provider.vue",
