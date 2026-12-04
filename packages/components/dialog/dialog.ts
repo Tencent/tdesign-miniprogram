@@ -65,9 +65,11 @@ export default class Dialog extends SuperComponent {
           base.theme = 'light';
         }
 
-        if (typeof btn === 'string') {
+        if (!btn) {
+          rect[`_${key}`] = null;
+        } else if (typeof btn === 'string') {
           rect[`_${key}`] = { ...base, content: btn };
-        } else if (btn && typeof btn === 'object') {
+        } else if (typeof btn === 'object') {
           rect[`_${key}`] = { ...base, ...btn };
         } else {
           rect[`_${key}`] = null;

@@ -65,8 +65,8 @@ export default {
         ...otherOptions,
       };
       instance.setData({
-        cancelBtn: '',
         ...mergedOptions,
+        cancelBtn: '',
         visible: true,
       });
       instance._onConfirm = resolve;
