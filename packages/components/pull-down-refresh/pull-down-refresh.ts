@@ -123,20 +123,21 @@ export default class PullDownRefresh extends SuperComponent {
     updateDistanceTop() {
       const { classPrefix } = this.data;
       const update = (top: number) => {
+        const distanceTop = typeof top === 'number' && Number.isFinite(top) ? top : 0;
         this.setData({
-          distanceTop: top,
+          distanceTop,
         });
       };
 
       getRect(this, `.${classPrefix}`).then((rect) => {
-        if (rect.top) {
+        if (rect?.top) {
           update(rect.top);
           return;
         }
 
         getObserver(this, `.${classPrefix}`).then((res) => {
           if (res.intersectionRatio > 0) {
-            update(res.boundingClientRect.top);
+            update(res.boundingClientRect?.top);
           }
         });
       });
