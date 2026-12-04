@@ -6,6 +6,20 @@ import * as Util from '../../common/utils';
 describe('dialog', () => {
   const dialog = load(path.resolve(__dirname, `../dialog`), 't-dialog');
 
+  const setupDialog = async (template, data = {}) => {
+    const id = simulate.load({
+      template,
+      data,
+      usingComponents: {
+        't-dialog': dialog,
+      },
+    });
+    const comp = simulate.render(id);
+    comp.attach(document.createElement('parent-wrapper'));
+    await simulate.sleep();
+    return comp;
+  };
+
   it(`: style && customStyle`, async () => {
     const id = simulate.load({
       template: `<t-dialog class="dialog" visible style="{{style}}" customStyle="{{customStyle}}"></t-dialog>`,
@@ -250,6 +264,89 @@ describe('dialog', () => {
     return Dialog.action().catch((e) => {
       expect(e).toBeUndefined();
       mock.mockRestore();
+    });
+  });
+
+  describe('props', () => {
+    // Issue: https://github.com/Tencent/tdesign-miniprogram/issues/4738
+    it(': cancelBtn with an empty string renders no button', async () => {
+      const comp = await setupDialog(`<t-dialog id="dialog" visible confirmBtn="ok" cancelBtn="" />`);
+      const $dialog = comp.querySelector('#dialog');
+
+      expect($dialog.instance.data._cancel).toBeNull();
+      expect($dialog.instance.data._confirm.content).toBe('ok');
+      if (!VIRTUAL_HOST) {
+        expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--cancel').length).toBe(0);
+        expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--confirm').length).toBe(1);
+      }
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-miniprogram/issues/4738
+    it.each([true, 1])(': cancelBtn with invalid primitive value %p renders no button', async (cancelBtn) => {
+      const comp = await setupDialog(`<t-dialog id="dialog" visible confirmBtn="ok" cancelBtn="{{cancelBtn}}" />`, {
+        cancelBtn,
+      });
+      const $dialog = comp.querySelector('#dialog');
+
+      expect($dialog.instance.data._cancel).toBeNull();
+      expect($dialog.instance.data._confirm.content).toBe('ok');
+      if (!VIRTUAL_HOST) {
+        expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--cancel').length).toBe(0);
+        expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--confirm').length).toBe(1);
+      }
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-miniprogram/issues/4738
+    it(': cancelBtn with a string renders the labelled button', async () => {
+      const comp = await setupDialog(`<t-dialog id="dialog" visible confirmBtn="ok" cancelBtn="cancel" />`);
+      const $dialog = comp.querySelector('#dialog');
+
+      expect($dialog.instance.data._cancel.content).toBe('cancel');
+      if (!VIRTUAL_HOST) {
+        const $buttons = comp.querySelectorAll('#dialog >>> .t-dialog__button--cancel');
+        expect($buttons.length).toBe(1);
+        expect($buttons[0].dom.textContent.trim()).toBe('cancel');
+      }
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-miniprogram/issues/4738
+    it(': cancelBtn with an object renders the configured button', async () => {
+      const comp = await setupDialog(`<t-dialog id="dialog" visible confirmBtn="ok" cancelBtn="{{cancelBtn}}" />`, {
+        cancelBtn: { content: 'cancel' },
+      });
+      const $dialog = comp.querySelector('#dialog');
+
+      expect($dialog.instance.data._cancel.content).toBe('cancel');
+      if (!VIRTUAL_HOST) {
+        const $buttons = comp.querySelectorAll('#dialog >>> .t-dialog__button--cancel');
+        expect($buttons.length).toBe(1);
+        expect($buttons[0].dom.textContent.trim()).toBe('cancel');
+      }
+    });
+  });
+
+  describe('scenarios', () => {
+    // Issue: https://github.com/Tencent/tdesign-miniprogram/issues/4738
+    it(': alert hides the cancel button even when the instance declares one', async () => {
+      const comp = await setupDialog(`<t-dialog id="dialog" visible cancelBtn="cancel" />`);
+      const $dialog = comp.querySelector('#dialog');
+      const mock = jest.spyOn(Util, 'getInstance');
+      mock.mockImplementation(() => $dialog.instance);
+
+      try {
+        Dialog.alert({ confirmBtn: 'ok' });
+        await simulate.sleep();
+
+        expect($dialog.instance.data.cancelBtn).toBe('');
+        expect($dialog.instance.data._cancel).toBeNull();
+        expect($dialog.instance.data._confirm.content).toBe('ok');
+        if (!VIRTUAL_HOST) {
+          expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--cancel').length).toBe(0);
+          expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--confirm').length).toBe(1);
+        }
+      } finally {
+        mock.mockRestore();
+      }
     });
   });
 });
