@@ -713,11 +713,20 @@ export default {
           const detail = e.detail || e.target || {};
           const scrollLeft = detail.scrollLeft || 0;
           const scrollWidth = detail.scrollWidth || 0;
-          const clientWidth = detail.clientWidth || detail.offsetWidth || 0;
-          if (scrollWidth > 0 && clientWidth > 0) {
-            this.scrollableToLeft = scrollLeft > 1;
-            this.scrollableToRight = scrollWidth - scrollLeft - clientWidth > 1;
-          }
+          if (scrollWidth <= 0) return;
+
+          uni
+            .createSelectorQuery()
+            .in(this)
+            .select(`.${this.classPrefix}__content`)
+            .boundingClientRect()
+            .exec((res) => {
+              const rect = res && res[0];
+              if (rect && rect.width > 0) {
+                this.scrollableToLeft = scrollLeft > 1;
+                this.scrollableToRight = scrollWidth - scrollLeft - rect.width > 1;
+              }
+            });
         }
       },
     },

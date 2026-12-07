@@ -553,6 +553,7 @@ exports[`Table Table stripe demo works fine 1`] = `
       Array [
         Object {
           "colKey": "applicant",
+          "fixed": "left",
           "title": "标题",
         },
         Object {
@@ -568,6 +569,15 @@ exports[`Table Table stripe demo works fine 1`] = `
           "ellipsis": true,
           "title": "标题",
         },
+        Object {
+          "colKey": "operation",
+          "title": "标题",
+        },
+        Object {
+          "colKey": "more",
+          "fixed": "right",
+          "title": "标题",
+        },
       ]
     }}"
     data="{{
@@ -580,6 +590,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 1,
           "index": 1,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -590,6 +602,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 2,
           "index": 2,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -600,6 +614,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 3,
           "index": 3,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -610,6 +626,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 4,
           "index": 4,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -620,6 +638,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 5,
           "index": 5,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -630,6 +650,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 6,
           "index": 6,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -640,6 +662,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 7,
           "index": 7,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -650,6 +674,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 8,
           "index": 8,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -660,6 +686,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 9,
           "index": 9,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -670,6 +698,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 10,
           "index": 10,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -680,6 +710,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 11,
           "index": 11,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -690,6 +722,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 12,
           "index": 12,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -700,6 +734,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 13,
           "index": 13,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -710,6 +746,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 14,
           "index": 14,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -720,6 +758,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 15,
           "index": 15,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -730,6 +770,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 16,
           "index": 16,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -740,6 +782,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 17,
           "index": 17,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -750,6 +794,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 18,
           "index": 18,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -760,6 +806,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 19,
           "index": 19,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
         Object {
@@ -770,6 +818,8 @@ exports[`Table Table stripe demo works fine 1`] = `
           },
           "id": 20,
           "index": 20,
+          "more": "内容",
+          "operation": "内容",
           "status": "内容",
         },
       ]
@@ -786,6 +836,7 @@ exports[`Table Table stripe demo works fine 1`] = `
     stripe="{{true}}"
     bind:cell-click="handleCellClick"
     bind:row-click="handleRowClick"
+    bind:scroll="handleScroll"
   />
 </stripe>
 `;
