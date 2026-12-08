@@ -1,3 +1,8 @@
+// 滑动到底的触发阈值，整行宽度占比
+var DEFAULT_THRESHOLD = 0.9;
+// 回弹时长，需与 swipe-cell.ts 的 settle 定时器一致
+var DEFAULT_SETTLE_DURATION = 600;
+// 常规侧滑展开阈值
 var THRESHOLD = 0.3;
 var MIN_DISTANCE = 10;
 var owner;
@@ -77,11 +82,143 @@ var range = function (num, min, max) {
   return Math.min(Math.max(num, min), max);
 };
 
+/* ------- 滑动到底自动执行 ------- */
+
+var getMenuWidth = function (side) {
+  return side === 'left' ? state.leftWidth : state.rightWidth;
+};
+
+// 该侧位移，恒为正
+var getDisplacement = function (side, pos) {
+  return side === 'right' ? -pos : pos;
+};
+
+// 数组写法的操作项数量，插槽写法为 0
+var getActionCount = function (side) {
+  var config = state.fullSwipeConfig;
+  return config ? config[side] || 0 : 0;
+};
+
+// 有无可执行的操作项由逻辑层判定，这里只看开关与操作区宽度
+var canFullSwipe = function (side) {
+  var config = state.fullSwipeConfig;
+  return !!(config && config.enabled) && getMenuWidth(side) > 0;
+};
+
+// 拉伸态下的面板宽度，未越过操作区时返回 0 表示用自然宽度
+var getPanelWidth = function (side, pos) {
+  if (!canFullSwipe(side)) return 0;
+  var displacement = getDisplacement(side, pos);
+  return displacement > getMenuWidth(side) ? displacement : 0;
+};
+
+var getSlidingClass = function () {
+  return state.fullSwipeConfig.prefix + '__action-sliding';
+};
+
+var clearItem = function (item, sliding) {
+  item.removeClass(sliding);
+  item.removeClass(sliding + '--pin-start');
+  item.removeClass(sliding + '--pin-end');
+};
+
+var resetPanel = function (side) {
+  var config = state.fullSwipeConfig;
+  if (!config) return;
+  var panel = owner.selectComponent('.' + config.prefix + '__' + side);
+  if (panel) panel.setStyle({ width: '' });
+  for (var i = 0; i < getActionCount(side); i++) {
+    var item = owner.selectComponent('#' + side + '-action-' + i);
+    if (item) clearItem(item, getSlidingClass());
+  }
+};
+
+var resetFullSwipe = function () {
+  if (state.fullSwipeSide) resetPanel(state.fullSwipeSide);
+  state.fullSwipeSide = '';
+};
+
+// 面板宽度跟手，最外侧项占满剩余空间；返回是否处于拉伸态
+var applyStyle = function (side, pos) {
+  var width = getPanelWidth(side, pos);
+  if (!width) return false;
+  if (state.fullSwipeSide && state.fullSwipeSide !== side) resetFullSwipe();
+  state.fullSwipeSide = side;
+  var sliding = getSlidingClass();
+  var pin = sliding + (side === 'right' ? '--pin-start' : '--pin-end');
+  owner.selectComponent('.' + state.fullSwipeConfig.prefix + '__' + side).setStyle({ width: width + 'px' });
+  var count = getActionCount(side);
+  for (var i = 0; i < count; i++) {
+    var item = owner.selectComponent('#' + side + '-action-' + i);
+    if (!item) continue;
+    item.addClass(sliding);
+    if (i === count - 1) {
+      item.addClass(pin);
+    } else {
+      item.removeClass(sliding + '--pin-start');
+      item.removeClass(sliding + '--pin-end');
+    }
+  }
+  return true;
+};
+
+// 松手后按阈值判定是否自动执行最外侧操作
+var trigger = function () {
+  var config = state.fullSwipeConfig;
+  if (!config) return false;
+  var side = state.offset < 0 ? 'right' : 'left';
+  if (!canFullSwipe(side)) return false;
+  var limit = Math.max(getMenuWidth(side), config.width * DEFAULT_THRESHOLD);
+  if (getDisplacement(side, state.offset) <= limit) return false;
+  close();
+  owner.callMethod('onFullSwipe', { side: side });
+  return true;
+};
+
+var onFullSwipeChange = function (newVal, oldVal, ownerInstance) {
+  getState(ownerInstance);
+  if (
+    oldVal &&
+    newVal.enabled === oldVal.enabled &&
+    newVal.width === oldVal.width &&
+    newVal.left === oldVal.left &&
+    newVal.right === oldVal.right &&
+    newVal.prefix === oldVal.prefix
+  )
+    return;
+  resetFullSwipe();
+  state.fullSwipeConfig = newVal;
+  if (oldVal) swipeMove(state.offset);
+};
+
+// 回弹结束后复位操作区，手势已重新开始时交给 updatePanel 实时重算
+var onSettleEnd = function (newVal, oldVal, ownerInstance) {
+  getState(ownerInstance);
+  if (newVal !== oldVal && !state.dragging) resetFullSwipe();
+};
+
+/* ------- 侧滑 ------- */
+
+var updatePanel = function () {
+  var side = state.offset < 0 ? 'right' : 'left';
+  if (!applyStyle(side, state.offset)) resetFullSwipe();
+};
+
 var swipeMove = function (_offset) {
   if (_offset === undefined) _offset = 0;
-  state.offset = range(_offset, -state.rightWidth, +state.leftWidth);
+  var maxRight =
+    state.dragging && canFullSwipe('right')
+      ? Math.max(state.rightWidth, state.fullSwipeConfig.width)
+      : state.rightWidth;
+  var maxLeft =
+    state.dragging && canFullSwipe('left') ? Math.max(state.leftWidth, state.fullSwipeConfig.width) : state.leftWidth;
+  state.offset = range(_offset, -maxRight, maxLeft);
+  // 回弹期间保留拉伸宽度，只对外层位移做动画
+  if (state.dragging) updatePanel();
   var transform = 'translate3d(' + state.offset + 'px, 0, 0)';
-  var transition = state.dragging ? 'none' : 'transform .6s cubic-bezier(0.18, 0.89, 0.32, 1)';
+  var transition = state.dragging
+    ? 'none'
+    : 'transform ' + DEFAULT_SETTLE_DURATION / 1000 + 's cubic-bezier(0.18, 0.89, 0.32, 1)';
   owner.selectComponent('#wrapper').setStyle({
     '-webkit-transform': transform,
     '-webkit-transition': transition,
@@ -112,6 +249,8 @@ var onOpenedChange = function (newVal, oldVal, ownerInstance) {
 };
 
 var touchStart = function (event) {
+  // 回弹途中按下不收回拉伸，否则 wrapper 停在动画中间会露出空隙
+  state.dragging = false;
   resetTouchStatus();
   state.startOffset = state.offset;
   var touchPoint = event.touches[0];
@@ -143,34 +282,42 @@ var onDrag = function (event, ownerInstance) {
   return false;
 };
 
-var open = function (position) {
-  var _offset = position === 'left' ? +state.leftWidth : -state.rightWidth;
-  owner.callMethod('open', { position: position });
-  swipeMove(_offset);
+var open = function (side) {
+  owner.callMethod('open', { position: side });
+  swipeMove(side === 'left' ? +state.leftWidth : -state.rightWidth);
 };
 
-var endDrag = function (event, ownerInstance) {
-  getState(ownerInstance);
-  state.dragging = false;
-  // 左/右侧有可滑动区域，且当前不是已open状态，且滑动幅度超过阈值时open左/右侧（滚动到该侧的最边上）
+// 常规侧滑松手判定，full-swipe 未达阈值时也回到展开态
+var end = function () {
   if (
     +state.rightWidth > 0 &&
-    -state.startOffset < +state.rightWidth &&
-    -state.offset > +state.rightWidth * THRESHOLD
+    ((-state.startOffset < +state.rightWidth && -state.offset > +state.rightWidth * THRESHOLD) ||
+      (canFullSwipe('right') &&
+        -state.startOffset === +state.rightWidth &&
+        -state.offset > +state.rightWidth * (1 - THRESHOLD)))
   ) {
     open('right');
   } else if (
     +state.leftWidth > 0 &&
-    state.startOffset < +state.leftWidth &&
-    state.offset > +state.leftWidth * THRESHOLD
+    ((state.startOffset < +state.leftWidth && state.offset > +state.leftWidth * THRESHOLD) ||
+      (canFullSwipe('left') &&
+        state.startOffset === +state.leftWidth &&
+        state.offset > +state.leftWidth * (1 - THRESHOLD)))
   ) {
     open('left');
-  } else {
+  } else if (state.startOffset !== state.offset) {
     // 仅在有发生侧滑的情况下自动关闭（由js控制是否异步关闭）
-    if (state.startOffset !== state.offset) {
-      close();
-    }
+    close();
   }
+};
+
+var endDrag = function (event, ownerInstance) {
+  getState(ownerInstance);
+  var canTrigger = state.dragging && event.type !== 'touchcancel';
+  state.dragging = false;
+  // 回弹期间冻结拉伸宽度，结束后由逻辑层回调 onSettleEnd 复位
+  if (state.fullSwipeSide) owner.callMethod('startSettle');
+  if (!canTrigger || !trigger()) end();
   ownerInstance.triggerEvent('dragend');
 };
 
@@ -182,4 +329,6 @@ module.exports = {
   endDrag: endDrag,
   onCloseChange: onCloseChange,
   onOpenedChange: onOpenedChange,
+  onFullSwipeChange: onFullSwipeChange,
+  onSettleEnd: onSettleEnd,
 };

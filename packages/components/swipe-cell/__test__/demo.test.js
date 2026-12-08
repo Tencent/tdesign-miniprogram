@@ -5,7 +5,7 @@
 import path from 'path';
 import simulate from 'miniprogram-simulate';
 
-const mapper = ['double', 'icon', 'left', 'right'];
+const mapper = ['double', 'full-swipe', 'icon', 'left', 'right'];
 
 describe('SwipeCell', () => {
   mapper.forEach((demoName) => {

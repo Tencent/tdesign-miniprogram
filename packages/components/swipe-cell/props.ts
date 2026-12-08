@@ -4,11 +4,16 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdSwipeCellProps } from './type';
+import type { TdSwipeCellProps } from './type';
 const props: TdSwipeCellProps = {
   /** 是否禁用滑动 */
   disabled: {
     type: Boolean,
+  },
+  /**  是否启用滑动到底自动执行操作。 */
+  fullSwipe: {
+    type: Boolean,
+    value: false,
   },
   /** 左侧滑动操作项。所有行为同 `right` */
   left: {
