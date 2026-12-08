@@ -3,7 +3,7 @@
     <t-swipe-cell>
       <t-cell title="右滑单操作" note="辅助信息" :bordered="false" />
       <template #left>
-        <view class="btn favor-btn" @click="onChoice"> 选择 </view>
+        <view class="btn favor-btn" @click="onChoice">选择</view>
       </template>
     </t-swipe-cell>
   </view>
@@ -36,8 +36,8 @@ export default {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 120rpx;
   height: 100%;
+  padding: 0 32rpx;
   color: white;
 }
 
