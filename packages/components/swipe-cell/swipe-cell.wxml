@@ -17,12 +17,17 @@
   rightWidth="{{rightWidth}}"
   change:leftWidth="{{swipe.initLeftWidth}}"
   change:rightWidth="{{swipe.initRightWidth}}"
+  fullSwipe="{{ {enabled: fullSwipe, width: cellWidth, left: left.length, right: right.length, prefix: classPrefix} }}"
+  change:fullSwipe="{{swipe.onFullSwipeChange}}"
+  settleEnd="{{settleEnd}}"
+  change:settleEnd="{{swipe.onSettleEnd}}"
 >
   <view id="wrapper">
     <view class="{{classPrefix}}__left" data-key="left">
       <slot name="left" />
       <view
         wx:for="{{left}}"
+        id="left-action-{{index}}"
         class="{{classPrefix}}__content {{item.className}}"
         style="{{item.style}}"
         wx:key="index"
@@ -42,6 +47,7 @@
       <slot name="right" />
       <view
         wx:for="{{right}}"
+        id="right-action-{{index}}"
         class="{{classPrefix}}__content {{item.className}}"
         style="{{item.style}}"
         wx:key="index"

@@ -13,12 +13,12 @@
     @touchcancel="(e) => parseEventDynamicCode(e, disabled || 'endDrag')"
   >
     <view id="wrapper" ref="wrapper" :style="wrapperStyle">
-      <view :class="classPrefix + '__left'" data-key="left">
+      <view :class="classPrefix + '__left'" :style="leftPanelStyle" data-key="left">
         <slot name="left" />
         <view
           v-for="(item, index) in left"
           :key="index"
-          :class="classPrefix + '__content ' + item.className"
+          :class="[classPrefix + '__content', item.className, fullSwipeItemClass('left', index)]"
           :style="item.style"
           :data-action="item"
           @click.stop="onActionTap(item, 'left')"
@@ -43,12 +43,12 @@
         </view>
       </view>
       <slot />
-      <view :class="classPrefix + '__right'" data-key="right">
+      <view :class="classPrefix + '__right'" :style="rightPanelStyle" data-key="right">
         <slot name="right" />
         <view
           v-for="(item, index) in right"
           :key="index"
-          :class="classPrefix + '__content ' + item.className"
+          :class="[classPrefix + '__content', item.className, fullSwipeItemClass('right', index)]"
           :style="item.style"
           :data-action="item"
           @click.stop="onActionTap(item, 'right')"
@@ -84,7 +84,17 @@ import tools from '../common/utils.wxs';
 import { getObserver } from '../common/wechat';
 import TIcon from '../icon/icon';
 
-import { initLeftWidth, initRightWidth, startDrag, onDrag, endDrag, onCloseChange, onOpenedChange } from './computed';
+import {
+  initLeftWidth,
+  initRightWidth,
+  startDrag,
+  onDrag,
+  endDrag,
+  onCloseChange,
+  onOpenedChange,
+  fullSwipeStyle,
+  fullSwipeItemClass,
+} from './computed';
 import props from './props';
 
 let ARRAY = [];
@@ -138,9 +148,14 @@ export default {
         state: {
           leftWidth: 0,
           rightWidth: 0,
+          cellWidth: 0,
           offset: 0,
           startOffset: 0,
           opened: this.opened,
+          // 本次手势是否发生过侧滑
+          moved: false,
+          fullSwipeSide: '',
+          fullSwipeWidth: 0,
         },
       };
     },
@@ -163,23 +178,43 @@ export default {
     },
     beforeUnmount() {
       ARRAY = ARRAY.filter((e) => e !== this);
+      clearTimeout(this.fullSwipeTimer);
+      this.fullSwipeTimer = null;
+      this.pendingMeasure = false;
+    },
+    computed: {
+      leftPanelStyle() {
+        return fullSwipeStyle.call(this, 'left');
+      },
+      rightPanelStyle() {
+        return fullSwipeStyle.call(this, 'right');
+      },
     },
     methods: {
       ...makeMethods(),
       parseEventDynamicCode,
+      fullSwipeItemClass,
       setSwipeWidth() {
-        Promise.all([getRect(this, `${ContainerClass}__left`), getRect(this, `${ContainerClass}__right`)]).then(
-          ([leftRect, rightRect]) => {
-            if (leftRect.width === 0 && rightRect.width === 0 && !this._hasObserved) {
-              this._hasObserved = true;
-              getObserver(this, `.${name}`).then(() => {
-                this.setSwipeWidth();
-              });
-            }
-            this.state.leftWidth = leftRect.width;
-            this.state.rightWidth = rightRect.width;
-          },
-        );
+        // 拉伸或回弹期间面板宽度失真，推迟到复位后补测
+        if (this.fullSwipeTimer || this.state.fullSwipeSide) {
+          this.pendingMeasure = true;
+          return;
+        }
+        Promise.all([
+          getRect(this, `${ContainerClass}__left`),
+          getRect(this, `${ContainerClass}__right`),
+          getRect(this, ContainerClass),
+        ]).then(([leftRect, rightRect, cellRect]) => {
+          if (leftRect.width === 0 && rightRect.width === 0 && !this._hasObserved) {
+            this._hasObserved = true;
+            getObserver(this, `.${name}`).then(() => {
+              this.setSwipeWidth();
+            });
+          }
+          this.state.leftWidth = leftRect.width;
+          this.state.rightWidth = rightRect.width;
+          this.state.cellWidth = cellRect.width;
+        });
       },
 
       onSkipMove() {
@@ -203,6 +238,11 @@ export default {
       },
 
       onTap() {
+        // 侧滑后忽略 H5 补发的 click
+        if (this.state.moved) {
+          this.state.moved = false;
+          return;
+        }
         this.close();
       },
 
