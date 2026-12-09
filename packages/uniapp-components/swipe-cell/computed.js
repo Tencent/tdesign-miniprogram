@@ -205,12 +205,21 @@ const open = function (position) {
   swipeMove.call(this, _offset);
 };
 
+const flushPendingMeasure = function () {
+  if (!this.pendingMeasure || this.fullSwipeTimer || this.state.fullSwipeSide) return;
+  this.pendingMeasure = false;
+  this.$nextTick(() => this.setSwipeWidth());
+};
+
 // 回弹期间保留拉伸宽度，动画结束后复位
 const startSettle = function () {
   clearTimeout(this.fullSwipeTimer);
   this.fullSwipeTimer = setTimeout(() => {
     this.fullSwipeTimer = null;
-    if (!this.state.dragging) resetFullSwipe.call(this);
+    // 拖动中由 updateFullSwipe 实时接管，松手后再复位与补测
+    if (this.state.dragging) return;
+    resetFullSwipe.call(this);
+    flushPendingMeasure.call(this);
   }, SETTLE_DURATION);
 };
 
@@ -219,8 +228,9 @@ const trigger = function () {
   const { state } = this;
   const side = state.offset < 0 ? 'right' : 'left';
   if (!state.cellWidth || !canFullSwipe.call(this, side)) return false;
+  // 位移上限为 max(操作区, 整行)，到达阈值即触发，操作区不窄于整行时也能触发
   const limit = Math.max(getMenuWidth(state, side), state.cellWidth * FULL_SWIPE_THRESHOLD);
-  if (getDisplacement(side, state.offset) <= limit) return false;
+  if (getDisplacement(side, state.offset) < limit) return false;
   close.call(this);
   this.close();
   const actions = this[side];
@@ -237,6 +247,7 @@ export function endDrag(event) {
   const canTrigger = !!state.dragging && !(event && event.type === 'touchcancel');
   state.dragging = false;
   if (state.fullSwipeSide) startSettle.call(this);
+  else flushPendingMeasure.call(this);
   if (!canTrigger || !trigger.call(this)) {
     end.call(this);
   }

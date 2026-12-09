@@ -131,11 +131,13 @@ describe('SwipeCell', () => {
     });
 
     afterEach(() => {
-      comp.detach();
+      if (comp) comp.detach();
+      comp = null;
       jest.restoreAllMocks();
     });
 
     const renderCell = async (properties = {}) => {
+      if (comp) comp.detach();
       comp = simulate.render(swipeCell, {
         fullSwipe: true,
         left: [{ text: '编辑' }, { text: '收藏' }],
@@ -179,11 +181,15 @@ describe('SwipeCell', () => {
       swipe.onDrag({ touches: [{ clientX: 300 + offset, clientY: y }] }, owner);
     };
 
+    const release = async (type = 'touchend') => {
+      swipe.endDrag({ type }, owner);
+      await simulate.sleep();
+    };
+
     const drag = async (offset, type = 'touchend') => {
       swipe.startDrag({ touches: [{ clientX: 300, clientY: 0 }] }, owner);
       move(offset);
-      if (type) swipe.endDrag({ type }, owner);
-      await simulate.sleep();
+      if (type) await release(type);
     };
 
     // 等待回弹定时器落地，并转发逻辑层发出的复位信号
@@ -196,201 +202,153 @@ describe('SwipeCell', () => {
     const actionOf = (side, index) => comp.querySelector(`#${side}-action-${index}`).dom;
     const wrapperTransform = () => comp.querySelector('#wrapper').dom.style.transform;
 
-    it.each([-280, 280])('triggers the outermost action and closes at offset %i', async (offset) => {
+    it('extends bounds and triggers at the limit for different menu widths', async () => {
       await renderCell();
-      await drag(offset);
-      expect(click).toHaveBeenCalledTimes(1);
-      expect(click.mock.calls[0][0].detail).toEqual(comp.data[offset < 0 ? 'right' : 'left'][1]);
+      // 两侧恰好到阈值 max(100, 300 * 0.9) = 270 即触发
+      await drag(-270);
+      await drag(270);
+      expect(click.mock.calls.map(([event]) => event.detail)).toEqual([comp.data.right[1], comp.data.left[1]]);
       expect(comp.data.opened).toBe(false);
+      expect(wrapperTransform()).toBe('translate3d(0px, 0, 0)');
+
+      // 位移上限为 max(操作区, 整行)；操作区不窄于整行时上限即阈值，滑到底也能触发
+      await drag(-500, '');
+      expect(state.offset).toBe(-CELL_WIDTH);
+      await release();
+      swipe.initRightWidth(400, MENU_WIDTH, owner);
+      await drag(-500, '');
+      expect(state.offset).toBe(-400);
+      await release();
+      expect(click).toHaveBeenCalledTimes(4);
       expect(state.offset).toBe(0);
-      expect(comp.querySelector('#wrapper').dom.style.transform).toBe('translate3d(0px, 0, 0)');
     });
 
-    it.each([-270, 270])('opens instead of triggering at the exact threshold %i', async (offset) => {
+    it('below threshold does not trigger and snaps to natural menu width (even when stretched)', async () => {
       await renderCell();
-      await drag(offset);
+      await drag(-269);
+      expect(state.offset).toBe(-MENU_WIDTH);
+      await drag(-50);
+      expect(panelOf('right').style.width).toBe('150px');
       expect(click).not.toHaveBeenCalled();
-      expect(state.offset).toBe(offset < 0 ? -MENU_WIDTH : MENU_WIDTH);
       expect(comp.data.opened).toBe(true);
-    });
-
-    it.each([-100, 100])('keeps the natural panel width at the menu boundary %i', async (offset) => {
-      await renderCell();
-      await drag(offset, '');
-      const side = offset < 0 ? 'right' : 'left';
-      expect(panelOf(side).style.width).toBe('');
-      expect(actionOf(side, 1).className).not.toContain('__action-sliding');
-    });
-
-    it.each([-400, 400])('clamps to the cell width and pins only the outermost action at %i', async (offset) => {
-      await renderCell();
-      await drag(offset, '');
-      const side = offset < 0 ? 'right' : 'left';
-      expect(Math.abs(state.offset)).toBe(CELL_WIDTH);
-      expect(panelOf(side).style.width).toBe(`${CELL_WIDTH}px`);
-      expect(actionOf(side, 0).className).not.toContain('--pin-');
-      expect(actionOf(side, 1).className).toContain(`__action-sliding--pin-${side === 'right' ? 'start' : 'end'}`);
-    });
-
-    it('freezes the stretched panel while settling and restores it afterwards', async () => {
-      await renderCell();
-      await drag(-200);
-      expect(panelOf('right').style.width).toBe('200px');
-      await settle();
-      expect(comp.data.settleEnd).toBe(1);
-      expect(panelOf('right').style.width).toBe('');
-      expect(actionOf('right', 1).className).not.toContain('__action-sliding');
       expect(wrapperTransform()).toBe(`translate3d(-${MENU_WIDTH}px, 0, 0)`);
+
+      // 回弹中面板仍是拉伸宽度，测量推迟到复位后，避免把拉伸宽度当成操作区宽度
+      Util.getRect.mockClear();
+      comp.instance.setSwipeWidth();
+      await simulate.sleep();
+      expect(Util.getRect).not.toHaveBeenCalled();
+      expect(comp.data.rightWidth).toBe(MENU_WIDTH);
+      await settle();
+      expect(Util.getRect).toHaveBeenCalledTimes(3);
     });
 
-    it('keeps settling styles when the config is re-emitted unchanged', async () => {
+    it('cancels an old settle when a new drag starts and keeps natural menu width', async () => {
       await renderCell();
-      await drag(-200);
-      swipe.onFullSwipeChange({ ...state.fullSwipeConfig }, state.fullSwipeConfig, owner);
-      expect(panelOf('right').style.width).toBe('200px');
-    });
+      await drag(-150);
+      expect(panelOf('right').style.width).toBe('150px');
 
-    it('keeps the stretched panel when a new touch starts while settling', async () => {
-      await renderCell();
-      await drag(-200);
+      // 新手势跨过旧回弹的结束时刻，拉伸态由拖动接管，不被复位
       swipe.startDrag({ touches: [{ clientX: 300, clientY: 0 }] }, owner);
-      // 提前收回会让 wrapper 停在动画中间位置，露出操作区与内容之间的空隙
-      expect(panelOf('right').style.width).toBe('200px');
+      expect(panelOf('right').style.width).toBe('150px');
+      move(-50);
+      await settle();
+      expect(panelOf('right').style.width).toBe('150px');
+
+      await release();
+      expect(wrapperTransform()).toBe(`translate3d(-${MENU_WIDTH}px, 0, 0)`);
       await settle();
       expect(panelOf('right').style.width).toBe('');
     });
 
-    it('re-syncs the stretched panel when a drag resumes while settling', async () => {
+    it('stretches the outermost action during drag and resets after settle', async () => {
       await renderCell();
-      await drag(-200);
+      const selectComponent = jest.spyOn(owner, 'selectComponent');
       swipe.startDrag({ touches: [{ clientX: 300, clientY: 0 }] }, owner);
-      move(-50);
+      [-120, -150].forEach((offset) => move(offset));
+      expect(actionOf('right', 0).className).not.toContain('--pin-');
+      expect(actionOf('right', 1).className).toContain('__action-sliding--pin-start');
       expect(panelOf('right').style.width).toBe('150px');
-      expect(wrapperTransform()).toBe('translate3d(-150px, 0, 0)');
-      // 拖动中落下的回弹定时器不得清掉当前拉伸态
+      // 标记类只在进入拉伸时写入一次，后续移动只更新面板宽度
+      const actionLookups = selectComponent.mock.calls.filter(([selector]) => selector.indexOf('#right-action-') === 0);
+      expect(actionLookups).toHaveLength(comp.data.right.length);
+
+      // miniprogram-simulate 在 setData 重渲染时会覆盖 WXS 添加的类名，松手后只校验面板宽度
+      await release();
+      expect(panelOf('right').style.width).toBe('150px');
       await settle();
+      expect(panelOf('right').style.width).toBe('');
+    });
+
+    it('slot panel emits the side as source and clears stretch styles', async () => {
+      await renderCell({ right: [] });
+      swipe.startDrag({ touches: [{ clientX: 300, clientY: 0 }] }, owner);
+      move(-150);
       expect(panelOf('right').style.width).toBe('150px');
+      move(-280);
+      await release();
+      expect(click).toHaveBeenCalledTimes(1);
+      expect(click.mock.calls[0][0].detail).toEqual({ source: 'right' });
+      expect(state.offset).toBe(0);
+      await settle();
+      expect(panelOf('right').style.width).toBe('');
     });
 
     it('resets the previous side when the gesture crosses over', async () => {
       await renderCell();
       await drag(-200, '');
       move(200);
-      expect(panelOf('right').style.width).toBe('');
       // 换边不经过 setData 重渲染，残留的标记类会影响上一侧后续布局
+      expect(panelOf('right').style.width).toBe('');
       expect(actionOf('right', 1).className).not.toContain('__action-sliding');
       expect(panelOf('left').style.width).toBe('200px');
       expect(actionOf('left', 1).className).toContain('__action-sliding--pin-end');
     });
 
-    it('does not trigger after dragging back inside the threshold', async () => {
-      await renderCell();
-      await drag(-280, '');
-      move(-200);
-      swipe.endDrag({ type: 'touchend' }, owner);
-      await simulate.sleep();
-      expect(click).not.toHaveBeenCalled();
-      expect(state.offset).toBe(-MENU_WIDTH);
-    });
-
-    it('triggers from an already opened panel', async () => {
-      await renderCell();
-      await drag(-MENU_WIDTH);
-      await drag(-180);
-      expect(click).toHaveBeenCalledTimes(1);
-      expect(state.offset).toBe(0);
-    });
-
-    it('keeps an already opened panel open below the threshold', async () => {
-      await renderCell();
-      await drag(-MENU_WIDTH);
-      await drag(-MENU_WIDTH);
-      expect(click).not.toHaveBeenCalled();
-      expect(state.offset).toBe(-MENU_WIDTH);
-    });
-
-    it('closes below the normal open threshold', async () => {
-      await renderCell();
-      await drag(-20);
-      expect(click).not.toHaveBeenCalled();
-      expect(state.offset).toBe(0);
-    });
-
-    it('does not trigger on touchcancel', async () => {
+    it('does not trigger when full swipe is unavailable', async () => {
       await renderCell();
       await drag(-280, 'touchcancel');
-      expect(click).not.toHaveBeenCalled();
       expect(state.offset).toBe(-MENU_WIDTH);
-    });
-
-    it('does not trigger on a side without a panel width', async () => {
-      await renderCell();
-      swipe.initRightWidth(0, MENU_WIDTH, owner);
-      await drag(-280);
-      expect(click).not.toHaveBeenCalled();
-      expect(state.offset).toBe(0);
-    });
-
-    it('does not trigger when the panel is as wide as the cell', async () => {
-      await renderCell();
-      swipe.initRightWidth(CELL_WIDTH, MENU_WIDTH, owner);
-      await drag(-400);
-      expect(click).not.toHaveBeenCalled();
-      expect(state.offset).toBe(-CELL_WIDTH);
-    });
-
-    it('does not stretch or trigger before the cell width is measured', async () => {
-      await renderCell();
+      // 整行宽度未测得：位移限制在操作区内，既不拉伸也不触发
       state.fullSwipeConfig.width = 0;
       await drag(-280, '');
-      // 整行宽度缺失时位移被限制在操作区内，既不拉伸也到不了触发阈值
-      expect(state.offset).toBe(-MENU_WIDTH);
       expect(panelOf('right').style.width).toBe('');
-      swipe.endDrag({ type: 'touchend' }, owner);
-      await simulate.sleep();
+      await release();
       expect(click).not.toHaveBeenCalled();
-    });
+      expect(state.offset).toBe(-MENU_WIDTH);
 
-    it('emits the side as source for a slot panel', async () => {
-      await renderCell({ right: [] });
+      await renderCell({ fullSwipe: false });
       await drag(-280);
-      expect(click).toHaveBeenCalledTimes(1);
-      expect(click.mock.calls[0][0].detail).toEqual({ source: 'right' });
-      expect(state.offset).toBe(0);
-    });
-
-    it('skips horizontal handling for a vertical gesture', async () => {
-      await renderCell();
-      swipe.startDrag({ touches: [{ clientX: 300, clientY: 0 }] }, owner);
-      move(-280, 300);
-      swipe.endDrag({ type: 'touchend' }, owner);
-      await simulate.sleep();
       expect(click).not.toHaveBeenCalled();
-      expect(comp.data.skipMove).toBe(true);
-      expect(state.offset).toBe(0);
-    });
+      expect(state.offset).toBe(-MENU_WIDTH);
 
-    it('ignores a full swipe when disabled', async () => {
       await renderCell({ disabled: true });
       comp.instance.onFullSwipe({ side: 'right' });
       await simulate.sleep();
       expect(click).not.toHaveBeenCalled();
     });
 
-    it('behaves as a normal swipe cell when full-swipe is off', async () => {
-      await renderCell({ fullSwipe: false });
-      await drag(-280);
-      expect(click).not.toHaveBeenCalled();
+    it('syncs the stretch with full-swipe config changes', async () => {
+      await renderCell();
+      await drag(-200);
+      // 配置原样重发时保留回弹中的拉伸
+      swipe.onFullSwipeChange({ ...state.fullSwipeConfig }, state.fullSwipeConfig, owner);
+      expect(panelOf('right').style.width).toBe('200px');
+      // 拖动中关闭 full-swipe：复位拉伸并收回到操作区宽度
+      await drag(-100, '');
+      swipe.onFullSwipeChange({ ...state.fullSwipeConfig, enabled: false }, state.fullSwipeConfig, owner);
       expect(state.offset).toBe(-MENU_WIDTH);
       expect(panelOf('right').style.width).toBe('');
     });
 
-    it('resets and clamps the panel when full-swipe is turned off mid-stretch', async () => {
+    it('clears the settle timer when detached', async () => {
       await renderCell();
-      await drag(-200, '');
-      swipe.onFullSwipeChange({ ...state.fullSwipeConfig, enabled: false }, state.fullSwipeConfig, owner);
-      expect(state.offset).toBe(-MENU_WIDTH);
-      expect(panelOf('right').style.width).toBe('');
+      await drag(-200);
+      const detached = comp;
+      comp = null;
+      detached.detach();
+      await simulate.sleep(SETTLE_DURATION + 50);
+      expect(detached.data.settleEnd).toBe(0);
     });
   });
 

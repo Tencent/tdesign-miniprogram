@@ -138,38 +138,42 @@ var resetFullSwipe = function () {
   state.fullSwipeSide = '';
 };
 
-// 面板宽度跟手，最外侧项占满剩余空间；返回是否处于拉伸态
-var applyStyle = function (side, pos) {
-  var width = getPanelWidth(side, pos);
-  if (!width) return false;
-  if (state.fullSwipeSide && state.fullSwipeSide !== side) resetFullSwipe();
-  state.fullSwipeSide = side;
+// 标记操作项，最外侧项占满剩余空间
+var markItems = function (side) {
   var sliding = getSlidingClass();
   var pin = sliding + (side === 'right' ? '--pin-start' : '--pin-end');
-  owner.selectComponent('.' + state.fullSwipeConfig.prefix + '__' + side).setStyle({ width: width + 'px' });
   var count = getActionCount(side);
   for (var i = 0; i < count; i++) {
     var item = owner.selectComponent('#' + side + '-action-' + i);
     if (!item) continue;
     item.addClass(sliding);
-    if (i === count - 1) {
-      item.addClass(pin);
-    } else {
-      item.removeClass(sliding + '--pin-start');
-      item.removeClass(sliding + '--pin-end');
-    }
+    if (i === count - 1) item.addClass(pin);
   }
+};
+
+// 面板宽度跟手；标记类只在进入拉伸或换边时写入一次；返回是否处于拉伸态
+var applyStyle = function (side, pos) {
+  var width = getPanelWidth(side, pos);
+  if (!width) return false;
+  if (state.fullSwipeSide !== side) {
+    if (state.fullSwipeSide) resetFullSwipe();
+    markItems(side);
+    state.fullSwipeSide = side;
+  }
+  owner.selectComponent('.' + state.fullSwipeConfig.prefix + '__' + side).setStyle({ width: width + 'px' });
   return true;
 };
 
 // 松手后按阈值判定是否自动执行最外侧操作
 var trigger = function () {
   var config = state.fullSwipeConfig;
-  if (!config) return false;
+  // 整行宽度未测得时阈值退化为操作区宽度，展开即误触发
+  if (!config || !config.width) return false;
   var side = state.offset < 0 ? 'right' : 'left';
   if (!canFullSwipe(side)) return false;
+  // 位移上限为 max(操作区, 整行)，到达阈值即触发，操作区不窄于整行时也能触发
   var limit = Math.max(getMenuWidth(side), config.width * DEFAULT_THRESHOLD);
-  if (getDisplacement(side, state.offset) <= limit) return false;
+  if (getDisplacement(side, state.offset) < limit) return false;
   close();
   owner.callMethod('onFullSwipe', { side: side });
   return true;

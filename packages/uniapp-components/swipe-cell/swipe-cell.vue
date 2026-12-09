@@ -179,6 +179,8 @@ export default {
     beforeUnmount() {
       ARRAY = ARRAY.filter((e) => e !== this);
       clearTimeout(this.fullSwipeTimer);
+      this.fullSwipeTimer = null;
+      this.pendingMeasure = false;
     },
     computed: {
       leftPanelStyle() {
@@ -193,6 +195,11 @@ export default {
       parseEventDynamicCode,
       fullSwipeItemClass,
       setSwipeWidth() {
+        // 拉伸或回弹期间面板宽度失真，推迟到复位后补测
+        if (this.fullSwipeTimer || this.state.fullSwipeSide) {
+          this.pendingMeasure = true;
+          return;
+        }
         Promise.all([
           getRect(this, `${ContainerClass}__left`),
           getRect(this, `${ContainerClass}__right`),

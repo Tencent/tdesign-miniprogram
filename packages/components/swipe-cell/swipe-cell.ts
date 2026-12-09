@@ -50,12 +50,16 @@ export default class SwiperCell extends SuperComponent {
     detached(this: WechatMiniprogram.Component.TrivialInstance) {
       ARRAY = ARRAY.filter((item) => item !== this);
       this.clearSettle();
+      this._pendingMeasure = false;
     },
   };
 
   setSwipeWidth() {
-    // 回弹期间操作区仍是拉伸态，此时测量会把拉伸宽度误当成操作区宽度
-    if (this._settleTimer) return;
+    // 回弹期间操作区仍是拉伸态，此时测量会把拉伸宽度误当成操作区宽度，推迟到回弹结束后补测
+    if (this._settleTimer) {
+      this._pendingMeasure = true;
+      return;
+    }
     Promise.all([
       getRect(this, `${ContainerClass}__left`),
       getRect(this, `${ContainerClass}__right`),
@@ -84,7 +88,12 @@ export default class SwiperCell extends SuperComponent {
     this.clearSettle();
     this._settleTimer = setTimeout(() => {
       this._settleTimer = null;
-      this.setData({ settleEnd: this.data.settleEnd + 1 });
+      // 视图层收到 settleEnd 后复位拉伸，渲染完成再补测回弹期间被跳过的宽度
+      this.setData({ settleEnd: this.data.settleEnd + 1 }, () => {
+        if (!this._pendingMeasure) return;
+        this._pendingMeasure = false;
+        this.setSwipeWidth();
+      });
     }, DEFAULT_SETTLE_DURATION);
   }
 
