@@ -310,7 +310,7 @@ export default {
           }
           const parsedKey = `inner${toPascal(key)}`;
 
-          if (typeof btn === 'string') {
+          if (typeof btn === 'string' && btn) {
             rect[`${parsedKey}`] = { ...base, content: btn };
           } else if (btn && typeof btn === 'object') {
             rect[`${parsedKey}`] = { ...base, ...btn };
