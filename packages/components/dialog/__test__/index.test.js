@@ -189,6 +189,22 @@ describe('dialog', () => {
     }
   });
 
+  it(':empty cancelBtn', async () => {
+    const id = simulate.load({
+      template: `<t-dialog id="dialog" visible confirm-btn="ok" cancel-btn="" />`,
+      usingComponents: {
+        't-dialog': dialog,
+      },
+    });
+    const comp = simulate.render(id);
+    comp.attach(document.createElement('parent-wrapper'));
+
+    if (!VIRTUAL_HOST) {
+      expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--cancel').length).toBe(0);
+      expect(comp.querySelectorAll('#dialog >>> .t-dialog__button--confirm').length).toBe(1);
+    }
+  });
+
   it(':instance', async () => {
     const id = simulate.load({
       template: `<t-dialog id="dialog" visible />`,
