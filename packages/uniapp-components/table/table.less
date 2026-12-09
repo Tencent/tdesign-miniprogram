@@ -22,13 +22,8 @@
 @scrollbar-color: rgba(0, 0, 0, 10%);
 @scrollbar-hover-color: rgba(0, 0, 0, 30%);
 
-// 固定列相关变量
 @table-fixed-column-z-index: 30;
-@table-fixed-cell-border-color: var(--td-table-fixed-cell-border-color, @component-border);
-@table-fixed-cell-border-width: 4px;
-@table-fixed-cell-border-width-light: 2px;
-@table-fixed-cell-border: @table-fixed-cell-border-width solid @table-fixed-cell-border-color;
-@table-fixed-cell-border-light: @table-fixed-cell-border-width-light solid @table-fixed-cell-border-color;
+@table-fixed-cell-box-shadow-width: 24px;
 
 .@{table-prefix} {
   position: relative;
@@ -463,6 +458,8 @@
       position: sticky;
       z-index: @table-fixed-column-z-index;
       background-color: @bg-color-container;
+      // 固定列边界阴影 ::after 需溢出到单元格外，避免被 __td/__th 的 overflow: hidden 裁剪
+      overflow: visible;
     }
 
     .@{table-prefix}__cell--fixed-right {
@@ -477,11 +474,6 @@
       }
     }
 
-    // 右侧固定列始终显示左边框（同步 mobile-vue）
-    .@{table-prefix}__cell--fixed-right-first {
-      border-left: @table-fixed-cell-border-light;
-    }
-
     // 固定列边界阴影指示器（伪元素）
     .@{table-prefix}__cell--fixed-left-last,
     .@{table-prefix}__cell--fixed-right-first {
@@ -489,6 +481,7 @@
         position: absolute;
         top: 0;
         bottom: 0;
+        width: @table-fixed-cell-box-shadow-width;
         content: '';
         transition: box-shadow .3s;
         pointer-events: none;
@@ -507,30 +500,16 @@
     }
   }
 
-  // 可向左滚动时，左侧固定列显示阴影
+  // 可向左滚动时，左侧固定列显示渐变阴影，右侧同理
   &__content--scrollable-to-left {
     .@{table-prefix}__cell--fixed-left-last::after {
-      border-right: @table-fixed-cell-border-light;
+      box-shadow: inset 8px 0 8px -4px var(--td-table-shadow-color);
     }
   }
 
-  // 可向右滚动时，右侧固定列显示阴影
   &__content--scrollable-to-right {
     .@{table-prefix}__cell--fixed-right-first::after {
-      border-left: @table-fixed-cell-border-light;
-    }
-  }
-
-  // 有边框模式下的固定列阴影加粗
-  &--bordered &__content--scrollable-to-left {
-    .@{table-prefix}__cell--fixed-left-last::after {
-      border-right: @table-fixed-cell-border;
-    }
-  }
-
-  &--bordered &__content--scrollable-to-right {
-    .@{table-prefix}__cell--fixed-right-first::after {
-      border-left: @table-fixed-cell-border;
+      box-shadow: inset -8px 0 8px -4px var(--td-table-shadow-color);
     }
   }
 }

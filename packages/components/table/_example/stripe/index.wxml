@@ -9,4 +9,5 @@
   cell-empty-content="-"
   bind:row-click="handleRowClick"
   bind:cell-click="handleCellClick"
+  bind:scroll="handleScroll"
 />
