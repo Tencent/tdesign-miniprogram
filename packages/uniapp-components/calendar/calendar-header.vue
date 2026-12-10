@@ -1,8 +1,5 @@
 <template>
-  <view
-    :id="tId"
-    :class="' ' + tClass + ' ' + classPrefix + ' ' + (switchMode !== 'none' ? classPrefix + '__with-action' : '')"
-  >
+  <view :class="' ' + tClass + ' ' + classPrefix + ' ' + (switchMode !== 'none' ? classPrefix + '__with-action' : '')">
     <view v-if="switchMode !== 'none'" :class="classPrefix + '__action'">
       <view
         v-if="switchMode === 'year-month'"
