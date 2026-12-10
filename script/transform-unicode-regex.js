@@ -14,7 +14,9 @@ const ASCII_PUNCTUATION_CLASS = '[' + ASCII_PUNCTUATION + ']';
 
 // 顺序敏感：先替换更长的组合，避免部分匹配
 const REPLACEMENTS = [
-  ['[\\s\\p{P}\\p{S}]', ASCII_PUNCTUATION_CLASS],
+  // \s stays: marked's punctSpace class decides emStrong boundaries, and dropping the
+  // whitespace from it stops a plain **bold** from being emphasised.
+  ['[\\s\\p{P}\\p{S}]', '[\\s' + ASCII_PUNCTUATION + ']'],
   ['[^\\s\\p{P}\\p{S}]', '[^\\s' + ASCII_PUNCTUATION + ']'],
   ['[\\p{P}\\p{S}]', ASCII_PUNCTUATION_CLASS],
   ['[\\p{L}\\p{N}]', '[A-Za-z0-9]'],
