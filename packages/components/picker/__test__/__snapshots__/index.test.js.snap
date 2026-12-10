@@ -79,6 +79,7 @@ exports[`picker :base 1`] = `
                 bind:touchend="onTouchEnd"
                 catch:touchmove="onTouchMove"
                 bind:touchstart="onTouchStart"
+                catch:wheel="onWheel"
               >
                 <wx-view
                   class="t-picker-item__wrapper"
@@ -131,6 +132,7 @@ exports[`picker :base 1`] = `
                 bind:touchend="onTouchEnd"
                 catch:touchmove="onTouchMove"
                 bind:touchstart="onTouchStart"
+                catch:wheel="onWheel"
               >
                 <wx-view
                   class="t-picker-item__wrapper"
@@ -200,7 +202,7 @@ exports[`picker :base 1`] = `
           </wx-view>
         </wx-view>
         <wx-view
-          class="t-popup__close"
+          class="t-popup__close t-class-close"
           bind:tap="handleClose"
         />
       </wx-view>

@@ -11,6 +11,7 @@
       cell-empty-content="-"
       @row-click="handleRowClick"
       @cell-click="handleCellClick"
+      @scroll="handleScroll"
     />
   </view>
 </template>
@@ -30,6 +31,7 @@ export default {
     for (let i = 0; i < total; i++) {
       const content = ['内容', '内容', '内容', '内容', '内容'][i % 5];
       data.push({
+        id: i + 1,
         index: i + 1,
         applicant: content,
         status: content,
@@ -43,16 +45,8 @@ export default {
     }
     return {
       columns: [
-        // { colKey: 'applicant', title: '标题',  fixed: 'left' },
-        // { colKey: 'status', title: '标题' },
-        // { colKey: 'channel', title: '标题' },
-        // { colKey: 'detail.email', title: '标题', ellipsis: true, fixed: 'right' },
-
         { colKey: 'applicant', title: '标题', fixed: 'left' },
-        {
-          colKey: 'status',
-          title: '标题',
-        },
+        { colKey: 'status', title: '标题' },
         { colKey: 'channel', title: '标题' },
         { colKey: 'detail.email', title: '标题', ellipsis: true },
         { colKey: 'operation', title: '标题' },
@@ -67,6 +61,9 @@ export default {
     },
     handleCellClick(e) {
       console.log('[cell-click]', e);
+    },
+    handleScroll(e) {
+      console.log('[scroll]', e);
     },
   },
 };

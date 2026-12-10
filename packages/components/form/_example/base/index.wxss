@@ -1,0 +1,33 @@
+.box {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.upload {
+  width: 100%;
+}
+
+.textarea {
+  height: 200rpx;
+  width: 100%;
+  --td-textarea-padding: 0;
+}
+
+page .textarea .t-textarea {
+  padding: 0 !important;
+}
+
+.button-group {
+  display: flex;
+  gap: 32rpx;
+  padding: 32rpx;
+}
+
+.button-group .t-button {
+  flex: 1;
+}
+
+.my-label {
+  align-self: flex-start;
+}

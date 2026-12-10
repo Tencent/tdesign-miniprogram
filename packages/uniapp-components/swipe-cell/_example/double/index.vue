@@ -46,8 +46,8 @@ export default {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 120rpx;
   height: 100%;
+  padding: 0 32rpx;
   color: white;
 }
 

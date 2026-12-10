@@ -196,18 +196,18 @@ export default {
     methods: {
       updateDistanceTop() {
         const update = (top) => {
-          this.distanceTop = top;
+          this.distanceTop = typeof top === 'number' && Number.isFinite(top) ? top : 0;
         };
 
         getRect(this, `.${name}`).then((rect) => {
-          if (rect.top) {
+          if (rect?.top) {
             update(rect.top);
             return;
           }
 
           getObserver(this, `.${name}`).then((res) => {
             if (res.intersectionRatio > 0) {
-              update(res.boundingClientRect.top);
+              update(res.boundingClientRect?.top);
             }
           });
         });

@@ -14,11 +14,14 @@
   &__left {
     left: 0;
     transform: translate3d(-100%, 0, 0);
+    display: flex;
+    flex-flow: row-reverse;
   }
 
   &__right {
     right: 0;
     transform: translate3d(100%, 0, 0);
+    display: flex;
   }
 
   &__content {
@@ -26,6 +29,22 @@
     justify-content: center;
     align-items: center;
     padding: 0 @spacer-2;
+  }
+
+  &__action-sliding {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    white-space: nowrap;
+
+    &--pin-start {
+      flex: 1 1 0%;
+      justify-content: flex-start;
+    }
+
+    &--pin-end {
+      flex: 1 1 0%;
+      justify-content: flex-end;
+    }
   }
 
   &__icon {

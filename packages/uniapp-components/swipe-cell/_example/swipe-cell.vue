@@ -19,12 +19,16 @@
       <t-demo desc="带图标的滑动操作">
         <icon-demo />
       </t-demo>
+      <t-demo title="02 滑动到底" desc="滑动到底自动执行操作">
+        <full-swipe-demo />
+      </t-demo>
     </view>
   </view>
 </template>
 
 <script>
 import DoubleDemo from './double/index.vue';
+import FullSwipeDemo from './full-swipe/index.vue';
 import IconDemo from './icon/index.vue';
 import LeftDemo from './left/index.vue';
 import RightDemo from './right/index.vue';
@@ -34,6 +38,7 @@ export default {
     RightDemo,
     DoubleDemo,
     IconDemo,
+    FullSwipeDemo,
   },
   data() {
     return {};

@@ -4,10 +4,12 @@ Component({
   behaviors: [SkylineBehavior],
   data: {
     columns: [
-      { colKey: 'applicant', title: '标题' },
+      { colKey: 'applicant', title: '标题', fixed: 'left' },
       { colKey: 'status', title: '标题' },
       { colKey: 'channel', title: '标题' },
       { colKey: 'detail.email', title: '标题', ellipsis: true },
+      { colKey: 'operation', title: '标题' },
+      { colKey: 'more', title: '标题', fixed: 'right' },
     ],
     data: [],
   },
@@ -26,6 +28,8 @@ Component({
           detail: {
             email: content,
           },
+          operation: content,
+          more: content,
         });
       }
       this.setData({ data });
@@ -37,6 +41,9 @@ Component({
     },
     handleCellClick(e) {
       console.log('[cell-click]', e.detail);
+    },
+    handleScroll(e) {
+      console.log('[scroll]', e.detail);
     },
   },
 });

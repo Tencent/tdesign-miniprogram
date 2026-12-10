@@ -28,7 +28,6 @@ export default {
         ...otherOptions,
       };
       instance.setData({
-        cancelBtn: '',
         ...mergedOptions,
         visible: true,
       });

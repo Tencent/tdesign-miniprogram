@@ -30,6 +30,162 @@ exports[`SwipeCell SwipeCell double demo works fine 1`] = `
 </double>
 `;
 
+exports[`SwipeCell SwipeCell full-swipe demo works fine 1`] = `
+<full-swipe>
+  <t-swipe-cell
+    class="full-swipe-cell"
+    fullSwipe="{{true}}"
+    left="{{
+      Array [
+        Object {
+          "className": "btn delete-btn",
+          "text": "删除",
+        },
+      ]
+    }}"
+    right="{{
+      Array [
+        Object {
+          "className": "btn delete-btn",
+          "text": "删除",
+        },
+      ]
+    }}"
+    bind:click="onActionClick"
+  >
+    <t-cell
+      bordered="{{false}}"
+      note="数组 · 单操作项"
+      title="左右滑到底删除"
+    />
+  </t-swipe-cell>
+  <t-swipe-cell
+    class="full-swipe-cell"
+    fullSwipe="{{true}}"
+    left="{{
+      Array [
+        Object {
+          "className": "btn favor-btn",
+          "text": "收藏",
+        },
+        Object {
+          "className": "btn delete-btn",
+          "text": "删除",
+        },
+      ]
+    }}"
+    right="{{
+      Array [
+        Object {
+          "className": "btn favor-btn",
+          "text": "收藏",
+        },
+        Object {
+          "className": "btn delete-btn",
+          "text": "删除",
+        },
+      ]
+    }}"
+    style="margin-top: 32rpx"
+    bind:click="onActionClick"
+  >
+    <t-cell
+      bordered="{{false}}"
+      note="数组 · 多操作项"
+      title="左右滑到底删除（最外侧项）"
+    />
+  </t-swipe-cell>
+  <t-swipe-cell
+    class="full-swipe-cell"
+    fullSwipe="{{true}}"
+    style="margin-top: 32rpx"
+    bind:click="onSlotFullSwipe"
+  >
+    <t-cell
+      bordered="{{false}}"
+      note="插槽 · 单操作项"
+      title="左右滑到底删除"
+    />
+    <wx-view
+      class="btn delete-btn slot-pin slot-pin--end"
+      data-action="删除"
+      slot="left"
+      bind:tap="onSlotTap"
+    >
+      删除
+    </wx-view>
+    <wx-view
+      class="btn delete-btn slot-pin slot-pin--start"
+      data-action="删除"
+      slot="right"
+      bind:tap="onSlotTap"
+    >
+      删除
+    </wx-view>
+  </t-swipe-cell>
+  <t-swipe-cell
+    class="full-swipe-cell"
+    fullSwipe="{{true}}"
+    style="margin-top: 32rpx"
+    bind:click="onSlotFullSwipe"
+  >
+    <t-cell
+      bordered="{{false}}"
+      note="插槽 · 多操作项"
+      title="左右滑到底删除（最外侧项）"
+    />
+    <wx-view
+      class="btn favor-btn"
+      data-action="收藏"
+      slot="left"
+      bind:tap="onSlotTap"
+    >
+      收藏
+    </wx-view>
+    <wx-view
+      class="btn edit-btn"
+      data-action="编辑"
+      slot="left"
+      bind:tap="onSlotTap"
+    >
+      编辑
+    </wx-view>
+    <wx-view
+      class="btn delete-btn slot-pin slot-pin--end"
+      data-action="删除"
+      slot="left"
+      bind:tap="onSlotTap"
+    >
+      删除
+    </wx-view>
+    <wx-view
+      class="btn favor-btn"
+      data-action="收藏"
+      slot="right"
+      bind:tap="onSlotTap"
+    >
+      收藏
+    </wx-view>
+    <wx-view
+      class="btn edit-btn"
+      data-action="编辑"
+      slot="right"
+      bind:tap="onSlotTap"
+    >
+      编辑
+    </wx-view>
+    <wx-view
+      class="btn delete-btn slot-pin slot-pin--start"
+      data-action="删除"
+      slot="right"
+      bind:tap="onSlotTap"
+    >
+      删除
+    </wx-view>
+  </t-swipe-cell>
+</full-swipe>
+`;
+
 exports[`SwipeCell SwipeCell icon demo works fine 1`] = `
 <wx-icon>
   <t-swipe-cell
