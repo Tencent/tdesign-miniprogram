@@ -10,6 +10,7 @@
 .@{prefix}-toast {
   position: fixed;
   left: 50%;
+  margin-right: -50%;
   transform: translate(-50%, -50%);
   z-index: 12001;
   opacity: 1;
@@ -18,6 +19,7 @@
   border-radius: @toast-radius;
   color: @toast-color;
   max-width: @toast-max-width;
+  min-width: 0;
   min-height: 0; // 防止 flex 容器被意外拉伸
   width: auto;
   display: flex;
@@ -45,6 +47,8 @@
   &__content {
     align-items: center;
     font: @font-body-medium;
+    max-width: 100%;
+    min-width: 0;
 
     &--row {
       display: flex;
@@ -72,6 +76,8 @@
 
   &__text {
     overflow: hidden;
+    max-width: 100%;
+    min-width: 0;
     text-overflow: ellipsis;
     -webkit-line-clamp: 3;
     display: -webkit-box;
