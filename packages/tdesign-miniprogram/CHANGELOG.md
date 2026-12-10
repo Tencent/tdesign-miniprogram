@@ -5,6 +5,31 @@ toc: false
 docClass: timeline
 ---
 
+## 🌈 1.18.1 `2026-12-10`
+
+### 🚀 Features
+
+- `Comment`: 新增 `longPress` 事件 @anlyyao ([#4736](https://github.com/Tencent/tdesign-miniprogram/pull/4736))
+- `Form`: `contentAlign` 属性新增 `center` 可选项 @anlyyao ([#4721](https://github.com/Tencent/tdesign-miniprogram/pull/4721))
+- `Picker`: 支持通过鼠标滚轮切换选择项 @saurlax ([#4695](https://github.com/Tencent/tdesign-miniprogram/pull/4695))
+- `Popup`: 新增 `maxWidth` 属性，仅顶部和底部弹出生效，配合基础居中样式适配宽屏 @remeovo ([#4742](https://github.com/Tencent/tdesign-miniprogram/pull/4742))
+- `SwipeCell`: 新增 `fullSwipe` 属性 @anlyyao ([#4747](https://github.com/Tencent/tdesign-miniprogram/pull/4747))
+- `Table`: 
+  - 新增 `ellipsis` 和 `ellipsisTitle` 属性 @anlyyao ([#4666](https://github.com/Tencent/tdesign-miniprogram/pull/4666))
+  - 优化存在固定列场景的阴影效果 @anlyyao ([#4746](https://github.com/Tencent/tdesign-miniprogram/pull/4746))
+
+### 🐞 Bug Fixes
+
+- `Comment`: 修复评论正文字号、正文与操作项间距等多处样式错误 @anlyyao ([#4736](https://github.com/Tencent/tdesign-miniprogram/pull/4736))
+- `Dialog`: 修复空字符串 `cancelBtn` 渲染出空白按钮 @anlyyao ([#4749](https://github.com/Tencent/tdesign-miniprogram/pull/4749))
+- `DropdownItem`: 禁用已展开的下拉菜单后，面板直接收起，不再接受选项操作 @anlyyao ([#4741](https://github.com/Tencent/tdesign-miniprogram/pull/4741))
+- `PullDownRefresh`: 修复测量位置为 undefined 时下拉刷新区域高度计算异常 @Kk25380 ([#4745](https://github.com/Tencent/tdesign-miniprogram/pull/4745))
+- `Toast`: 修复 `--td-toast-max-width` 大于 375rpx 时不生效 @Kk25380 ([#4748](https://github.com/Tencent/tdesign-miniprogram/pull/4748))
+
+### 🚧 Others
+
+- `Style`: 统一组件分割线变量，将 `@border-level-1-color` 替换为 `@component-stroke` @anlyyao ([#4743](https://github.com/Tencent/tdesign-miniprogram/pull/4743))
+
 ## 🌈 1.18.0 `2026-11-09`
 
 ### 🚀 Features
