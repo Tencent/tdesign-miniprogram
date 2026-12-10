@@ -133,8 +133,7 @@ width | String / Number | - | 列宽，可以作为最小宽度使用。当列�
 名称 | 默认值 | 描述
 -- | -- | --
 --td-table-body-text-color | @text-color-primary | -
---td-table-border-color | @component-border | -
---td-table-fixed-cell-border-color | @component-border | -
+--td-table-border-color | @component-stroke | -
 --td-table-font-size | @font-body-medium | -
 --td-table-header-bg-color | @bg-color-container | -
 --td-table-header-text-color | @text-color-placeholder | -

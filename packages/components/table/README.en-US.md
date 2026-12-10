@@ -71,8 +71,7 @@ The component provides the following CSS variables, which can be used to customi
 Name | Default Value | Description
 -- | -- | --
 --td-table-body-text-color | @text-color-primary | -
---td-table-border-color | @component-border | -
---td-table-fixed-cell-border-color | @component-border | -
+--td-table-border-color | @component-stroke | -
 --td-table-font-size | @font-body-medium | -
 --td-table-header-bg-color | @bg-color-container | -
 --td-table-header-text-color | @text-color-placeholder | -
