@@ -8,10 +8,16 @@
  *
  * 小程序 / APP 端不存在 document.fonts，直接跳过（原生渲染
  * 不走浏览器字体加载路径）。重复调用是幂等的：仅首次触发。
+ *
+ * ICON_FONT_URL 必须与 icon.less 中 @font-face 的 woff 地址逐字一致：
+ * 只有指向同一 URL，浏览器才会复用同一个请求而不是多下一次。
+ * 升级图标版本时 script/update-icons.mjs 会重写 icon.less，此常量要同步
+ * （__test__/font-preload.test.js 会比对两者，漏改会直接失败）。
  */
 
 const ICON_FONT_FAMILY = 't';
-const ICON_FONT_URL = 'https://tdesign.gtimg.com/icon/0.4.6/fonts/t.woff';
+
+export const ICON_FONT_URL = 'https://tdesign.gtimg.com/icon/0.4.6/fonts/t.woff';
 
 let iconFontLoadPromise: Promise<void> | null = null;
 
@@ -35,7 +41,10 @@ export function ensureIconFontLoaded(): Promise<void> {
     try {
       const face = new FontFace(ICON_FONT_FAMILY, `url(${ICON_FONT_URL}) format('woff')`);
       (document as any).fonts.add(face);
-      face.load().then(resolve, resolve);
+      face.load().then(
+        () => resolve(),
+        () => resolve()
+      );
     } catch (e) {
       resolve();
     }
