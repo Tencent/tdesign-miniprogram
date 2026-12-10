@@ -8,7 +8,7 @@ name | type | default | description | required
 -- | -- | -- | -- | --
 custom-style | Object | - | CSS(Cascading Style Sheets) | N
 disabled | Boolean | - | \- | N
-full-swipe | Boolean | false | \- | N
+full-swipe | Boolean | false | `1.1.0` | N
 left | Array | - | Typescript: `Array<SwipeActionItem>` | N
 opened | Boolean / Array | false | Typescript: `boolean \| Array<boolean>` | N
 right | Array | - | Typescript: `Array<SwipeActionItem>` `interface SwipeActionItem {text?: string; icon?: string \| object, className?: string; style?: string; onClick?: () => void; [key: string]: any }`. [see more ts definition](https://github.com/tencent/tdesign-miniprogram/blob/develop/packages/uniapp-components/swipe-cell/type.ts) | N
