@@ -27,10 +27,6 @@ export default {
   nextMonthBtnDisable: {
     type: Boolean,
   },
-  tId: {
-    type: String,
-    default: '',
-  },
   // realLocalText: {
   //   type: Object,
   //   default: () => ({}),

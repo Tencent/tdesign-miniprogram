@@ -62,10 +62,10 @@
       <block v-for="(item, index) in switchMode === 'none' ? months : currentMonth" :key="index">
         <block v-if="switchMode === 'none'" name="calendar-header">
           <calendar-header
+            :id="'year_' + item.year + '_month_' + item.month"
             :t-class="classPrefix + '__month'"
             :class-prefix="classPrefix + '-header'"
             :switch-mode="switchMode"
-            :t-id="'year_' + item.year + '_month_' + item.month"
             :title="
               getMonthTitle(
                 item.year,
