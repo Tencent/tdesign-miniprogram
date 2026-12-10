@@ -5,6 +5,48 @@ toc: false
 docClass: timeline
 ---
 
+## 🌈 1.1.0 `2026-12-10`
+
+### 🚀 Features
+
+- `Comment`: 新增 `Comment` 评论组件 @boomLL ([#4703](https://github.com/Tencent/tdesign-miniprogram/pull/4703))
+- `DropdownItem`: 新增 `keepLabelActive` 属性， 表示标题是否保持高亮（含菜单收起态），仅多选场景生效 @anlyyao ([#4678](https://github.com/Tencent/tdesign-miniprogram/pull/4678))
+- `Form`: `contentAlign` 属性新增 `center` 可选项 @anlyyao ([#4721](https://github.com/Tencent/tdesign-miniprogram/pull/4721))
+- `Icon`: 新增 `check-1`和 `remove-1` 图标 @uyarn ([icons#319](https://github.com/Tencent/tdesign-icons/pull/319)) ([#4704](https://github.com/Tencent/tdesign-miniprogram/pull/4704))
+- `Popup`: 新增 `maxWidth` 属性，仅顶部和底部弹出生效，配合基础居中样式适配宽屏 @remeovo ([#4742](https://github.com/Tencent/tdesign-miniprogram/pull/4742))
+- `SwipeCell`: 新增 `fullSwipe` 属性 @anlyyao ([#4747](https://github.com/Tencent/tdesign-miniprogram/pull/4747))
+- `Table`: 
+  - 新增 `ellipsis` 和 `ellipsisTitle` 属性 @anlyyao ([#4666](https://github.com/Tencent/tdesign-miniprogram/pull/4666))
+  - 优化存在固定列场景的阴影效果 @anlyyao ([#4746](https://github.com/Tencent/tdesign-miniprogram/pull/4746))
+
+### 🐞 Bug Fixes
+
+- `ActionSheet`: 支持列表项超出滚动 @anlyyao ([#4699](https://github.com/Tencent/tdesign-miniprogram/pull/4699))
+- `Calendar`: 修复 `switchMode` 为 `none` 时 `range` 无法定位到选中月份 @anlyyao ([#4750](https://github.com/Tencent/tdesign-miniprogram/pull/4750))
+- `Checkbox`: 
+  - 统一圆形图标描边宽度为 2px @anlyyao ([#4680](https://github.com/Tencent/tdesign-miniprogram/pull/4680))
+  - 优化组件内部图标实现路径，修复 `circle` 和 `rectangle` 图标的选中和非选中态直径不一致问题 @anlyyao ([#4680](https://github.com/Tencent/tdesign-miniprogram/pull/4680))
+- `Dialog`: 修复空字符串 `cancelBtn` 渲染出空白按钮 @anlyyao ([#4749](https://github.com/Tencent/tdesign-miniprogram/pull/4749))
+- `DropdownMenu`: 
+  - 修复 `label` 字重错误 @anlyyao ([#4712](https://github.com/Tencent/tdesign-miniprogram/pull/4712))
+  - `DropdownItem` 禁用已展开的下拉菜单后，面板直接收起，不再接受选项操作 @anlyyao ([#4741](https://github.com/Tencent/tdesign-miniprogram/pull/4741))
+- `Form`: 
+  - 修复默认配置下日期校验不支持 `-` 分隔符的问题 @kwy404 ([#4667](https://github.com/Tencent/tdesign-miniprogram/pull/4667))
+  - 调整 `FormItem` 结构使 `arrow` 仅与标签和输入框居中对齐 @anlyyao ([#4693](https://github.com/Tencent/tdesign-miniprogram/pull/4693))
+- `PullDownRefresh`: 修复测量位置为 undefined 时下拉刷新区域高度计算异常 @Kk25380 ([#4745](https://github.com/Tencent/tdesign-miniprogram/pull/4745))
+- `Radio`: 
+  - 统一圆形图标描边宽度为 2px @anlyyao ([#4680](https://github.com/Tencent/tdesign-miniprogram/pull/4680))
+  - 优化组件内部图标实现路径，修复 `circle` 图标的选中和非选中态直径不一致问题 @anlyyao ([#4680](https://github.com/Tencent/tdesign-miniprogram/pull/4680))
+- `Table`: 修复 Vue2 下打包编译问题 @novlan1 ([#4676](https://github.com/Tencent/tdesign-miniprogram/pull/4676))
+- `Toast`: 修复 `--td-toast-max-width` 大于 375rpx 时不生效 @Kk25380 ([#4748](https://github.com/Tencent/tdesign-miniprogram/pull/4748))
+- `TreeSelect`: 
+  - 修复零值/空字符串路径选择、外部值更新不同步及空选项时残留旧列的问题。 @dvd233 ([#4670](https://github.com/Tencent/tdesign-miniprogram/pull/4670))
+  - 修复切换父级后选中态丢失与叶子列闪烁的问题 @anlyyao ([#4752](https://github.com/Tencent/tdesign-miniprogram/pull/4752))
+
+### 🚧 Others
+
+- `Style`: 统一组件分割线变量，将 `@border-level-1-color` 替换为 `@component-stroke` @anlyyao ([#4743](https://github.com/Tencent/tdesign-miniprogram/pull/4743))
+
 ## 🌈 1.0.0 `2026-10-15`
 
 ### 🚀 Features
