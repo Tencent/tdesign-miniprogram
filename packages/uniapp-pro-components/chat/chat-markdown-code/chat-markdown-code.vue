@@ -12,6 +12,7 @@
       <text :class="classPrefix + '__text'" :decode="true">
         {{ node.text }}
       </text>
+      <chat-markdown-tail v-if="node.isTail" :content="node.tailContent" />
     </scroll-view>
   </view>
 </template>
@@ -20,9 +21,14 @@
 import { prefix } from '@tdesign/uniapp/common/config';
 import { uniComponent } from '@tdesign/uniapp/common/src/index';
 
+import chatMarkdownTail from '../chat-markdown-tail/chat-markdown-tail.vue';
+
 const name = `${prefix}-chat-markdown-code`;
 
 export default {
+  components: {
+    chatMarkdownTail,
+  },
   ...uniComponent({
     name,
     options: {
