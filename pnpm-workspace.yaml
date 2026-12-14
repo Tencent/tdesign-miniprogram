@@ -119,7 +119,7 @@ catalog:
   lodash.camelcase: ^4.3.0
   lodash.upperfirst: ^4.3.1
   marked: ^18.4.1
-  marked-cjk-friendly: ~0.1.3
+  marked-cjk-friendly: ^0.1.3
   merge2: ^1.4.1
   mockdate: ^3.0.5
   npm-run-all2: ^8.0.4
