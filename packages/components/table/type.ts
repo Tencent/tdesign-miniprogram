@@ -4,8 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { LoadingProps } from '../loading/index';
-import { PopupProps } from '../popup/index';
+import type { LoadingProps } from '../loading/index';
+import type { PopupProps } from '../popup/index';
 import type { ClassName } from '../common/common';
 
 export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
@@ -241,15 +241,15 @@ export interface TdPrimaryTableProps {
 
 export interface PrimaryTableCol {
   /**
+   * 该列是否支持排序
+   * @default false
+   */
+  sorter?: boolean;
+  /**
    * 当前列支持排序的方式，desc 表示当前列只能进行降序排列；asc 表示当前列只能进行升序排列；all 表示当前列既可升序排列，又可以降序排列
    * @default all
    */
   sortType?: SortType;
-  /**
-   * 该列是否支持排序。值为 true 表示该列支持排序；值类型为函数，表示对本地数据 `data` 进行排序，返回值参考 [MDN Array.sort](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)。泛型 T 指表格数据类型
-   * @default false
-   */
-  sorter?: boolean;
 }
 
 export type TableRowspanAndColspanFunc<T extends TableRowData = TableRowData> = (
