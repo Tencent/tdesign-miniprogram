@@ -223,7 +223,7 @@ jobs:
             core.setOutput('comment', comment);
 
       - name: comment
-        uses: TDesignOteam/workflows/actions/maintain-one-comment@b716e34395641bbc829620751a1e5719f5586de7 # main
+        uses: TDesignOteam/workflows/actions/maintain-one-comment@main
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           number: ${{ needs.preview-context.outputs.pr_id }}
