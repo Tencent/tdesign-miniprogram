@@ -21,7 +21,13 @@ jobs:
 
       - name: Output pr id
         id: pr
-        run: echo "id=$(cat pr-id.txt)" >> $GITHUB_OUTPUT
+        run: |
+          pr_id=$(cat pr-id.txt)
+          if ! [[ "$pr_id" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid PR id in pr-id.txt: expected digits only"
+            exit 1
+          fi
+          echo "id=$pr_id" >> "$GITHUB_OUTPUT"
 
       - name: auto-changelog
         uses: TDesignOteam/flow-pilot-action@develop
