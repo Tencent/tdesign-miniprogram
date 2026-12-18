@@ -3,6 +3,8 @@ const path = require('path');
 
 const { processLess } = require('./less');
 const { processTs } = require('./typescript');
+const { transformFile } = require('../../../../../script/transform-unicode-regex');
+const { needsChatNpm, rewriteChatNpmImports } = require('./chat-npm');
 
 async function copy({ relativePath, filePath, config }) {
   // 兼容 Windows：glob 返回 / 分隔的路径，统一用 / 分割
@@ -30,6 +32,18 @@ async function copy({ relativePath, filePath, config }) {
 
   if (!lessResult && !tsResult) {
     fs.copyFileSync(filePath, targetPath);
+  }
+
+  if (/\.(js|mjs|cjs)$/.test(targetPath)) {
+    // chat 依赖以裸包名导入：在写入出口编译到目标目录的 npm/ 并改写为相对路径，源码树保持干净
+    const source = fs.readFileSync(targetPath, 'utf8');
+    if (needsChatNpm(source)) {
+      fs.writeFileSync(targetPath, rewriteChatNpmImports(source, targetPath, config.targetDir));
+    }
+    // 与小程序端 gulp 构建保持一致：产物中的正则 Unicode 属性转义（\p{L} 等）在小程序/uni-app
+    // 部分真机引擎上会抛 SyntaxError，导致 marked 加载失败、组件注册失败（issue #4694 / #4740）。
+    // 在唯一的写入出口统一展开，release 与 watch 两条链路都会覆盖。
+    transformFile(targetPath);
   }
 
   const cwd = path.resolve(__dirname, '../../../../../');

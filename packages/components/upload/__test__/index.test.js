@@ -89,7 +89,7 @@ describe('upload', () => {
       const comp = simulate.render(id);
       comp.attach(document.createElement('parent-wrapper'));
       const $upload = comp.querySelector('.upload >>> .t-upload');
-      // expect(comp.toJSON()).toMatchSnapshot();;
+      // expect(comp.toJSON()).toMatchSnapshot();
       if (VIRTUAL_HOST) {
         expect($upload.dom.getAttribute('style').includes(`${comp.data.style}; ${comp.data.customStyle}`)).toBeTruthy();
       } else {

@@ -10,12 +10,18 @@
       <!-- 光标：默认内置 tail 组件 -->
       <t-chat-markdown
         v-if="segmentedValue === 'cursor'"
+        key="cursor"
         :content="content"
         :streaming="streaming"
         @click="handleNodeTap"
       />
       <!-- 无动画：不传 streaming -->
-      <t-chat-markdown v-else-if="segmentedValue === 'no-animation'" :content="content" @click="handleNodeTap" />
+      <t-chat-markdown
+        v-else-if="segmentedValue === 'no-animation'"
+        key="no-animation"
+        :content="content"
+        @click="handleNodeTap"
+      />
     </scroll-view>
   </view>
 </template>
@@ -38,7 +44,7 @@ export default {
   data() {
     return {
       content: '',
-      streaming: { hasNextChunk: false, tail: true },
+      streaming: { hasNextChunk: false, tail: true, completeSyntax: true },
       segmentedOptions: [
         { value: 'cursor', label: '光标' },
         { value: 'no-animation', label: '无动画' },
@@ -71,13 +77,13 @@ export default {
         return;
       }
 
-      this.streaming = { hasNextChunk: true, tail: true };
+      this.streaming = { hasNextChunk: true, tail: true, completeSyntax: true };
       let index = 0;
       this.timer = setInterval(() => {
         index += CHUNK_SIZE;
         const isDone = index >= markdownData.length;
         this.content = markdownData.slice(0, index);
-        this.streaming = { hasNextChunk: !isDone, tail: true };
+        this.streaming = { hasNextChunk: !isDone, tail: true, completeSyntax: true };
         if (isDone) {
           clearInterval(this.timer);
           this.timer = null;

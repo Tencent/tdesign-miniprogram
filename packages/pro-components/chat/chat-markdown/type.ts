@@ -16,7 +16,7 @@ export interface TdChatMarkdownProps {
   };
   /**
    * Markdown 解析器基础配置
-   * @default { gfm: true, pedantic: false, breaks: true }
+   * @default { gfm: true, pedantic: false, breaks: true, cjkFriendly: true }
    */
   options?: {
     type: ObjectConstructor;
@@ -36,6 +36,7 @@ export interface TdChatContentMDOptions {
   pedantic?: boolean;
   smartLists?: boolean;
   breaks?: boolean;
+  cjkFriendly?: boolean;
 }
 
 export interface TdChatMarkdownStreamingOptions {
