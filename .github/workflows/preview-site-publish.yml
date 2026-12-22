@@ -23,7 +23,7 @@ jobs:
       tdesign_uniapp_chat_domain: ${{ steps.tdesign-uniapp-chat-domain.outputs.tdesign_uniapp_chat_domain }}
     steps:
       - name: Download pr id
-        uses: dawidd6/action-download-artifact@v12
+        uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: preview-context
     steps:
-      - uses: dawidd6/action-download-artifact@v12
+      - uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
@@ -85,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: preview-context
     steps:
-      - uses: dawidd6/action-download-artifact@v12
+      - uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
@@ -102,7 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: preview-context
     steps:
-      - uses: dawidd6/action-download-artifact@v12
+      - uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
@@ -119,7 +119,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: preview-context
     steps:
-      - uses: dawidd6/action-download-artifact@v12
+      - uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
@@ -142,11 +142,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
-      issues: write
+      pull-requests: write
     steps:
       - name: jobs report
         id: report
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PR_ID: ${{ needs.preview-context.outputs.pr_id }}
           TDESIGN_MINIPROGRAM_DOMAIN: ${{ needs.preview-context.outputs.tdesign_miniprogram_domain }}
