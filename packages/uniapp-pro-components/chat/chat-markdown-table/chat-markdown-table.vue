@@ -4,8 +4,8 @@
       <view :class="classPrefix + '__thead'">
         <view :class="classPrefix + '__tr'">
           <block v-for="(th, j) in node.header" :key="j">
-            <view :class="classPrefix + '__th'" :style="'text-align:' + node.align[j] || 'left' + ';'">
-              <chat-markdown-node :nodes="th.tokens" />
+            <view :class="classPrefix + '__th'" :style="'text-align:' + (node.align[j] || 'left') + ';'">
+              <t-chat-markdown-node :nodes="th.tokens" />
             </view>
           </block>
         </view>
@@ -14,8 +14,8 @@
         <block v-for="(row, k) in node.rows" :key="k">
           <view :class="classPrefix + '__tr'">
             <block v-for="(cell, l) in row" :key="l">
-              <view :class="classPrefix + '__td'" :style="'text-align:' + node.align[l] || 'left' + ';'">
-                <chat-markdown-node :nodes="cell.tokens" />
+              <view :class="classPrefix + '__td'" :style="'text-align:' + (node.align[l] || 'left') + ';'">
+                <t-chat-markdown-node :nodes="cell.tokens" />
               </view>
             </block>
           </view>
@@ -29,14 +29,17 @@
 import { prefix } from '@tdesign/uniapp/common/config';
 import { uniComponent } from '@tdesign/uniapp/common/src/index';
 
-// 循环引用，未真正使用！
-import chatMarkdownNode from '../chat-markdown-node/chat-markdown-node';
+// #ifdef MP
+import TChatMarkdownNode from '../chat-markdown-node/chat-markdown-node.vue';
+// #endif
 
 const name = `${prefix}-chat-markdown-table`;
 
 export default {
   components: {
-    chatMarkdownNode,
+    // #ifdef MP
+    TChatMarkdownNode,
+    // #endif
   },
   ...uniComponent({
     name,
@@ -82,3 +85,6 @@ export default {
 };
 </script>
 <style scoped src="./chat-markdown-table.css"></style>
+<style scoped>
+@import '../chat-markdown/chat-markdown.css';
+</style>

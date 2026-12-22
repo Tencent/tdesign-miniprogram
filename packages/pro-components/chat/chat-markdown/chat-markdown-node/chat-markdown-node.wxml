@@ -41,7 +41,7 @@
     </view>
   </block>
   <block wx:elif="{{item.type==='code'}}">
-    <chat-markdown-code node="{{item}}" theme="{{theme}}" generic:tail-component="tail-component" />
+    <chat-markdown-code node="{{item}}" generic:tail-component="tail-component" />
   </block>
 
   <!-- Inlines -->
