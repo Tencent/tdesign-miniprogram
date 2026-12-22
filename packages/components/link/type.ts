@@ -30,11 +30,11 @@ export interface TdLinkProps {
     value?: boolean;
   };
   /**
-   * 与 navigator 原生组件属性保持一致，具体使用参考：[微信开放文档](https://developers.weixin.qq.com/miniprogram/dev/component/navigator.html)。使用时请将形如 `open-type` 风格的属性名改为 `openType` 风格
+   * 跳转页面参数。url 指跳转路径；events 页面间通信接口；routeType 自定义路由类型；delta 返回的页面数，具体可参考：[微信开放文档](https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.switchTab.html)。
    */
   navigatorProps?: {
     type: ObjectConstructor;
-    value?: object;
+    value?: navigatePropsValue;
   };
   /**
    * 前置图标
@@ -73,4 +73,12 @@ export interface TdLinkProps {
     type: BooleanConstructor;
     value?: boolean;
   };
+}
+
+export interface navigatePropsValue {
+  type: 'switchTab' | 'reLaunch' | 'redirectTo' | 'navigateTo' | 'navigateBack';
+  url: string;
+  events?: object;
+  routeType?: string;
+  delta?: number;
 }
