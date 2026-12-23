@@ -3,7 +3,7 @@
 exports[`Grid Grid badge demo works fine 1`] = `
 <badge>
   <t-grid
-    class="t-grid badge"
+    class="badge"
   >
     <t-grid-item
       badgeProps="{{

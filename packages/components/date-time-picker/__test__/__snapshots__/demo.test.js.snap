@@ -167,7 +167,6 @@ exports[`DateTimePicker DateTimePicker year-month-date demo works fine 1`] = `
 <year-month-date>
   <t-cell
     arrow="{{true}}"
-    class="test"
     data-mode="date"
     hover="{{true}}"
     note=""

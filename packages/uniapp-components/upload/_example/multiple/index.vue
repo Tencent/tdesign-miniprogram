@@ -1,5 +1,5 @@
 <template>
-  <view class="wrapper">
+  <view>
     <t-upload
       :media-type="['video', 'image']"
       :files="originFiles"

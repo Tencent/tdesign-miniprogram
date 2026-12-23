@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block demo-navbar" title="Tag" />
+    <t-demo-navbar custom-class="demo-navbar" title="Tag" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="demo">
         <view class="demo-title"> Tag 标签 </view>

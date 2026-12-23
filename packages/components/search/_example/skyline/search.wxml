@@ -1,5 +1,5 @@
 <view class="skyline">
-  <t-navbar title="Search" leftArrow />
+  <t-navbar title="Search" leftArrow placeholder zIndex="{{999}}" />
   <scroll-view scroll-y type="list" class="scroll-view">
     <view class="demo-title">Search 搜索框</view>
     <view class="demo-desc">用于用户输入搜索信息，并进行页面内容搜索。</view>

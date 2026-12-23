@@ -1,5 +1,5 @@
 <view class="custom-navbar">
-  <t-navbar class="demo-navbar" title="Form" leftArrow placeholder zIndex="{{99}}" />
+  <t-navbar class="demo-navbar" title="Form" leftArrow placeholder zIndex="{{999}}" />
 </view>
 <t-demo-header
   title="Form 表单"

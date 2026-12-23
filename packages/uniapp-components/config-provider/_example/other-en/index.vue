@@ -1,35 +1,37 @@
 <template>
-  <t-config-provider :global-config="globalConfig">
-    <!-- Rate -->
-    <view class="rate-demo-cell">
-      <view class="rate-demo-cell__title"> Rating </view>
-      <t-rate :value="rateValue" show-text @change="onRateChange" />
-    </view>
+  <view>
+    <t-config-provider :global-config="globalConfig">
+      <!-- Rate -->
+      <view class="rate-demo-cell">
+        <view class="rate-demo-cell__title"> Rating </view>
+        <t-rate :value="rateValue" show-text @change="onRateChange" />
+      </view>
 
-    <!-- Calendar -->
-    <t-calendar
-      :visible="visible"
-      :value="value"
-      @update:visible="visible = $event"
-      @confirm="handleCalendarConfirm"
-      @close="onCalendarClose"
-    />
-    <t-cell arrow title="Single select date" :note="formatTimestamp(value)" @click="handleCalendar" />
+      <!-- Calendar -->
+      <t-calendar
+        :visible="visible"
+        :value="value"
+        @update:visible="visible = $event"
+        @confirm="handleCalendarConfirm"
+        @close="onCalendarClose"
+      />
+      <t-cell arrow title="Single select date" :note="formatTimestamp(value)" @click="handleCalendar" />
 
-    <!-- DateTimePicker -->
-    <t-cell title="Select time" hover :note="dateText || 'YY-MM-DD'" arrow @click="showDatePicker" />
+      <!-- DateTimePicker -->
+      <t-cell title="Select time" hover :note="dateText || 'YY-MM-DD'" arrow @click="showDatePicker" />
 
-    <t-date-time-picker
-      auto-close
-      :visible="dateVisible"
-      mode="date"
-      :default-value="date"
-      format="YYYY-MM-DD"
-      @update:visible="dateVisible = $event"
-      @change="onDateConfirm"
-      @cancel="hideDatePicker"
-    />
-  </t-config-provider>
+      <t-date-time-picker
+        auto-close
+        :visible="dateVisible"
+        mode="date"
+        :default-value="date"
+        format="YYYY-MM-DD"
+        @update:visible="dateVisible = $event"
+        @change="onDateConfirm"
+        @cancel="hideDatePicker"
+      />
+    </t-config-provider>
+  </view>
 </template>
 
 <script>

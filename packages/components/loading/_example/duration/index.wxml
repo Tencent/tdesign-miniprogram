@@ -1,8 +1,8 @@
 <t-loading
   theme="{{ skylineRender ? 'spinner' : 'circular'}}"
-  size="52rpx"
+  size="56rpx"
   text="加载中..."
-  t-class-text="text-l"
+  class="medium"
   duration="{{2000 - duration}}"
 ></t-loading>
 <view class="slider-container">

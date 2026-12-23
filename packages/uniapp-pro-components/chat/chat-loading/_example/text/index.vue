@@ -1,8 +1,6 @@
 <template>
   <view class="chat-example">
-    <view class="chat-example-block">
-      <t-chat-loading animation="dots" text="加载中..." />
-    </view>
+    <t-chat-loading animation="dots" text="加载中..." />
   </view>
 </template>
 

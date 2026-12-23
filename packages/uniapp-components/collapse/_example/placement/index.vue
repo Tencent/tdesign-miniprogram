@@ -1,5 +1,5 @@
 <template>
-  <view class="wrapper">
+  <view>
     <t-collapse :value="activeValues" @change="handleChange">
       <t-collapse-panel header="折叠面板标题" placement="top" :value="0" expand-icon>
         此处可自定义内容此处可自定义内容此处可自定义内容此处可自定义内容此处可自定义内容此处可自定义内容此处可自定义内容此处可自定义内容

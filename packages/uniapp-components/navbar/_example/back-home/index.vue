@@ -8,8 +8,8 @@
             aria-role="button"
             aria-label="返回"
             name="chevron-left"
-            :t-class="getIconTClass('back')"
-            :class="'' + getIconClass('back')"
+            :t-class="getIconTClass('')"
+            :class="'' + getIconClass('')"
             @click="onBack"
           />
           <t-icon
@@ -60,7 +60,7 @@ export default {
       return !canUseVirtualHost() ? this.getIconRealClass(name) : '';
     },
     getIconRealClass(name) {
-      return `custom-capsule__icon ${name}`;
+      return name ? `custom-capsule__icon ${name}` : 'custom-capsule__icon';
     },
   },
 };

@@ -210,7 +210,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -260,7 +259,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -310,7 +308,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -375,7 +372,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -425,7 +421,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -475,7 +470,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -525,7 +519,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -575,7 +568,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view
@@ -625,7 +617,6 @@ exports[`dropdown-menu :base 1`] = `
                           <t-radio
                             class="t-dropdown-item__radio-item t-class-column-item"
                             tabindex="0"
-                            tClass="radio"
                             tClassLabel="t-class-column-item-label"
                           >
                             <wx-view

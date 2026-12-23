@@ -2,15 +2,13 @@
   <view>
     <t-toast ref="t-toast" />
 
-    <view class="box">
-      <view class="toast-example">
-        <t-button theme="primary" size="large" variant="outline" :style="buttonStyle" @click="handleShow">
-          显示提示
-        </t-button>
-        <t-button theme="primary" size="large" variant="outline" :style="buttonStyle" @click="handleHide">
-          关闭提示
-        </t-button>
-      </view>
+    <view class="toast-example">
+      <t-button theme="primary" size="large" variant="outline" :style="buttonStyle" @click="handleShow">
+        显示提示
+      </t-button>
+      <t-button theme="primary" size="large" variant="outline" :style="buttonStyle" @click="handleHide">
+        关闭提示
+      </t-button>
     </view>
   </view>
 </template>

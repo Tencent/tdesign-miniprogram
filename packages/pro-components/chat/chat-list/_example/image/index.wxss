@@ -3,17 +3,11 @@
   box-sizing: border-box;
 }
 
-.image-chat .t-chat__list {
-  padding: 0 0 0 0;
-  box-sizing: border-box;
-}
-
 .t-chat-message {
   padding: 0 32rpx;
 }
 
-.image-chat .assistant,
-.image-chat .assistant .t-chat__detail {
+.image-chat .assistant {
   width: 100%;
 }
 

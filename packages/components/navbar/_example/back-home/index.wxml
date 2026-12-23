@@ -6,7 +6,7 @@
       aria-role="button"
       aria-label="返回"
       name="chevron-left"
-      class="custom-capsule__icon back"
+      class="custom-capsule__icon"
     />
     <t-icon
       size="40rpx"

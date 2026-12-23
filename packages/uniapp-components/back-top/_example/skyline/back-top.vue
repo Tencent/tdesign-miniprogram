@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block" title="BackTop" />
+    <t-demo-navbar custom-class="demo-navbar" title="BackTop" />
     <scroll-view scroll-y type="list" class="scroll-view" :scroll-top="scrollTo" @scroll="onScroll">
       <view class="demo">
         <view class="demo-title"> BackTop 返回顶部 </view>

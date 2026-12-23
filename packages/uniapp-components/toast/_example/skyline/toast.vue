@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block demo-navbar" title="Toast" />
+    <t-demo-navbar custom-class="demo-navbar" title="Toast" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="demo">
         <view class="demo-title"> Toast 轻提示 </view>

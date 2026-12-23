@@ -2,7 +2,6 @@
   <view>
     <t-form
       ref="form"
-      class="form"
       :data="formData"
       :rules="rules"
       reset-type="empty"

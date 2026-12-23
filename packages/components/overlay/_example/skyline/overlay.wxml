@@ -1,5 +1,5 @@
 <view class="skyline">
-  <t-navbar class="demo-navbar" title="Overlay" leftArrow />
+  <t-navbar class="demo-navbar" title="Overlay" leftArrow placeholder />
   <scroll-view scroll-y type="list" class="scroll-view">
     <view class="demo">
       <view class="demo-title">Overlay 遮罩层</view>

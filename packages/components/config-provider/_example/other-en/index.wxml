@@ -18,16 +18,7 @@
   <t-cell arrow title="Single select date" note="{{_this.formatTimestamp(value)}}" bind:tap="handleCalendar" />
 
   <!-- date-time-picker -->
-  <t-cell
-    title="Select time"
-    hover
-    note="{{dateText || 'YY-MM-DD'}}"
-    arrow
-    data-mode="date"
-    bindtap="showPicker"
-    class="test"
-    t-class="panel-item"
-  />
+  <t-cell title="Select time" hover note="{{dateText || 'YY-MM-DD'}}" arrow data-mode="date" bindtap="showPicker" />
 
   <t-date-time-picker
     auto-close

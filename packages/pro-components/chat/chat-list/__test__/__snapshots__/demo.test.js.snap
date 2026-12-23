@@ -87,7 +87,6 @@ exports[`ChatList ChatList base demo works fine 1`] = `
           "share",
         ]
       }}"
-      class="popover-actionbar"
       longPressPosition="{{null}}"
       placement="longpress"
       bind:actions="handlePopoverAction"
@@ -145,7 +144,6 @@ exports[`ChatList ChatList code demo works fine 1`] = `
       </wx-view>
     </t-chat>
     <t-chat-actionbar
-      class="popover-actionbar"
       longPressPosition="{{null}}"
       placement="longpress"
       bind:actions="handlePopoverAction"
@@ -160,7 +158,7 @@ exports[`ChatList ChatList code demo works fine 1`] = `
 exports[`ChatList ChatList custom demo works fine 1`] = `
 <custom>
   <wx-view
-    class="chat-box chart-chat"
+    class="chat-box"
     style="height: calc(100vh - 96rpx - 60px);"
   >
     <t-chat>
@@ -210,7 +208,6 @@ exports[`ChatList ChatList custom demo works fine 1`] = `
       </wx-view>
     </t-chat>
     <t-chat-actionbar
-      class="popover-actionbar"
       longPressPosition="{{null}}"
       placement="longpress"
       bind:actions="handlePopoverAction"
@@ -298,7 +295,6 @@ exports[`ChatList ChatList docs demo works fine 1`] = `
       </wx-view>
     </t-chat>
     <t-chat-actionbar
-      class="popover-actionbar"
       longPressPosition="{{null}}"
       placement="longpress"
       bind:actions="handlePopoverAction"
@@ -391,7 +387,6 @@ exports[`ChatList ChatList hook-component demo works fine 1`] = `
       </wx-view>
     </t-chat>
     <t-chat-actionbar
-      class="popover-actionbar"
       longPressPosition="{{null}}"
       placement="longpress"
       bind:actions="handlePopoverAction"
@@ -456,7 +451,6 @@ exports[`ChatList ChatList image demo works fine 1`] = `
       </wx-view>
     </t-chat>
     <t-chat-actionbar
-      class="popover-actionbar"
       longPressPosition="{{null}}"
       placement="longpress"
       bind:actions="handlePopoverAction"

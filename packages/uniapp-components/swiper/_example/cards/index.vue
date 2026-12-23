@@ -14,10 +14,9 @@
       @change="onChange"
     />
 
-    <view class="box" style="height: 42px" />
+    <view style="height: 42px" />
 
     <t-swiper
-      class="scale-card-theme"
       :current="current"
       :autoplay="autoplay"
       :duration="duration"
