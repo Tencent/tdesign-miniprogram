@@ -114,9 +114,7 @@ exports[`ColorPicker ColorPicker use-popup demo works fine 1`] = `
     variant="outline"
     bind:tap="handlePopup"
   >
-    
-  弹窗形式的颜色选择器
-
+     弹窗形式的颜色选择器 
   </t-button>
 </use-popup>
 `;
