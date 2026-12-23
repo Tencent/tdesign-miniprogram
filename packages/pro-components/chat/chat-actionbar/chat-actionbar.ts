@@ -184,7 +184,7 @@ export default class ChatActionbar extends SuperComponent {
         const child = this.selectComponent('.popover');
         const query = this.createSelectorQuery().in(child);
 
-        query.select('.t-popover').boundingClientRect();
+        query.select(`.${prefix}-popover`).boundingClientRect();
         query.exec((res) => {
           const [rect] = res;
 

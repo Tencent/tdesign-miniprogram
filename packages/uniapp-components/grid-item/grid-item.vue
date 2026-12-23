@@ -266,8 +266,9 @@ export default {
 };
 </script>
 <style scoped src="./grid-item.css"></style>
-<style scoped>
-.t-grid-item__content--left {
+<style scoped lang="less">
+@import '../common/style/base.less';
+.@{prefix}-grid-item__content--left {
   width: 100%;
   box-sizing: border-box;
 }
