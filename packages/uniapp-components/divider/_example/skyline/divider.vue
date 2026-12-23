@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="demo-navbar block" title="Divider" />
+    <t-demo-navbar custom-class="demo-navbar" title="Divider" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="demo">
         <view class="demo-title"> Divider 分割线 </view>

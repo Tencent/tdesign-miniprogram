@@ -1,5 +1,5 @@
 <template>
-  <view class="mobile-comment">
+  <view>
     <t-comment
       :avatar="avatar"
       content="这是一段很长很长很长很长很长很长的评论内容。"
@@ -174,10 +174,6 @@ export default {
 
 <style lang="less">
 .mobile-comment {
-  // 禁用按钮点击态样式
-  --td-button-default-text-active-bg-color: transparent;
-  --td-button-default-active-border-color: transparent;
-
   &__author {
     display: flex;
     align-items: center;
@@ -209,6 +205,9 @@ export default {
     }
 
     &-button {
+      // 禁用按钮点击态样式
+      --td-button-default-text-active-bg-color: transparent;
+      --td-button-default-active-border-color: transparent;
       --td-button-default-color: var(--td-text-color-placeholder);
       --td-button-medium-padding-horizontal: calc(var(--td-spacer) / 2);
       --td-button-medium-font: var(--td-font-body-small);

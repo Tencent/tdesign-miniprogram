@@ -1,5 +1,7 @@
 <template>
-  <t-qrcode value="https://tdesign.tencent.com/" level="M" status="active" />
+  <view>
+    <t-qrcode value="https://tdesign.tencent.com/" level="M" status="active" />
+  </view>
 </template>
 
 <script>

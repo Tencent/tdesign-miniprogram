@@ -1,17 +1,12 @@
 <template>
   <view class="chat-example">
-    <!-- <view class="chat-example-block">
-    <t-chat-loading animation="skeleton" />
-  </view> -->
-    <view class="chat-example-block">
-      <t-chat-loading animation="gradient" />
-    </view>
-    <view class="chat-example-block">
-      <t-chat-loading animation="moving" />
-    </view>
-    <view class="chat-example-block">
-      <t-chat-loading animation="dots" />
-    </view>
+    <!-- <t-chat-loading animation="skeleton" /> -->
+
+    <t-chat-loading animation="gradient" />
+
+    <t-chat-loading animation="moving" />
+
+    <t-chat-loading animation="dots" />
   </view>
 </template>
 

@@ -34,17 +34,17 @@
               <view :class="'file ' + classPrefix + '__file ' + (removable ? classPrefix + '__file--removable' : '')">
                 <view class="image">
                   <block v-if="item.status === 'pending'">
-                    <view :class="'loading ' + classPrefix + '__file--pending'">
+                    <view :class="classPrefix + '__file--pending'">
                       <t-loading theme="circular" size="48rpx" />
                     </view>
                   </block>
                   <block v-else-if="item.status === 'fail'">
-                    <view :class="'fail ' + classPrefix + '__file--fail'">
+                    <view :class="classPrefix + '__file--fail'">
                       <t-loading theme="circular" size="48rpx" />
                     </view>
                   </block>
                   <block v-else-if="item.status === 'error'">
-                    <view :class="'error ' + classPrefix + '__file--error'">
+                    <view :class="classPrefix + '__file--error'">
                       <t-loading theme="circular" size="48rpx" />
                     </view>
                   </block>

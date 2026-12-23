@@ -31,7 +31,7 @@ export default {
     options: {
       styleIsolation: 'shared',
     },
-    externalClasses: ['t-class'],
+    externalClasses: [`${prefix}-class`],
     mixins: [ParentMixin(RELATION_MAP.GridItem)],
     props: {
       ...props,

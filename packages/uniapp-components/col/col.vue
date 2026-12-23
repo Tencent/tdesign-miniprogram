@@ -45,8 +45,9 @@ export default {
 };
 </script>
 <style scoped src="./col.css"></style>
-<style scoped>
-.t-col {
+<style scoped lang="less">
+@import '../common/style/base.less';
+.@{prefix}-col {
   /* 适配 qq 小程序等 */
   display: unset;
   float: left;

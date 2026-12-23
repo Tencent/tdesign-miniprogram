@@ -139,7 +139,6 @@ exports[`Checkbox Checkbox right demo works fine 1`] = `
     value="1"
   />
   <wx-view
-    class="box"
     style="height: 32rpx"
   />
   <t-checkbox
@@ -296,7 +295,6 @@ exports[`Checkbox Checkbox type demo works fine 1`] = `
     label="多选"
   />
   <wx-view
-    class="box"
     style="height: 32rpx"
   />
   <t-checkbox
@@ -305,7 +303,6 @@ exports[`Checkbox Checkbox type demo works fine 1`] = `
     label="多选"
   />
   <wx-view
-    class="box"
     style="height: 32rpx"
   />
   <t-checkbox

@@ -8,83 +8,81 @@ exports[`ColorPicker ColorPicker base demo works fine 1`] = `
 
 exports[`ColorPicker ColorPicker format demo works fine 1`] = `
 <format>
-  <wx-view>
+  <wx-view
+    class="format-line"
+  >
     <wx-view
-      class="format-line"
+      class="format-item active"
+      data-format="CSS"
+      catch:tap="clickFormat"
     >
-      <wx-view
-        class="format-item active"
-        data-format="CSS"
-        catch:tap="clickFormat"
-      >
-        <t-icon
-          customStyle="position: absolute; top: 4rpx; left: 4rpx; color: #fff; z-index: 1;"
-          name="check"
-          size="14"
-        />
-        
-      CSS
-    
-      </wx-view>
-      <wx-view
-        class="format-item "
-        data-format="HEX"
-        catch:tap="clickFormat"
-      >
-        
-      HEX
-    
-      </wx-view>
-      <wx-view
-        class="format-item "
-        data-format="RGB"
-        catch:tap="clickFormat"
-      >
-        
-      RGB
-    
-      </wx-view>
+      <t-icon
+        customStyle="position: absolute; top: 4rpx; left: 4rpx; color: #fff; z-index: 1;"
+        name="check"
+        size="14"
+      />
+      
+    CSS
+  
     </wx-view>
     <wx-view
-      class="format-line"
+      class="format-item "
+      data-format="HEX"
+      catch:tap="clickFormat"
     >
-      <wx-view
-        class="format-item "
-        data-format="HSL"
-        catch:tap="clickFormat"
-      >
-        
-      HSL
-    
-      </wx-view>
-      <wx-view
-        class="format-item "
-        data-format="HSV"
-        catch:tap="clickFormat"
-      >
-        
-      HSV
-    
-      </wx-view>
-      <wx-view
-        class="format-item "
-        data-format="CMYK"
-        catch:tap="clickFormat"
-      >
-        
-      CMYK
-    
-      </wx-view>
+      
+    HEX
+  
     </wx-view>
-    <t-color-picker
-      enableAlpha="{{true}}"
-      format="CSS"
-      type="multiple"
-      value="#7bd60b"
-      bind:change="onChange"
-      bind:palette-bar-change="onPaletteBarChange"
-    />
+    <wx-view
+      class="format-item "
+      data-format="RGB"
+      catch:tap="clickFormat"
+    >
+      
+    RGB
+  
+    </wx-view>
   </wx-view>
+  <wx-view
+    class="format-line"
+  >
+    <wx-view
+      class="format-item "
+      data-format="HSL"
+      catch:tap="clickFormat"
+    >
+      
+    HSL
+  
+    </wx-view>
+    <wx-view
+      class="format-item "
+      data-format="HSV"
+      catch:tap="clickFormat"
+    >
+      
+    HSV
+  
+    </wx-view>
+    <wx-view
+      class="format-item "
+      data-format="CMYK"
+      catch:tap="clickFormat"
+    >
+      
+    CMYK
+  
+    </wx-view>
+  </wx-view>
+  <t-color-picker
+    enableAlpha="{{true}}"
+    format="CSS"
+    type="multiple"
+    value="#7bd60b"
+    bind:change="onChange"
+    bind:palette-bar-change="onPaletteBarChange"
+  />
 </format>
 `;
 
@@ -112,14 +110,11 @@ exports[`ColorPicker ColorPicker use-popup demo works fine 1`] = `
   <t-button
     block="{{true}}"
     size="large"
-    tClass="wrapper"
     theme="primary"
     variant="outline"
     bind:tap="handlePopup"
   >
-    
-  弹窗形式的颜色选择器
-
+     弹窗形式的颜色选择器 
   </t-button>
 </use-popup>
 `;

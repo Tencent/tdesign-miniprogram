@@ -1,5 +1,5 @@
 <view class="skyline">
-  <t-navbar class="block" title="Stepper" left-arrow />
+  <t-navbar title="Stepper" leftArrow placeholder />
   <scroll-view scroll-y type="list" class="scroll-view">
     <view class="demo">
       <view class="demo-title">Stepper 步进器</view>

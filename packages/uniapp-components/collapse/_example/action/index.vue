@@ -1,5 +1,5 @@
 <template>
-  <view class="wrapper">
+  <view>
     <t-collapse :value="activeValues" @change="handleChange">
       <t-collapse-panel
         header="折叠面板标题"

@@ -43,7 +43,6 @@
       <!-- 长按弹出操作栏 -->
       <t-chat-actionbar
         ref="popoverActionbar"
-        class="popover-actionbar"
         placement="longpress"
         :long-press-position="longPressPosition"
         @actions="handlePopoverAction"
@@ -373,11 +372,6 @@ export default {
 <style>
 .chat-box {
   padding-top: 32rpx;
-  box-sizing: border-box;
-}
-
-.t-chat__list {
-  padding: 0 0 0 32rpx;
   box-sizing: border-box;
 }
 

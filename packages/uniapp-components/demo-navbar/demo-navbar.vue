@@ -6,7 +6,7 @@
     :left-arrow="leftArrow"
     :delta="-1"
     placeholder
-    :z-index="99"
+    :z-index="zIndex"
     @go-back="onDemoGoBack"
   />
   <!-- #endif -->
@@ -34,6 +34,10 @@ export default {
     leftArrow: {
       type: Boolean,
       default: true,
+    },
+    zIndex: {
+      type: Number,
+      default: 999,
     },
   },
   methods: {

@@ -8,7 +8,6 @@ exports[`TabBar TabBar badge demo works fine 1`] = `
     <t-tab-bar
       defaultValue="label1"
       fixed="{{false}}"
-      tClass="t-tab-bar"
     >
       <t-tab-bar-item
         ariaLabel="首页，有16条消息"
@@ -87,7 +86,6 @@ exports[`TabBar TabBar badge demo works fine 1`] = `
       defaultValue="label1"
       fixed="{{false}}"
       split="{{false}}"
-      tClass="t-tab-bar"
     >
       <t-tab-bar-item
         ariaLabel="首页，有16条消息"
@@ -138,7 +136,6 @@ exports[`TabBar TabBar badge demo works fine 1`] = `
       defaultValue="label1"
       fixed="{{false}}"
       split="{{false}}"
-      tClass="t-tab-bar"
     >
       <t-tab-bar-item
         ariaLabel="首页，有16条消息"
@@ -206,7 +203,6 @@ exports[`TabBar TabBar base demo works fine 1`] = `
   <t-tab-bar
     fixed="{{false}}"
     split="{{false}}"
-    tClass="t-tab-bar"
     theme="tag"
     value="label_1"
     bind:change="onChange"
@@ -254,7 +250,7 @@ exports[`TabBar TabBar custom demo works fine 1`] = `
   >
     <t-tab-bar
       fixed="{{false}}"
-      tClass="t-tab-bar"
+      split="{{false}}"
       value="label_1"
       bind:change="onChange"
     >
@@ -288,7 +284,6 @@ exports[`TabBar TabBar icon-only demo works fine 1`] = `
   <t-tab-bar
     fixed="{{false}}"
     split="{{false}}"
-    tClass="t-tab-bar"
     theme="tag"
     value="label_1"
     bind:change="onChange"
@@ -323,7 +318,6 @@ exports[`TabBar TabBar round demo works fine 1`] = `
     fixed="{{false}}"
     shape="round"
     split="{{false}}"
-    tClass="t-tab-bar"
     theme="tag"
     value="label_1"
     bind:change="onChange"
@@ -358,7 +352,6 @@ exports[`TabBar TabBar sub demo works fine 1`] = `
     defaultValue="user"
     fixed="{{false}}"
     split="{{false}}"
-    tClass="t-tab-bar"
     theme="tag"
   >
     <t-tab-bar-item
@@ -409,7 +402,6 @@ exports[`TabBar TabBar text-only demo works fine 1`] = `
   <t-tab-bar
     fixed="{{false}}"
     split="{{false}}"
-    tClass="t-tab-bar"
     theme="tag"
     value="home"
     bind:change="onChange"

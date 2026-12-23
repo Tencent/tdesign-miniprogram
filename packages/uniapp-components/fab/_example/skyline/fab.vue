@@ -1,7 +1,7 @@
 <template>
   <view>
     <view class="skyline">
-      <t-demo-navbar title="Fab" />
+      <t-demo-navbar custom-class="demo-navbar" title="Fab" />
       <scroll-view scroll-y type="list" class="scroll-view">
         <view class="demo">
           <view class="demo-title"> Fab 悬浮按钮 </view>

@@ -5,10 +5,10 @@
         <view class="title-major"> 用户引导标题 </view>
         <view class="title-sub"> 按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 </view>
       </view>
-      <view class="field label-field">
+      <view class="label-field">
         <t-input label="标签文字" layout="vertical" placeholder="请输入文字" />
       </view>
-      <view class="field">
+      <view>
         <t-input label="标签文字" layout="vertical" placeholder="请输入文字" />
       </view>
       <view class="action">

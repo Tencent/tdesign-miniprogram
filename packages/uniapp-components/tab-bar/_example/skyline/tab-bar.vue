@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block" title="TabBar" />
+    <t-demo-navbar title="TabBar" />
     <scroll-view scroll-y type="list" class="scroll-view" :scroll-top="scrollTo" @scroll="onScroll">
       <view class="demo">
         <view class="demo-title"> TabBar 标签栏 </view>

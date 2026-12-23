@@ -125,7 +125,7 @@
           :custom-style="innerConfirmBtn.style"
           :block="coalesce(innerConfirmBtn.block, true)"
           :t-class="coalesce(coalesce(innerConfirmBtn.tClass, prefix + '-class-action'))"
-          :class="prefix + '-calendar__confirm-btn'"
+          :class="classPrefix + '__confirm-btn'"
           :disabled="innerConfirmBtn.disabled"
           :data-type="'action'"
           :data-extra="innerConfirmBtn.dataExtra"

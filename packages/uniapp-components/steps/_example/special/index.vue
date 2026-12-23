@@ -11,7 +11,7 @@
         </t-step-item>
       </t-steps>
 
-      <t-button :style="'' + `margin-top: 32rpx; display: block`" block @click="toNext"> 下一步 </t-button>
+      <t-button style="margin-top: 32px" block size="large" theme="light" @click="toNext"> 下一步 </t-button>
     </view>
 
     <view class="demo-desc"> 纯展示步骤条 </view>

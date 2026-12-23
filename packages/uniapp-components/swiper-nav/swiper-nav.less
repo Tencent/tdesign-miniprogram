@@ -9,7 +9,6 @@
 // fraction
 @swiper-nav-fraction-color: var(--td-swiper-nav-fraction-color, @text-color-anti);
 @swiper-nav-fraction-bg-color: var(--td-swiper-nav-fraction-bg-color, @font-gray-3);
-@swiper-nav-fraction-height: var(--td-swiper-nav-fraction-height, 48rpx);
 @swiper-nav-fraction-font: var(--td-swiper-nav-fraction-font, @font-body-small);
 
 // button
@@ -112,9 +111,8 @@
   }
 
   &__fraction {
-    padding: 0 16rpx;
-    height: @swiper-nav-fraction-height;
-    border-radius: calc(@swiper-nav-fraction-height / 2);
+    padding: calc(@spacer / 4) @spacer;
+    border-radius: @radius-round;
     background: @swiper-nav-fraction-bg-color;
     color: @swiper-nav-fraction-color;
     font: @swiper-nav-fraction-font;

@@ -37,9 +37,9 @@ exports[`Loading Loading base demo works fine 1`] = `
 exports[`Loading Loading duration demo works fine 1`] = `
 <duration>
   <t-loading
+    class="medium"
     duration="{{1200}}"
-    size="52rpx"
-    tClassText="text-l"
+    size="56rpx"
     text="加载中..."
     theme="circular"
   />

@@ -163,17 +163,18 @@ export default {
 };
 </script>
 <style scoped src="./dropdown-menu.css"></style>
-<style scoped>
-:deep(.t-dropdown-menu__icon) {
+<style scoped lang="less">
+@import '../common/style/base.less';
+:deep(.@{prefix}-dropdown-menu__icon) {
   font-size: var(--td-dropdown-menu-icon-size, 48rpx);
   padding: 4rpx;
   box-sizing: border-box;
   transition: transform 240ms ease;
 }
-:deep(.t-dropdown-menu__icon)--active {
+:deep(.@{prefix}-dropdown-menu__icon)--active {
   transform: rotate(180deg);
 }
-:deep(.t-dropdown-menu__icon):not(:empty) {
+:deep(.@{prefix}-dropdown-menu__icon):not(:empty) {
   margin-left: 8rpx;
 }
 </style>

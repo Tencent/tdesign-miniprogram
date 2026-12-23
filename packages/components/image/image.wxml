@@ -14,7 +14,7 @@
       size="44rpx"
       loading
       inherit-color
-      t-class="t-class-load"
+      t-class="{{prefix}}-class-load"
       t-class-text="{{classPrefix}}--loading-text"
     ></t-loading>
     <view wx:elif="{{loading !== '' && loading !== 'slot'}}" class="{{classPrefix}}__common {{prefix}}-class-load">
