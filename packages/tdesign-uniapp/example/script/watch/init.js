@@ -111,7 +111,7 @@ async function main() {
 }
 
 async function copyInfra({ infraDir }) {
-  const list = glob.sync([config.demoPagesGlob], {
+  const list = glob.sync(config.demoPagesGlob, {
     ignore: '**/node_modules/**/*',
     nodir: true,
   });

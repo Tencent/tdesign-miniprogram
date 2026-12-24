@@ -104,6 +104,7 @@
 
 <script>
 import { prefix } from '@tdesign/uniapp/common/config';
+import { coalesce } from '@tdesign/uniapp/common/utils';
 import { uniComponent } from '@tdesign/uniapp/common/src/index';
 import props from './props';
 import usingConfig from '../mixins/using-config';
@@ -386,8 +387,8 @@ export default {
 
           if (this.iAdapter) {
             this.isManagerBusy = true;
-            const duration = this.duration ?? 60000;
-            const lang = this.lang ?? 'zh_CN';
+            const duration = coalesce(this.duration, 60000);
+            const lang = coalesce(this.lang, 'zh_CN');
             Promise.resolve(this.iAdapter.start({ duration, lang })).catch((err) => {
               this.isManagerBusy = false;
               this.processStatus = 'error';
@@ -497,7 +498,7 @@ export default {
       },
 
       onTranslateInput(e) {
-        this.translateResult = e.detail?.value ?? '';
+        this.translateResult = coalesce(e.detail?.value, '');
         this.activeBtnCancel = !!e.detail?.value;
         this.activeBtnSend = !!e.detail?.value;
       },
