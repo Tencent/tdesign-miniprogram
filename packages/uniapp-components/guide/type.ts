@@ -86,7 +86,7 @@ export interface TdGuideProps {
   /**
    * 当前步骤发生变化时触发
    */
-  onChange?: (current: number, context?: { e: MouseEvent; total: number }) => void;
+  onChange?: (context: { current: number }) => void;
   /**
    * 点击完成按钮时触发
    */
