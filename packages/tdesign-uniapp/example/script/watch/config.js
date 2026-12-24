@@ -38,7 +38,11 @@ const config = {
   chatSourceGlob: toGlobPattern(path.resolve(PACKAGES_ROOT, 'uniapp-pro-components/chat/**/*')),
   baseAndChatSourceGlob: toGlobPattern(path.resolve(PACKAGES_ROOT, '{uniapp-components,uniapp-pro-components}/**/*')),
 
-  demoPagesGlob: toGlobPattern(path.resolve(VUE3_CLI_ROOT, 'src/{pages,components,mixins,style}/**/*')),
+  // pages.json 也需要同步到各示例工程，否则新增组件（如 comment）不会出现在入口列表
+  demoPagesGlob: [
+    toGlobPattern(path.resolve(VUE3_CLI_ROOT, 'src/{pages,components,mixins,style}/**/*')),
+    toGlobPattern(path.resolve(VUE3_CLI_ROOT, 'src/pages.json')),
+  ],
 };
 
 module.exports = {
