@@ -86,7 +86,7 @@ export function isDate(input: string | Date, options?: IsDateOptions): boolean {
 
     const dateDelimiter = opts.strictMode ? delimiter : opts.delimiters.find((d) => (input as string).includes(d));
     const formatParts = opts.format.split(delimiter);
-    const dateParts = input.split(dateDelimiter ?? delimiter);
+    const dateParts = input.split(isDef(dateDelimiter) ? dateDelimiter : delimiter);
     if (formatParts.length !== dateParts.length) return false;
 
     let year = '';
