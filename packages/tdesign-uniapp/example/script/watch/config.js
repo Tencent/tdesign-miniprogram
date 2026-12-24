@@ -2,10 +2,18 @@ const path = require('path');
 
 const { PACKAGES_ROOT, toGlobPattern } = require('../release/config');
 
+// 大仓模式：TDESIGN_STARTER_APPS_ROOT 指向 tdesign-uniapp-starter/apps；
+// 不设置时保持原有的同级独立仓库布局，向后兼容
+const STARTER_APPS_ROOT = process.env.TDESIGN_STARTER_APPS_ROOT;
+const resolveStarter = (name) =>
+  STARTER_APPS_ROOT
+    ? path.resolve(STARTER_APPS_ROOT, name)
+    : path.resolve(PACKAGES_ROOT, `../../tdesign-uniapp-${name}`);
+
 const VUE3_CLI_ROOT = path.resolve(__dirname, '../..');
-const VUE2_CLI_ROOT = path.resolve(PACKAGES_ROOT, '../../tdesign-uniapp-starter-vue2-cli');
-const VUE2_HX_ROOT = path.resolve(PACKAGES_ROOT, '../../tdesign-uniapp-starter-vue2-hx');
-const VUE3_HX_ROOT = path.resolve(PACKAGES_ROOT, '../../tdesign-uniapp-starter-vue3-hx');
+const VUE2_CLI_ROOT = resolveStarter('starter-vue2-cli');
+const VUE2_HX_ROOT = resolveStarter('starter-vue2-hx');
+const VUE3_HX_ROOT = resolveStarter('starter-vue3-hx');
 
 const config = {
   vue3CliRoot: VUE3_CLI_ROOT,
