@@ -145,6 +145,52 @@ export interface BaseTableCol<T extends TableRowData = TableRowData> {
   width?: string | number;
 }
 
+export interface TdPrimaryTableProps {
+  /**
+   * 拖拽排序方式，值为 `row` 表示行拖拽排序，这种方式无法进行文本复制，慎用。值为`row-handler` 表示通过拖拽手柄进行行拖拽排序。值为 `col` 表示列顺序拖拽。值为 `row-handler-col` 表示同时支持行拖拽和列拖拽。⚠️`drag-col` 已废弃，请勿使用
+   */
+  dragSort?: 'row' | 'row-handler' | 'col' | 'row-handler-col' | 'drag-col';
+  /**
+   * 自定义过滤状态行及清空筛选等
+   */
+  filterRow?: string;
+  /**
+   * 隐藏排序文本提示，支持全局配置 `GlobalConfigProvider`，默认全局配置值为 `false`
+   */
+  hideSortTips?: boolean;
+  /**
+   * 是否支持多列排序
+   * @default false
+   */
+  multipleSort?: boolean;
+  /**
+   * 当前排序列是否显示背景色
+   * @default false
+   */
+  showSortColumnBgColor?: boolean;
+  /**
+   * 排序控制。sortBy 排序字段；descending 是否进行降序排列。值为数组时，表示正进行多字段排序
+   */
+  sort?: TableSort;
+  /**
+   * 排序控制。sortBy 排序字段；descending 是否进行降序排列。值为数组时，表示正进行多字段排序，非受控属性
+   */
+  defaultSort?: TableSort;
+}
+
+export interface PrimaryTableCol {
+  /**
+   * 该列是否支持排序
+   * @default false
+   */
+  sorter?: boolean;
+  /**
+   * 当前列支持排序的方式，desc 表示当前列只能进行降序排列；asc 表示当前列只能进行升序排列；all 表示当前列既可升序排列，又可以降序排列
+   * @default all
+   */
+  sortType?: SortType;
+}
+
 export type TableRowspanAndColspanFunc<T extends TableRowData = TableRowData> = (
   params: BaseTableCellParams<T>,
 ) => RowspanColspan;
@@ -193,3 +239,12 @@ export interface BaseTableColParams<T> {
 }
 
 export type DataType = TableRowData;
+
+export type TableSort = SortInfo | Array<SortInfo>;
+
+export interface SortInfo {
+  sortBy: string;
+  descending: boolean;
+}
+
+export type SortType = 'desc' | 'asc' | 'all';
