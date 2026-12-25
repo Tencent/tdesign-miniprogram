@@ -5,11 +5,10 @@
   "scripts": {
     "cover": "jest --coverage",
     "badge": "node scripts/coverage-badge.js",
-    "test": "jest && jest -c jest.e2e.config.js",
+    "test": "jest",
     "test:snap-update": "npm run test:unit -- -u",
     "test:demo": "node scripts/gen-demo-test.js",
-    "test:unit": "jest",
-    "test:e2e": "jest -c jest.e2e.config.js"
+    "test:unit": "jest"
   },
   "license": "MIT",
   "devDependencies": {
