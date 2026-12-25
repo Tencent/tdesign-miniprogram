@@ -47,7 +47,7 @@
 - **微信小程序与 Uniapp 支持**：分别提供适用于微信小程序和 Uniapp 的组件库，遵循统一的 TDesign 设计规范。
 - **TypeScript API**：提供组件 API 的类型声明，支持 TypeScript 类型检查和编辑器提示。
 - **主题与深色模式**：基于统一的设计变量和基础样式，支持[主题定制](https://tdesign.tencent.com/miniprogram/custom-theme)与[深色模式](https://tdesign.tencent.com/miniprogram/dark-mode)。
-- **国际化与全局配置**：内置多语言资源，支持通过 ConfigProvider 设置组件语言、默认选项、动画效果。
+- **国际化与全局配置**：内置多语言资源，支持通过 ConfigProvider 设置组件语言。
 - **按需引入**：微信小程序支持按组件引入，Uniapp 支持通过 easycom 自动导入组件。
 
 ## 快速开始

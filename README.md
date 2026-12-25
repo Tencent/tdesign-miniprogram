@@ -47,7 +47,7 @@ All packages below are published to npm and can be installed as needed.
 - **WeChat Mini Program and Uniapp support** — dedicated component libraries for WeChat Mini Program and Uniapp, built on the unified TDesign design language.
 - **TypeScript APIs** — typed component API declarations for type checking and editor autocomplete.
 - **Themes and dark mode** — shared design tokens and base styles, with [theme customization](https://tdesign.tencent.com/miniprogram/custom-theme) and [dark mode](https://tdesign.tencent.com/miniprogram/dark-mode).
-- **Internationalization and global configuration** — built-in locale resources and ConfigProvider support for component language, default options, and animations.
+- **Internationalization and global configuration** — built-in locale resources, with ConfigProvider support for component language.
 - **On-demand imports** — per-component imports in WeChat Mini Program, and easycom automatic imports in Uniapp.
 
 ## Quick start
