@@ -163,6 +163,27 @@ describe('calendar', () => {
     }
   });
 
+  it('updates the weekday labels when switching to Monday and back to Sunday', async () => {
+    const id = simulate.load({
+      template: `<t-calendar id="base" visible first-day-of-week="{{firstDayOfWeek}}" />`,
+      data: { firstDayOfWeek: 0 },
+      usingComponents: { 't-calendar': calendar },
+    });
+    const comp = simulate.render(id);
+    comp.attach(document.createElement('parent-wrapper'));
+    const { instance } = comp.querySelector('#base');
+    const sundayFirst = instance.data.days;
+    expect(sundayFirst).toHaveLength(7);
+
+    comp.setData({ firstDayOfWeek: 1 });
+    await simulate.sleep();
+    expect(instance.data.days).toEqual([...sundayFirst.slice(1), sundayFirst[0]]);
+
+    comp.setData({ firstDayOfWeek: 0 });
+    await simulate.sleep();
+    expect(instance.data.days).toEqual(sundayFirst);
+  });
+
   it(':refreshes current panel after recalculating months', async () => {
     const id = simulate.load({
       template: `<t-calendar id="base" visible switch-mode="month" value="{{value}}" minDate="{{minDate}}" maxDate="{{maxDate}}"></t-calendar>`,
