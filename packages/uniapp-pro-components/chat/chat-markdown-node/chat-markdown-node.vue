@@ -45,36 +45,16 @@
       </block>
 
       <block v-else-if="item.type === 'table'">
-        <view :class="tableName" :data-index="i" @click="nodeClick">
-          <view :class="tableName + '__container'">
-            <view :class="tableName + '__thead'">
-              <view :class="tableName + '__tr'">
-                <block v-for="(th, j) in item.header" :key="j">
-                  <view :class="tableName + '__th'" :style="'text-align:' + item.align[j] || 'left' + ';'">
-                    <t-chat-markdown-node :nodes="th.tokens" />
-                  </view>
-                </block>
-              </view>
-            </view>
-            <view :class="tableName + '__tbody'">
-              <block v-for="(row, k) in item.rows" :key="k">
-                <view :class="tableName + '__tr'">
-                  <block v-for="(cell, l) in row" :key="l">
-                    <view :class="tableName + '__td'" :style="'text-align:' + item.align[l] || 'left' + ';'">
-                      <t-chat-markdown-node :nodes="cell.tokens" />
-                    </view>
-                  </block>
-                </view>
-              </block>
-            </view>
-          </view>
-        </view>
-
-        <!-- <chat-markdown-table :node="item">
-        <template #default="{th}">
-          <TChatMarkdownNode :nodes="th.tokens" />
-        </template>
-      </chat-markdown-table> -->
+        <!-- #ifdef MP -->
+        <chat-markdown-table :node="item" />
+        <!-- #endif -->
+        <!-- #ifndef MP -->
+        <chat-markdown-table :node="item">
+          <template #cell="{ tokens }">
+            <t-chat-markdown-node :nodes="tokens" />
+          </template>
+        </chat-markdown-table>
+        <!-- #endif -->
       </block>
 
       <block v-else-if="item.type === 'blockquote'">
@@ -84,7 +64,7 @@
       </block>
 
       <block v-else-if="item.type === 'code'">
-        <chat-markdown-code :node="item" :theme="theme" />
+        <chat-markdown-code :node="item" />
       </block>
 
       <!-- Inlines -->
@@ -100,10 +80,8 @@
             <t-chat-markdown-node :nodes="item.tokens" />
           </block>
           <block v-else>
-            {{ '' + item.raw + ''
-            }}<text v-if="item.isTail" :class="classPrefix + '-tail'">
-              {{ item.tailContent }}
-            </text>
+            {{ '' + item.raw + '' }}
+            <chat-markdown-tail v-if="item.isTail" :content="item.tailContent" />
           </block>
         </view>
       </block>
@@ -178,9 +156,10 @@
         >
           {{ '' + (item.text || item.raw) + '' }}
         </view>
+        <chat-markdown-tail v-if="item.isTail" :content="item.tailContent" />
       </block>
 
-      <block v-else>
+      <block v-else-if="item.type !== 'checkbox'">
         <view
           :class="classPrefix + '-raw ' + classPrefix + '-inline'"
           :data-type="item.type"
@@ -201,17 +180,20 @@ import { prefix } from '@tdesign/uniapp/common/config';
 import { uniComponent } from '@tdesign/uniapp/common/src/index';
 
 import chatMarkdownCode from '../chat-markdown-code/chat-markdown-code.vue';
+import chatMarkdownTable from '../chat-markdown-table/chat-markdown-table.vue';
+import chatMarkdownTail from '../chat-markdown-tail/chat-markdown-tail.vue';
 
 // #ifdef MP
 import { TChatMarkdownNode } from './chat-markdown-node.vue';
 // #endif
 
 const name = `${prefix}-chat-markdown`;
-const tableName = `${prefix}-chat-markdown-table`;
 
 export default {
   components: {
     chatMarkdownCode,
+    chatMarkdownTable,
+    chatMarkdownTail,
     // #ifdef MP
     TChatMarkdownNode,
     // #endif
@@ -233,8 +215,6 @@ export default {
     data() {
       return {
         classPrefix: name,
-        tableName,
-        theme: '',
       };
     },
 
@@ -258,7 +238,6 @@ export default {
       },
 
       handleClick(event, type, token) {
-        // 通用点击事件
         const target = this.getCareMarkdown();
         if (!target) return;
 
@@ -273,5 +252,4 @@ export default {
 </script>
 <style scoped>
 @import '../chat-markdown/chat-markdown.css';
-@import '../chat-markdown-table/chat-markdown-table.css';
 </style>

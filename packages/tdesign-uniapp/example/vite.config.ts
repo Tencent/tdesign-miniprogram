@@ -10,13 +10,12 @@ const diffPlugins: any[] = [];
 if (process.env.UNI_PLATFORM !== 'h5') {
   diffPlugins.push(genVersionMpVitePlugin());
 } else {
-  diffPlugins.push(
-    genVersionWebVitePlugin({
-      buildName: BUILD_NAME_MAP.build,
-      commitName: BUILD_NAME_MAP.commit,
-      delay: 0,
-    }),
-  );
+  const { name, transformIndexHtml } = genVersionWebVitePlugin({
+    buildName: BUILD_NAME_MAP.build,
+    commitName: BUILD_NAME_MAP.commit,
+    delay: 0,
+  });
+  diffPlugins.push({ name, transformIndexHtml });
 }
 
 const TDESIGN_UNIAPP_COMPONENTS = path.resolve(__dirname, './src/_tdesign').replace(/\\/g, '/');
