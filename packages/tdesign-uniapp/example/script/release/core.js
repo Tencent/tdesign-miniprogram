@@ -3,6 +3,8 @@ const path = require('path');
 
 const { processLess } = require('./less');
 const { processTs } = require('./typescript');
+const { expandSource } = require('../../../../../script/transform-unicode-regex');
+const { needsChatNpm, rewriteChatNpmImports } = require('./chat-npm');
 
 async function copy({ relativePath, filePath, config }) {
   // 兼容 Windows：glob 返回 / 分隔的路径，统一用 / 分割
@@ -28,7 +30,19 @@ async function copy({ relativePath, filePath, config }) {
     tsResult = processTs(filePath, targetPath);
   }
 
-  if (!lessResult && !tsResult) {
+  const compiled = lessResult || tsResult;
+  if (/\.(js|mjs|cjs)$/.test(targetPath)) {
+    const sourcePath = compiled ? targetPath : filePath;
+    const source = fs.readFileSync(sourcePath, 'utf8');
+    const expanded = expandSource(source, sourcePath);
+    // chat 依赖以裸包名导入，在发布和同步的写入出口内联并改写为相对路径。
+    const output = needsChatNpm(expanded) ? rewriteChatNpmImports(expanded, targetPath, config.targetDir) : expanded;
+    if (output !== source) {
+      fs.writeFileSync(targetPath, output);
+    } else if (!compiled) {
+      fs.copyFileSync(filePath, targetPath);
+    }
+  } else if (!compiled) {
     fs.copyFileSync(filePath, targetPath);
   }
 
