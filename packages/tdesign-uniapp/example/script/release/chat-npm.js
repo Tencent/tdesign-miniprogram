@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { transformFile } = require('../../../../../script/transform-unicode-regex');
+const { expandSource } = require('../../../../../script/transform-unicode-regex');
 
 // chat 源码使用裸包名导入（与 IDE / TypeScript 解析一致），发布与同步时改写为目标目录内的相对路径，
 // 使产物自包含，不依赖使用方安装 marked。
@@ -12,15 +12,21 @@ const NPM_DEPS = {
 };
 
 const BARE_IMPORT = /(from\s+['"])(marked-cjk-friendly|marked)(['"])/g;
+const compiledDeps = new Map();
 
 function compileDep(name) {
   const { entry, target } = NPM_DEPS[name];
   const pkgJsonPath = require.resolve(`${name}/package.json`);
   const { version } = require(pkgJsonPath);
-  const source = fs
-    .readFileSync(path.join(path.dirname(pkgJsonPath), entry), 'utf8')
-    .replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n');
-  return { target, version, entry, source };
+  const filePath = path.join(path.dirname(pkgJsonPath), entry);
+  const source = fs.readFileSync(filePath, 'utf8').replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n');
+  const cached = compiledDeps.get(filePath);
+  if (cached && cached.source === source && cached.version === version) return cached;
+  const expanded = expandSource(source, filePath);
+  const contents = `/* 构建生成：${name}@${version} (${entry})，请勿手动修改 */\n${expanded}`;
+  const result = { target, version, source, contents };
+  compiledDeps.set(filePath, result);
+  return result;
 }
 
 /**
@@ -37,13 +43,13 @@ function needsChatNpm(source) {
  * @returns {string} 相对 targetDir 的 npm 目录
  */
 function vendorChatNpm(targetDir) {
-  Object.keys(NPM_DEPS).forEach((name) => {
-    const { target, version, entry, source } = compileDep(name);
-    const targetPath = path.join(targetDir, 'npm', target);
-    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.writeFileSync(targetPath, `/* 构建生成：${name}@${version} (${entry})，请勿手动修改 */\n${source}`);
-    transformFile(targetPath);
-  });
+  Object.keys(NPM_DEPS)
+    .map(compileDep)
+    .forEach(({ target, contents }) => {
+      const targetPath = path.join(targetDir, 'npm', target);
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      fs.writeFileSync(targetPath, contents);
+    });
   return path.join(targetDir, 'npm');
 }
 

@@ -45,7 +45,16 @@
       </block>
 
       <block v-else-if="item.type === 'table'">
+        <!-- #ifdef MP -->
         <chat-markdown-table :node="item" />
+        <!-- #endif -->
+        <!-- #ifndef MP -->
+        <chat-markdown-table :node="item">
+          <template #cell="{ tokens }">
+            <t-chat-markdown-node :nodes="tokens" />
+          </template>
+        </chat-markdown-table>
+        <!-- #endif -->
       </block>
 
       <block v-else-if="item.type === 'blockquote'">

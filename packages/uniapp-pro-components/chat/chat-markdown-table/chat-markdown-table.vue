@@ -5,7 +5,12 @@
         <view :class="classPrefix + '__tr'">
           <block v-for="(th, j) in node.header" :key="j">
             <view :class="classPrefix + '__th'" :style="'text-align:' + (node.align[j] || 'left') + ';'">
+              <!-- #ifdef MP -->
               <t-chat-markdown-node :nodes="th.tokens" />
+              <!-- #endif -->
+              <!-- #ifndef MP -->
+              <slot name="cell" :tokens="th.tokens" />
+              <!-- #endif -->
             </view>
           </block>
         </view>
@@ -15,7 +20,12 @@
           <view :class="classPrefix + '__tr'">
             <block v-for="(cell, l) in row" :key="l">
               <view :class="classPrefix + '__td'" :style="'text-align:' + (node.align[l] || 'left') + ';'">
+                <!-- #ifdef MP -->
                 <t-chat-markdown-node :nodes="cell.tokens" />
+                <!-- #endif -->
+                <!-- #ifndef MP -->
+                <slot name="cell" :tokens="cell.tokens" />
+                <!-- #endif -->
               </view>
             </block>
           </view>

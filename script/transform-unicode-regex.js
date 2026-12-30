@@ -9,12 +9,12 @@ const fs = require('fs');
 const path = require('path');
 const { Transform } = require('stream');
 
+const { parseSync, traverse } = require('@babel/core');
 const rewritePattern = require('regexpu-core');
 
-const UNICODE_PROPERTY_ESCAPE = /\\[pP]\{[A-Za-z_]+\}/;
-// 限定左界，避免从每个 `/` 起尝试匹配：sourceMappingURL 注释里的 `../` 会触发回溯爆炸（实测单文件 22s）
-const REGEX_LITERAL = /(?:^|(?<=[=:(,;[{ ]))(\/(?:\\\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n])+?\/)([dgimsuvy]+)/gm;
-const REGEXPU_OPTIONS = { unicodePropertyEscapes: 'transform' };
+const REGEX_CANDIDATE = /\\[pP]\{|\bRegExp\b/;
+const REGEX_PROPERTY_ESCAPE = /(?<!\\)(?:\\{2})*(\\[pP]\{[\w=]+\})/;
+const PATTERN_TOKEN = /\\([pP]\{[\w=]+\})|\\[\s\S]?|[[\]]/g;
 
 /**
  * 转义展开结果中的 `/`，避免提前结束正则字面量。
@@ -38,91 +38,249 @@ function escapeSlashes(pattern) {
   return output;
 }
 
-// 字符串/模板字符串中的形式 "\\p{X}"（运行时为 \p{X}）
-const STRING_FORM_ESCAPE = /\\\\([pP])\{([A-Za-z_]+)\}/g;
 const classBodyCache = new Map();
 
-/**
- * 生成 ASCII 转义文本，运行时为 \uXXXX 或 \u{X}。
- * @param {number} cp 码点
- * @returns {string} 源码中的转义写法
- */
-function codePointEscape(cp) {
-  const hex = cp.toString(16).toUpperCase();
-  return cp > 0xffff ? `\\\\u{${hex}}` : `\\\\u${hex.padStart(4, '0')}`;
-}
-
-/**
- * 生成属性对应的字符类内容（不含外层方括号），用于嵌入已有字符类。
- * 区间由 Node 自身 \p{X} 逐码点探测得到，结果按名字缓存。
- * @param {string} name 属性名，如 L / N / Pi
- * @returns {string} 字符类内容
- */
-function propertyClassBody(name) {
-  if (classBodyCache.has(name)) return classBodyCache.get(name);
-  const probe = new RegExp(`^\\p{${name}}$`, 'u');
-  const parts = [];
-  let start = -1;
-  let prev = -1;
-  const flush = () => {
-    if (start < 0) return;
-    parts.push(start === prev ? codePointEscape(start) : `${codePointEscape(start)}-${codePointEscape(prev)}`);
-    start = -1;
-  };
-  for (let cp = 0; cp <= 0x10ffff; cp += 1) {
-    const surrogate = cp >= 0xd800 && cp <= 0xdfff;
-    if (!surrogate && probe.test(String.fromCodePoint(cp))) {
-      if (start < 0) start = cp;
-      prev = cp;
-    } else {
-      flush();
-    }
-  }
-  flush();
-  const body = parts.join('');
-  classBodyCache.set(name, body);
+function propertyClassBody(property) {
+  if (classBodyCache.has(property)) return classBodyCache.get(property);
+  const pattern = rewritePattern(property, 'u', { unicodePropertyEscapes: 'transform' });
+  const fragment = pattern.startsWith('[') ? pattern.slice(1, -1) : pattern;
+  // \0 不能与插值或后续字面片段以数字连写。
+  const body = fragment.replace(/\\(?:\\|0)/g, (escape) => (escape === '\\0' ? '\\x00' : escape));
+  classBodyCache.set(property, body);
   return body;
 }
 
-/**
- * 把字符串形式的属性转义替换为字符类内容，只处理字符类中的 \p{X}。
- * @param {string} source 源码
- * @returns {string} 替换后的源码
- */
-function expandStringForms(source) {
-  return source.replace(STRING_FORM_ESCAPE, (match, kind, name) => {
-    if (kind === 'P') {
-      throw new Error(`[transform-unicode-regex] 暂不支持字符串形式的否定属性 \\\\P{${name}}`);
-    }
-    return propertyClassBody(name);
-  });
+function isGlobalIdentifier(nodePath, name) {
+  return nodePath.isIdentifier({ name }) && !nodePath.scope.getBinding(name);
 }
 
-/**
- * 展开源码中的属性转义：带 u 标志的正则字面量交给 regexpu-core，字符串形式替换为字符类内容。
- * @param {string} source 源码
- * @param {string} [filePath] 仅用于错误信息
- * @returns {string} 展开后的源码
- */
-function expandSource(source, filePath = '<inline>') {
-  if (!UNICODE_PROPERTY_ESCAPE.test(source)) return source;
+function isRegExpCall(call) {
+  if (!call.isCallExpression() && !call.isNewExpression() && !call.isOptionalCallExpression()) return false;
+  const callee = call.get('callee');
+  return (
+    isGlobalIdentifier(callee, 'RegExp') ||
+    (callee.isMemberExpression({ computed: false }) &&
+      isGlobalIdentifier(callee.get('object'), 'globalThis') &&
+      callee.get('property').isIdentifier({ name: 'RegExp' }))
+  );
+}
 
-  const withStringForms = expandStringForms(source);
-  const output = withStringForms.replace(REGEX_LITERAL, (match, literal, flags) => {
-    const body = literal.slice(1, -1);
-    if (!flags.includes('u') || !UNICODE_PROPERTY_ESCAPE.test(body)) return match;
-    const expanded = rewritePattern(body, 'u', REGEXPU_OPTIONS);
-    return match.replace(literal, `/${escapeSlashes(expanded)}/`);
+function getTemplate(argument) {
+  if (argument.isTemplateLiteral()) return { template: argument, raw: false };
+  if (!argument.isTaggedTemplateExpression()) return null;
+  const tag = argument.get('tag');
+  if (
+    tag.isMemberExpression({ computed: false }) &&
+    isGlobalIdentifier(tag.get('object'), 'String') &&
+    tag.get('property').isIdentifier({ name: 'raw' })
+  ) {
+    return { template: argument.get('quasi'), raw: true };
+  }
+  return null;
+}
+
+function readQuasis(template, raw) {
+  return template.node.quasis.map((quasi) => quasi.value[raw ? 'raw' : 'cooked']);
+}
+
+function readStaticString(argument) {
+  if (argument.isStringLiteral()) return argument.node.value;
+  if (argument.isBinaryExpression({ operator: '+' })) {
+    const left = readStaticString(argument.get('left'));
+    const right = readStaticString(argument.get('right'));
+    if (left !== undefined && right !== undefined) return left + right;
+  }
+  const info = getTemplate(argument);
+  if (info) {
+    const quasis = readQuasis(info.template, info.raw);
+    const values = info.template.get('expressions').map(readStaticString);
+    if (values.every((value) => value !== undefined)) {
+      return values.reduce((output, value, i) => output + value + quasis[i + 1], quasis[0]);
+    }
+  }
+  return undefined;
+}
+
+function scanPattern(pattern, replaceProperty) {
+  let inClass = false;
+  let incompleteEscape = false;
+  const output = pattern.replace(PATTERN_TOKEN, (token, property) => {
+    if (token === '[') inClass = true;
+    if (token === ']') inClass = false;
+    if (token === '\\') incompleteEscape = true;
+    return property && replaceProperty ? replaceProperty(token, inClass) : token;
   });
+  return { inClass, incompleteEscape, output };
+}
 
-  const leftover = output.match(UNICODE_PROPERTY_ESCAPE);
-  if (leftover) {
-    throw new Error(
-      `[transform-unicode-regex] 未能展开全部 Unicode 属性转义（${leftover[0]}）: ${filePath}\n` +
-        '请确认该属性转义位于带 u 标志的正则字面量或字符类中。',
+// 只识别直接返回 RegExp、且仅把形参插入字符类外的本地函数，如 marked-cjk-friendly 的 buildRDelimDel。
+function getFragmentHelper(call) {
+  const callee = call.get('callee');
+  if (!call.isCallExpression() || !callee.isIdentifier()) return null;
+  const binding = call.scope.getBinding(callee.node.name);
+  if (!binding?.constant || !binding.path.isFunctionDeclaration()) return null;
+  const [statement, ...otherStatements] = binding.path.get('body.body');
+  if (otherStatements.length || !statement?.isReturnStatement()) return null;
+  const regexp = statement.get('argument');
+  if (!isRegExpCall(regexp)) return null;
+  const [pattern, flagsNode] = regexp.get('arguments');
+  const info = pattern && getTemplate(pattern);
+  if (!info || !flagsNode) return null;
+
+  const quasis = readQuasis(info.template, info.raw);
+  const expressions = info.template.get('expressions');
+  const params = binding.path.get('params');
+  const indexes = expressions.map((expression) =>
+    params.findIndex(
+      (param) =>
+        param.isIdentifier() &&
+        expression.isIdentifier({ name: param.node.name }) &&
+        expression.scope.getBinding(param.node.name)?.identifier === param.node,
+    ),
+  );
+  const hasUnsafeSlot = quasis.slice(0, -1).some((quasi) => {
+    const { inClass, incompleteEscape } = scanPattern(quasi);
+    return inClass || incompleteEscape;
+  });
+  if (hasUnsafeSlot || indexes.includes(-1)) return null;
+  return { indexes: new Set(indexes), flags: readStaticString(flagsNode) };
+}
+
+function createPatternSite(argument, flags, options) {
+  if (flags !== undefined && !/[uv]/.test(flags)) return null;
+  const pattern = readStaticString(argument);
+  const template = pattern === undefined && getTemplate(argument);
+  const quasis = template ? readQuasis(template.template, template.raw) : [];
+  const property = [pattern, ...quasis].map((value) => value?.match(REGEX_PROPERTY_ESCAPE)?.[1]).find(Boolean);
+  if (!property) return null;
+  return { node: argument.node, pattern, template, quasis, property, flags, ...options };
+}
+
+function findPatternSites(source, filePath) {
+  if (!REGEX_CANDIDATE.test(source)) return [];
+  let ast;
+  try {
+    ast = parseSync(source, {
+      filename: filePath,
+      sourceType: 'unambiguous',
+      configFile: false,
+      babelrc: false,
+      parserOpts: { allowReturnOutsideFunction: true },
+    });
+  } catch (error) {
+    const position = error.loc ? `:${error.loc.line}:${error.loc.column + 1}` : '';
+    throw new Error(`[transform-unicode-regex] ${filePath}${position} JavaScript 解析失败：${error.message}`, {
+      cause: error,
+    });
+  }
+
+  const sites = [];
+  traverse(ast, {
+    RegExpLiteral({ node }) {
+      const { pattern, flags } = node;
+      const property = pattern.match(REGEX_PROPERTY_ESCAPE)?.[1];
+      if (property && /[uv]/.test(flags)) sites.push({ node, pattern, flags, property, literal: true });
+    },
+    'CallExpression|NewExpression|OptionalCallExpression': (call) => {
+      const args = call.get('arguments');
+      if (args.length === 0 || args.some((argument) => argument.isSpreadElement())) return;
+      if (isRegExpCall(call)) {
+        const [pattern, flagArgument] = args;
+        const flags = flagArgument ? readStaticString(flagArgument) : '';
+        const site = createPatternSite(pattern, flags, { flagsNode: flagArgument?.node });
+        if (site) sites.push(site);
+        return;
+      }
+      const helper = getFragmentHelper(call);
+      if (!helper) return;
+      helper.indexes.forEach((index) => {
+        if (!args[index]) return;
+        const site = createPatternSite(args[index], helper.flags);
+        if (site) sites.push(site);
+      });
+    },
+  });
+  return sites;
+}
+
+function describeSite(filePath, { node, property, flags }) {
+  const { line, column } = node.loc.start;
+  return `${filePath}:${line}:${column + 1}（${property}，flags: ${flags ?? '动态'}）`;
+}
+
+function expandPattern(pattern, flags) {
+  let outputFlags = flags;
+  const expanded = rewritePattern(pattern, flags, {
+    unicodePropertyEscapes: 'transform',
+    unicodeSetsFlag: 'transform',
+    onNewFlags(newFlags) {
+      outputFlags = newFlags;
+    },
+  });
+  const leftover = expanded.match(REGEX_PROPERTY_ESCAPE);
+  if (leftover) throw new Error(`仍残留 ${leftover[1]}`);
+  return { expanded, outputFlags };
+}
+
+function quoteString(value) {
+  return JSON.stringify(value).replace(/[\u2028\u2029]/g, (char) => (char === '\u2028' ? '\\u2028' : '\\u2029'));
+}
+
+function expandSite({ node, pattern, flags, flagsNode, literal, template, quasis }, edit) {
+  if (flags === undefined) throw new Error('无法静态确定 RegExp flags');
+  // regexpu 会改写 v 标志，片段或插值无法独立变更完整模式的 flags。
+  if (flags.includes('v') && (template || (!literal && !flagsNode))) {
+    throw new Error('带 v 标志的模式必须是可完整转换的静态正则');
+  }
+  if (!template) {
+    const { expanded, outputFlags } = expandPattern(pattern, flags);
+    edit(node, literal ? `/${escapeSlashes(expanded)}/${outputFlags}` : quoteString(expanded));
+    if (!literal && outputFlags !== flags) edit(flagsNode, quoteString(outputFlags));
+    return;
+  }
+
+  // 不求值插值：只展开首段内能确认位于字符类中的属性，避免插值改变后续语法上下文。
+  if (quasis.slice(1).some((quasi) => REGEX_PROPERTY_ESCAPE.test(quasi))) {
+    throw new Error('属性转义出现在模板插值之后，无法安全确定正则上下文');
+  }
+  const { output } = scanPattern(quasis[0], (property, inClass) => {
+    if (!inClass) throw new Error('动态模板仅支持字符类内的属性转义');
+    const body = propertyClassBody(property);
+    // 保留 String.raw 标签和插值求值顺序；新增的反引号用正则十六进制转义表示。
+    return template.raw ? body.replace(/`/g, '\\x60') : body;
+  });
+  const [firstQuasi] = template.template.node.quasis;
+  if (template.raw) {
+    edit(firstQuasi, output);
+  } else {
+    edit(
+      firstQuasi,
+      quoteString(output)
+        .slice(1, -1)
+        .replace(/`|\$\{/g, '\\$&'),
     );
   }
-  return output;
+}
+
+/** 在内存中转换 JavaScript 源码；不改写一般字符串。 */
+function expandSource(source, filePath = '<inline>') {
+  const edits = [];
+  findPatternSites(source, filePath).forEach((site) => {
+    try {
+      expandSite(site, ({ start, end }, replacement) => edits.push({ start, end, replacement }));
+    } catch (error) {
+      throw new Error(`[transform-unicode-regex] ${describeSite(filePath, site)} ${error.message}`, { cause: error });
+    }
+  });
+  let offset = 0;
+  let output = '';
+  edits
+    .sort((a, b) => a.start - b.start)
+    .forEach(({ start, end, replacement }) => {
+      output += source.slice(offset, start) + replacement;
+      offset = end;
+    });
+  return output + source.slice(offset);
 }
 
 /**
@@ -132,7 +290,6 @@ function expandSource(source, filePath = '<inline>') {
  */
 function transformFile(filePath) {
   const source = fs.readFileSync(filePath, 'utf8');
-  if (!UNICODE_PROPERTY_ESCAPE.test(source)) return false;
   const output = expandSource(source, filePath);
   if (output === source) return false;
   fs.writeFileSync(filePath, output);
@@ -153,10 +310,6 @@ function transformUnicodeRegex() {
       }
       try {
         const source = file.contents.toString('utf8');
-        if (!UNICODE_PROPERTY_ESCAPE.test(source)) {
-          callback(null, file);
-          return;
-        }
         const output = expandSource(source, file.path);
         if (output !== source) {
           file.contents = Buffer.from(output, 'utf8');
@@ -195,7 +348,9 @@ function walk(target, files) {
  */
 function assertNoUnicodePropertyEscapes(target) {
   const files = walk(target, []);
-  const dirty = files.filter((file) => UNICODE_PROPERTY_ESCAPE.test(fs.readFileSync(file, 'utf8')));
+  const dirty = files.flatMap((file) =>
+    findPatternSites(fs.readFileSync(file, 'utf8'), file).map((site) => describeSite(file, site)),
+  );
   if (dirty.length > 0) {
     throw new Error(`[transform-unicode-regex] 以下产物仍包含 Unicode 属性转义，真机会加载失败：\n${dirty.join('\n')}`);
   }
@@ -203,6 +358,7 @@ function assertNoUnicodePropertyEscapes(target) {
 }
 
 module.exports = {
+  expandSource,
   transformFile,
   transformUnicodeRegex,
   assertNoUnicodePropertyEscapes,
