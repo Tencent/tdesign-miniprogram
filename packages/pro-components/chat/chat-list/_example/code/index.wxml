@@ -51,7 +51,6 @@
     </view>
   </t-chat>
   <t-chat-actionbar
-    class="popover-actionbar"
     placement="longpress"
     bind:actions="handlePopoverAction"
     longPressPosition="{{longPressPosition}}"

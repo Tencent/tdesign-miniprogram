@@ -1,3 +1,3 @@
 <template>
-  <div>1</div>
+  <view>1</view>
 </template>

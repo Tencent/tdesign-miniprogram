@@ -320,7 +320,7 @@ export default {
             const child = this.$refs.popover;
             const query = uni.createSelectorQuery().in(child);
 
-            query.select('.t-popover').boundingClientRect();
+            query.select(`.${prefix}-popover`).boundingClientRect();
             query.exec((res) => {
               const [rect] = res;
               if (rect) {

@@ -159,7 +159,9 @@ exports[`Steps Steps special demo works fine 1`] = `
     </t-steps>
     <t-button
       block="{{true}}"
-      style="margin-top: 32rpx; display: block"
+      size="large"
+      style="margin-top: 32px"
+      theme="light"
       bind:tap="toNext"
     >
       下一步

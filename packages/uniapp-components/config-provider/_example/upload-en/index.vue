@@ -1,16 +1,18 @@
 <template>
-  <t-config-provider :global-config="globalConfig">
-    <view class="upload-demo">
-      <t-upload
-        :media-type="['video', 'image']"
-        :files="originFiles"
-        :grid-config="gridConfig"
-        @success="handleSuccess"
-        @remove="handleRemove"
-        @click="handleClick"
-      />
-    </view>
-  </t-config-provider>
+  <view>
+    <t-config-provider :global-config="globalConfig">
+      <view class="upload-demo">
+        <t-upload
+          :media-type="['video', 'image']"
+          :files="originFiles"
+          :grid-config="gridConfig"
+          @success="handleSuccess"
+          @remove="handleRemove"
+          @click="handleClick"
+        />
+      </view>
+    </t-config-provider>
+  </view>
 </template>
 
 <script>

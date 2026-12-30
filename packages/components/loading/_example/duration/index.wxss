@@ -1,3 +1,7 @@
+.medium {
+  --td-loading-text-font: var(--td-font-body-medium);
+}
+
 .slider-container {
   display: flex;
   align-items: center;

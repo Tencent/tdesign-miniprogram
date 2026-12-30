@@ -1,12 +1,12 @@
 <template>
   <view>
     <t-demo-navbar custom-class="demo-navbar" title="Swiper" />
-    <view class="demo swiper-demo">
+    <view class="demo">
       <t-demo-header
         title="Swiper 轮播图"
         desc="用于循环轮播一组图片或内容，也可以滑动进行切换，轮播动效时间可以设置。"
       />
-      <view class="demo-section">
+      <view>
         <t-demo title="01 组件类型" desc="点状（dots）" padding>
           <!-- 受控属性示例 -->
           <base-demo />

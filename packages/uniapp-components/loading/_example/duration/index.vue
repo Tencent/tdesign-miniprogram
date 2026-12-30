@@ -2,9 +2,9 @@
   <view>
     <t-loading
       :theme="skylineRender ? 'spinner' : 'circular'"
-      size="52rpx"
+      size="56rpx"
       text="加载中..."
-      t-class-text="text-l"
+      class="medium"
       :duration="2000 - duration"
     />
     <view class="slider-container">
@@ -49,6 +49,10 @@ export default {
 };
 </script>
 <style>
+.medium {
+  --td-loading-text-font: var(--td-font-body-medium);
+}
+
 .slider-container {
   display: flex;
   align-items: center;

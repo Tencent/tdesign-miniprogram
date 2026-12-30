@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block demo-navbar" title="Dialog" />
+    <t-demo-navbar custom-class="demo-navbar" title="Dialog" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="demo">
         <view class="demo-title"> Dialog 对话框 </view>

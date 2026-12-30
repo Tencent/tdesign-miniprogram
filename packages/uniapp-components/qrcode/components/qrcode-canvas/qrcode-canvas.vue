@@ -1,11 +1,11 @@
 <template>
-  <view class="t-qrcode__canvas-wrapper" :class="tClass">
+  <view :class="classPrefix + '__canvas-wrapper ' + tClass">
     <canvas
       :id="canvasId"
       ref="qrcodeCanvas"
       type="2d"
       :canvas-id="canvasId"
-      class="t-qrcode__canvas"
+      :class="classPrefix + '__canvas'"
       :style="'' + `width: ${size}px; height: ${size}px;`"
     />
   </view>
@@ -26,6 +26,8 @@ import useQRCode from '../../hooks/useQRCode';
 
 import props from './props';
 
+const name = `${prefix}-qrcode`;
+
 export default {
   ...uniComponent({
     name: 'QrcodeCanvas',
@@ -39,6 +41,7 @@ export default {
     emits: ['drawCompleted', 'drawError'],
     data() {
       return {
+        classPrefix: name,
         canvas: null,
         ctx: null,
         canvasId: `qrcode-canvas-${Math.random().toString(36).slice(2, 11)}`,

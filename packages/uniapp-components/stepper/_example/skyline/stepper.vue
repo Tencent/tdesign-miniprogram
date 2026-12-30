@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block" title="Stepper" />
+    <t-demo-navbar title="Stepper" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="demo">
         <view class="demo-title"> Stepper 步进器 </view>

@@ -2,57 +2,51 @@
 
 exports[`Guide Guide base demo works fine 1`] = `
 <base>
-  <wx-view>
+  <wx-view
+    class="main-title"
+  >
     <wx-view
-      class="main-title"
+      class="title-major"
     >
-      <wx-view
-        class="title-major"
-      >
-        用户引导标题
-      </wx-view>
-      <wx-view
-        class="title-sub"
-      >
-         按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
-      </wx-view>
+      用户引导标题
     </wx-view>
     <wx-view
-      class="field label-field"
+      class="title-sub"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
+       按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
     </wx-view>
-    <wx-view
-      class="field"
+  </wx-view>
+  <wx-view
+    class="label-field"
+  >
+    <t-input
+      label="标签文字"
+      layout="vertical"
+      placeholder="请输入文字"
+    />
+  </wx-view>
+  <t-input
+    label="标签文字"
+    layout="vertical"
+    placeholder="请输入文字"
+  />
+  <wx-view
+    class="action"
+  >
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="light"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
-    </wx-view>
-    <wx-view
-      class="action"
+      重置
+    </t-button>
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="primary"
     >
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="light"
-      >
-        重置
-      </t-button>
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="primary"
-      >
-        确定
-      </t-button>
-    </wx-view>
+      确定
+    </t-button>
   </wx-view>
   <t-guide
     current="{{0}}"
@@ -93,57 +87,51 @@ exports[`Guide Guide base demo works fine 1`] = `
 
 exports[`Guide Guide content demo works fine 1`] = `
 <content>
-  <wx-view>
+  <wx-view
+    class="main-title"
+  >
     <wx-view
-      class="main-title"
+      class="title-major"
     >
-      <wx-view
-        class="title-major"
-      >
-        用户引导标题
-      </wx-view>
-      <wx-view
-        class="title-sub"
-      >
-         按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
-      </wx-view>
+      用户引导标题
     </wx-view>
     <wx-view
-      class="field label-field"
+      class="title-sub"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
+       按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
     </wx-view>
-    <wx-view
-      class="field"
+  </wx-view>
+  <wx-view
+    class="label-field"
+  >
+    <t-input
+      label="标签文字"
+      layout="vertical"
+      placeholder="请输入文字"
+    />
+  </wx-view>
+  <t-input
+    label="标签文字"
+    layout="vertical"
+    placeholder="请输入文字"
+  />
+  <wx-view
+    class="action"
+  >
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="light"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
-    </wx-view>
-    <wx-view
-      class="action"
+      重置
+    </t-button>
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="primary"
     >
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="light"
-      >
-        重置
-      </t-button>
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="primary"
-      >
-        确定
-      </t-button>
-    </wx-view>
+      确定
+    </t-button>
   </wx-view>
   <t-guide
     current="{{0}}"
@@ -275,57 +263,51 @@ exports[`Guide Guide content demo works fine 1`] = `
 
 exports[`Guide Guide dialog demo works fine 1`] = `
 <dialog>
-  <wx-view>
+  <wx-view
+    class="main-title"
+  >
     <wx-view
-      class="main-title"
+      class="title-major"
     >
-      <wx-view
-        class="title-major"
-      >
-        用户引导标题
-      </wx-view>
-      <wx-view
-        class="title-sub"
-      >
-         按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
-      </wx-view>
+      用户引导标题
     </wx-view>
     <wx-view
-      class="field label-field"
+      class="title-sub"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
+       按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
     </wx-view>
-    <wx-view
-      class="field"
+  </wx-view>
+  <wx-view
+    class="label-field"
+  >
+    <t-input
+      label="标签文字"
+      layout="vertical"
+      placeholder="请输入文字"
+    />
+  </wx-view>
+  <t-input
+    label="标签文字"
+    layout="vertical"
+    placeholder="请输入文字"
+  />
+  <wx-view
+    class="action"
+  >
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="light"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
-    </wx-view>
-    <wx-view
-      class="action"
+      重置
+    </t-button>
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="primary"
     >
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="light"
-      >
-        重置
-      </t-button>
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="primary"
-      >
-        确定
-      </t-button>
-    </wx-view>
+      确定
+    </t-button>
   </wx-view>
   <t-guide
     current="{{0}}"
@@ -401,57 +383,51 @@ exports[`Guide Guide dialog demo works fine 1`] = `
 
 exports[`Guide Guide multiple demo works fine 1`] = `
 <multiple>
-  <wx-view>
+  <wx-view
+    class="main-title"
+  >
     <wx-view
-      class="main-title"
+      class="title-major"
     >
-      <wx-view
-        class="title-major"
-      >
-        用户引导标题
-      </wx-view>
-      <wx-view
-        class="title-sub"
-      >
-         按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
-      </wx-view>
+      用户引导标题
     </wx-view>
     <wx-view
-      class="field label-field"
+      class="title-sub"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
+       按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
     </wx-view>
-    <wx-view
-      class="field"
+  </wx-view>
+  <wx-view
+    class="label-field"
+  >
+    <t-input
+      label="标签文字"
+      layout="vertical"
+      placeholder="请输入文字"
+    />
+  </wx-view>
+  <t-input
+    label="标签文字"
+    layout="vertical"
+    placeholder="请输入文字"
+  />
+  <wx-view
+    class="action"
+  >
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="light"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
-    </wx-view>
-    <wx-view
-      class="action"
+      重置
+    </t-button>
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="primary"
     >
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="light"
-      >
-        重置
-      </t-button>
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="primary"
-      >
-        确定
-      </t-button>
-    </wx-view>
+      确定
+    </t-button>
   </wx-view>
   <t-guide
     current="{{0}}"
@@ -500,57 +476,51 @@ exports[`Guide Guide multiple demo works fine 1`] = `
 
 exports[`Guide Guide no-mask demo works fine 1`] = `
 <no-mask>
-  <wx-view>
+  <wx-view
+    class="main-title"
+  >
     <wx-view
-      class="main-title"
+      class="title-major"
     >
-      <wx-view
-        class="title-major"
-      >
-        用户引导标题
-      </wx-view>
-      <wx-view
-        class="title-sub"
-      >
-         按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
-      </wx-view>
+      用户引导标题
     </wx-view>
     <wx-view
-      class="field label-field"
+      class="title-sub"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
+       按钮用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。 
     </wx-view>
-    <wx-view
-      class="field"
+  </wx-view>
+  <wx-view
+    class="label-field"
+  >
+    <t-input
+      label="标签文字"
+      layout="vertical"
+      placeholder="请输入文字"
+    />
+  </wx-view>
+  <t-input
+    label="标签文字"
+    layout="vertical"
+    placeholder="请输入文字"
+  />
+  <wx-view
+    class="action"
+  >
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="light"
     >
-      <t-input
-        label="标签文字"
-        layout="vertical"
-        placeholder="请输入文字"
-      />
-    </wx-view>
-    <wx-view
-      class="action"
+      重置
+    </t-button>
+    <t-button
+      block="{{true}}"
+      size="large"
+      theme="primary"
     >
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="light"
-      >
-        重置
-      </t-button>
-      <t-button
-        block="{{true}}"
-        size="large"
-        theme="primary"
-      >
-        确定
-      </t-button>
-    </wx-view>
+      确定
+    </t-button>
   </wx-view>
   <t-guide
     current="{{0}}"

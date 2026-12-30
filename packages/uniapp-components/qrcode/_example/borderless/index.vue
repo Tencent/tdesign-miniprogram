@@ -1,5 +1,7 @@
 <template>
-  <t-qrcode value="https://tdesign.tencent.com/" :borderless="true" />
+  <view>
+    <t-qrcode value="https://tdesign.tencent.com/" :borderless="true" />
+  </view>
 </template>
 
 <script>

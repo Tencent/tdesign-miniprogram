@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block" title="Slider" />
+    <t-demo-navbar title="Slider" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="demo">
         <view class="demo-title"> Slider 滑动选择器 </view>

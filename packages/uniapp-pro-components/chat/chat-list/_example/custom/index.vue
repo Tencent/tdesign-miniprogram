@@ -1,6 +1,6 @@
 <template>
   <view>
-    <view class="chat-box chart-chat" :style="'height: ' + contentHeight + ';'">
+    <view class="chat-box" :style="'height: ' + contentHeight + ';'">
       <t-chat-list>
         <block v-for="(item, chatIndex) in chatList" :key="item.key">
           <t-chat-message
@@ -55,7 +55,6 @@
       <!-- 长按弹出操作栏 -->
       <t-chat-actionbar
         ref="popoverActionbar"
-        class="popover-actionbar"
         placement="longpress"
         :long-press-position="longPressPosition"
         @actions="handlePopoverAction"
@@ -418,16 +417,7 @@ export default {
   box-sizing: border-box;
 }
 
-.t-chat__list {
-  padding: 0 0 0 32rpx;
-  box-sizing: border-box;
-}
-
 .t-chat-message {
   padding: 0 32rpx;
-}
-
-.chart-chat .assistant .t-chat__detail {
-  width: 100%;
 }
 </style>

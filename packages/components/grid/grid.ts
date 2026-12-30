@@ -8,7 +8,7 @@ const name = `${prefix}-grid`;
 
 @wxComponent()
 export default class Grid extends SuperComponent {
-  externalClasses = ['t-class'];
+  externalClasses = [`${prefix}-class`];
 
   relations: RelationsOptions = {
     '../grid-item/grid-item': {

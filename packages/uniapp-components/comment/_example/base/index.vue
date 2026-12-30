@@ -1,5 +1,5 @@
 <template>
-  <view class="mobile-comment">
+  <view>
     <t-comment
       :avatar="avatar"
       content="这是一段很长很长很长很长很长很长的评论内容。"

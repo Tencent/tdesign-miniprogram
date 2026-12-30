@@ -4,7 +4,6 @@
       theme="light"
       block
       size="large"
-      t-class="group-btn"
       :custom-style="useVirtualHost ? flex1Mr16 : ''"
       :style="!useVirtualHost ? flex1Mr16 : ''"
     >
@@ -14,7 +13,6 @@
       theme="primary"
       block
       size="large"
-      t-class="group-btn"
       :custom-style="useVirtualHost ? flex1 : ''"
       :style="!useVirtualHost ? flex1 : ''"
     >

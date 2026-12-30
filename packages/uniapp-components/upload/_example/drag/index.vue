@@ -1,5 +1,5 @@
 <template>
-  <view class="wrapper">
+  <view>
     <t-upload
       draggable
       :media-type="['video', 'image']"

@@ -13,7 +13,7 @@ exports[`Navbar Navbar back-home demo works fine 1`] = `
       <t-icon
         ariaLabel="返回"
         ariaRole="button"
-        class="custom-capsule__icon back"
+        class="custom-capsule__icon"
         name="chevron-left"
         size="40rpx"
         bind:tap="onBack"
@@ -39,7 +39,6 @@ exports[`Navbar Navbar base demo works fine 1`] = `
     <t-navbar
       fixed="{{false}}"
       placeholder="{{true}}"
-      tClassTitle="nav-title"
       title="标题文字"
     />
   </wx-view>

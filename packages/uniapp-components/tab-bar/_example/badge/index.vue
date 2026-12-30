@@ -2,7 +2,7 @@
   <view>
     <!-- 文本 + 徽标 -->
     <view class="wrapper">
-      <t-tab-bar t-class="t-tab-bar" default-value="label1" :fixed="false">
+      <t-tab-bar default-value="label1" :fixed="false">
         <t-tab-bar-item :badge-props="{ count: 16, offset: [16, 0] }" aria-label="首页，有16条消息" value="label1">
           首页
         </t-tab-bar-item>
@@ -20,7 +20,7 @@
 
     <!-- 图标 + 徽标 -->
     <view class="wrapper">
-      <t-tab-bar t-class="t-tab-bar" default-value="label1" :split="false" :fixed="false">
+      <t-tab-bar default-value="label1" :split="false" :fixed="false">
         <t-tab-bar-item :badge-props="{ count: 16 }" aria-label="首页，有16条消息" value="label1" icon="home" />
         <t-tab-bar-item :badge-props="{ dot: true }" aria-label="应用，有新的消息" value="label2" icon="app" />
         <t-tab-bar-item :badge-props="{ count: 'New' }" aria-label="聊天，New" value="label3" icon="chat" />
@@ -30,7 +30,7 @@
 
     <!-- 文本 + 图标 + 徽标 -->
     <view class="wrapper">
-      <t-tab-bar t-class="t-tab-bar" default-value="label1" :split="false" :fixed="false">
+      <t-tab-bar default-value="label1" :split="false" :fixed="false">
         <t-tab-bar-item :badge-props="{ count: 16 }" aria-label="首页，有16条消息" value="label1" icon="home">
           首页
         </t-tab-bar-item>

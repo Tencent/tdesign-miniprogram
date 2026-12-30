@@ -74,7 +74,3 @@
   background-color: #fff;
   border: 1px solid #dcdcdc;
 }
-.voice-input-button {
-  font-size: 36rpx;
-  color: #000;
-}

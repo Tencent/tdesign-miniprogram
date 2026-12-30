@@ -1,6 +1,6 @@
 <template>
   <view
-    :class="[tClass, prefix || 't-icon']"
+    :class="[tClass, prefix || classPrefix]"
     :style="'' + tools._style([iconStyle, customStyle])"
     :aria-hidden="ariaHidden"
     :aria-label="ariaLabel"

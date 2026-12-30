@@ -1,4 +1,4 @@
-<t-navbar class="demo-navbar" title="ChatRecord" leftArrow placeholder zIndex="{{99}}" />
+<t-navbar class="demo-navbar" title="ChatRecord" leftArrow placeholder zIndex="{{999}}" />
 <view class="demo">
   <t-demo>
     <base />

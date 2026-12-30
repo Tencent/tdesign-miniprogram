@@ -63,12 +63,10 @@ exports[`Swiper Swiper cards demo works fine 1`] = `
       bind:change="onChange"
     />
     <wx-view
-      class="box"
       style="height: 42px"
     />
     <t-swiper
       autoplay="{{false}}"
-      class="scale-card-theme"
       current="{{0}}"
       duration="{{500}}"
       imageProps="{{
@@ -252,9 +250,7 @@ exports[`Swiper Swiper vertical demo works fine 1`] = `
       >
         自动播放
       </wx-view>
-      <wx-view
-        class="option"
-      >
+      <wx-view>
         <t-switch
           tClass="swiper-switch"
           value="{{true}}"
@@ -275,9 +271,7 @@ exports[`Swiper Swiper vertical demo works fine 1`] = `
       >
         自动播放间隔时间(单位毫秒)
       </wx-view>
-      <wx-view
-        class="option"
-      >
+      <wx-view>
         <t-slider
           label="{{true}}"
           max="{{5000}}"
@@ -298,9 +292,7 @@ exports[`Swiper Swiper vertical demo works fine 1`] = `
       >
         动画持续时间(单位毫秒)
       </wx-view>
-      <wx-view
-        class="option"
-      >
+      <wx-view>
         <t-slider
           label="{{true}}"
           max="{{2000}}"

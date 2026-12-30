@@ -220,7 +220,6 @@ exports[`Radio Radio theme demo works fine 1`] = `
     label="单选"
   />
   <wx-view
-    class="gutter"
     style="height: 32rpx"
   />
   <t-radio

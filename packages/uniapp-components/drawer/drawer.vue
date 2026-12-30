@@ -119,8 +119,9 @@ export default {
 };
 </script>
 <style scoped src="./drawer.css"></style>
-<style>
-.t-drawer__sidebar {
+<style lang="less">
+@import '../common/style/base.less';
+.@{prefix}-drawer__sidebar {
   width: 100%;
 }
 </style>
