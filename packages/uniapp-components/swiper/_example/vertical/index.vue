@@ -16,7 +16,7 @@
     <view class="swiper-box swiper-box-option">
       <view class="cell">
         <view class="label"> 自动播放 </view>
-        <view class="option">
+        <view>
           <t-switch t-class="swiper-switch" :value="autoplay" @change="onAutoplayChange" />
           <view class="option-desc">
             {{ autoplay ? '开' : '关' }}
@@ -25,7 +25,7 @@
       </view>
       <view class="cell">
         <view class="label"> 自动播放间隔时间(单位毫秒) </view>
-        <view class="option">
+        <view>
           <t-slider
             t-class="swiper-slider"
             t-class-bar="external-class-bar"
@@ -40,7 +40,7 @@
       </view>
       <view class="cell">
         <view class="label"> 动画持续时间(单位毫秒) </view>
-        <view class="option">
+        <view>
           <t-slider
             t-class="swiper-slider"
             t-class-bar="external-class-bar"
@@ -131,9 +131,6 @@ export default {
 
 :deep(.swiper-switch) {
   margin: 22rpx 0;
-  .t-switch__label {
-    display: none;
-  }
 }
 
 .cell {
@@ -157,10 +154,6 @@ export default {
 
 .cell :deep(.swiper-slider) {
   margin: 32rpx 0;
-}
-
-.swiper-box-vertical .item {
-  line-height: 400rpx;
 }
 
 .swiper-box-option {

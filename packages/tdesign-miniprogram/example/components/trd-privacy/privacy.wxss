@@ -23,9 +23,7 @@
   position: relative;
   overflow: hidden;
 }
-.privacy_btn_back::before {
-  content: '<<';
-}
+
 .privacy_title {
   height: 100%;
   font-size: 32rpx;
@@ -54,20 +52,7 @@
   display: inline-block;
   padding-bottom: 12rpx;
 }
-.privacy_btn_confirm {
-  width: 150rpx;
-  height: 92rpx;
-  padding: 0 85rpx;
-  border-radius: 16rpx;
-  border: #ccc solid 2rpx;
-  background-color: #06c15f;
-  font-size: 32rpx;
-  text-align: center;
-  line-height: 92rpx;
-  color: #fff;
-  margin: 30rpx auto 0;
-  text-indent: 0;
-}
+
 .privacy_tips_win {
   width: 100vw;
   height: 100vh;
@@ -101,10 +86,7 @@
     transform: translateY(0);
   }
 }
-.privacy_line {
-  display: inline-block;
-  vertical-align: middle;
-}
+
 .privacy_url {
   color: #576b95;
   text-indent: 0;

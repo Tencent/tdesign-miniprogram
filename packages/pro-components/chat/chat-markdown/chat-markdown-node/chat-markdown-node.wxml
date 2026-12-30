@@ -41,7 +41,7 @@
     </view>
   </block>
   <block wx:elif="{{item.type==='code'}}">
-    <chat-markdown-code node="{{item}}" theme="{{theme}}" generic:tail-component="tail-component" />
+    <chat-markdown-code node="{{item}}" generic:tail-component="tail-component" />
   </block>
 
   <!-- Inlines -->
@@ -116,7 +116,7 @@
     </view>
     <tail-component wx:if="{{item.isTail}}" content="{{item.tailContent}}" />
   </block>
-  <block wx:else>
+  <block wx:elif="{{item.type!=='checkbox'}}">
     <view
       class="{{classPrefix}}-raw {{classPrefix}}-inline"
       data-type="{{item.type}}"

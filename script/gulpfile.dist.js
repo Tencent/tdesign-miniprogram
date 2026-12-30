@@ -1,5 +1,6 @@
 const gulp = require('gulp');
 const base = require('./gulpfile.base');
+const { assertNoUnicodePropertyEscapes } = require('./transform-unicode-regex');
 
 /* config */
 const componentsPath = 'packages/components';
@@ -19,7 +20,13 @@ const clear = gulp.parallel(componentsTasks.clear, proComponentsTasks.clear);
 /** `gulp build`
  * 构建
  * */
-const build = gulp.parallel(componentsTasks.build, proComponentsTasks.build);
+const verify = (done) => {
+  const count = assertNoUnicodePropertyEscapes(dist);
+  console.log(`[transform-unicode-regex] 已校验 ${count} 个产物文件，无 Unicode 属性转义残留`);
+  done();
+};
+
+const build = gulp.series(gulp.parallel(componentsTasks.build, proComponentsTasks.build), verify);
 
 /** `gulp watch`
  * 监听

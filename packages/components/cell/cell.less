@@ -57,8 +57,13 @@
     font-size: @cell-note-font-size;
   }
 
-  &__title {
-    margin-right: @spacer-2;
+  &__title:not(:empty) + &__note:not(:empty),
+  &__title:not(:empty) + &__note:empty + &__right:not(:empty) {
+    margin-left: @spacer-2;
+  }
+
+  &__note:not(:empty) + &__right:not(:empty) {
+    margin-left: calc(@spacer / 2);
   }
 
   &__title,
@@ -95,10 +100,6 @@
       height: @cell-image-height;
       width: @cell-image-width;
     }
-  }
-
-  &__note:not(:empty) + &__right {
-    margin-left: calc(@spacer / 2);
   }
 
   &__right {

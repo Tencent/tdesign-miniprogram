@@ -532,10 +532,11 @@ export default {
 </script>
 <style scoped src="./guide.css"></style>
 <style scoped lang="less">
-.t-guide__footer--dialog {
+@import '../common/style/base.less';
+.@{prefix}-guide__footer--dialog {
   // 适配 QQ 小程序等
   display: inline-flex;
-  .t-button {
+  .@{prefix}-button {
     flex-grow: 1;
   }
 }

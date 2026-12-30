@@ -153,10 +153,6 @@ page {
   background-color: var(--td-bg-color-container);
 }
 
-page .round-image {
-  border-radius: 12rpx;
-}
-
 .side-bar-wrapper {
   display: flex;
   height: 100vh;

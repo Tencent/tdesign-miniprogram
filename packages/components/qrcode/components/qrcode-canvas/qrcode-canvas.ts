@@ -1,12 +1,21 @@
 import props from './props';
 import useQRCode from '../../hooks/useQRCode';
+import config from '../../../common/config';
 import { TdQRCodeProps } from './type';
 import { SuperComponent, wxComponent } from '../../../common/src/index';
 import { DEFAULT_MINVERSION, excavateModules } from '../../../common/shared/qrcode/utils';
 
+const { prefix } = config;
+const name = `${prefix}-qrcode`;
+
 @wxComponent()
 export default class QRCode extends SuperComponent {
   properties = props;
+
+  data = {
+    prefix,
+    classPrefix: name,
+  };
 
   lifetimes = {
     ready() {

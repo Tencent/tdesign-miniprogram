@@ -163,9 +163,10 @@ export default {
 };
 </script>
 <style scoped src="./chat-list.css"></style>
-<style scoped>
+<style scoped lang="less">
+@import '@tdesign/uniapp/common/style/base.less';
 /* #ifdef H5 || APP */
-.t-chat-list__content :deep(.uni-scroll-view-content) {
+.@{prefix}-chat-list__content :deep(.uni-scroll-view-content) {
   display: flex;
   flex-direction: column;
 }

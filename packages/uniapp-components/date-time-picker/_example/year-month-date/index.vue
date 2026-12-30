@@ -6,7 +6,6 @@
       :note="dateText || ''"
       arrow
       data-mode="date"
-      class="test"
       t-class="panel-item"
       @click="(e) => showPicker(e, { mode: 'date' })"
     />

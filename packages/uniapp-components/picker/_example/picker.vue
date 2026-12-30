@@ -1,7 +1,7 @@
 <template>
   <view>
     <t-demo-navbar title="Picker" />
-    <view class="area-picker-demo">
+    <view class="picker-demo">
       <t-demo-header title="Picker 选择器" desc="用于一组预设数据中的选择。" notice="渲染框架支持情况：WebView" />
       <t-demo title="01 组件类型" desc="基础选择器">
         <base-demo />

@@ -15,22 +15,22 @@ jobs:
           echo "timestamp=${timestamp}" >> $GITHUB_OUTPUT
         id: time
       - name: Comment PR
-        uses: thollander/actions-comment-pull-request@v2
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: |
             正在构建预览的二维码，请稍等...
-          comment_tag: ${{steps.time.outputs.timestamp}}
-      - uses: LeeJim/pull-request-comment-branch@main
+          comment-tag: ${{steps.time.outputs.timestamp}}
+      - uses: LeeJim/pull-request-comment-branch@bc971db83d2f8af21e1b681e7e6b97006db76f07 # main
         id: comment-branch
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: success()
         with:
           ref: ${{ steps.comment-branch.outputs.head_ref }}
           repository: ${{ steps.comment-branch.outputs.head_repo_name_with_owner }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -47,7 +47,7 @@ jobs:
           comment: ${{ github.event.comment.body }}
       - name: get preview qrcode
         id: preview
-        uses: LeeJim/setup-miniprogram@main
+        uses: LeeJim/setup-miniprogram@6725eaf44bb9719c63cae291b77f74e2b8f2d3c4 # main
         with:
           project_type: miniProgram
           action_type: preview
@@ -60,7 +60,7 @@ jobs:
           MINI_APP_ID: ${{ secrets.TDESIGN_APP_ID }}
           MINI_APP_PRIVATE_KEY: ${{ secrets.TDESIGN_MINI_KEY }}
       - name: Upload qrcode to Tencent COS
-        uses: LeeJim/tencent-cos-action@main
+        uses: LeeJim/tencent-cos-action@86f6f5ee341212b64b84e5a56235acda9b7e6a5c # main
         id: cos
         with:
           secretId: ${{ secrets.TENCENT_COS_SECRET_ID }}
@@ -69,8 +69,8 @@ jobs:
           region: ap-guangzhou
           content: ${{ steps.preview.outputs.preview-qrcode }}
       - name: Comment PR
-        uses: thollander/actions-comment-pull-request@v2
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: |
             <img alt="qrcode" src="${{ steps.cos.outputs.url }}" width="256" />
-          comment_tag: ${{steps.time.outputs.timestamp}}
+          comment-tag: ${{steps.time.outputs.timestamp}}

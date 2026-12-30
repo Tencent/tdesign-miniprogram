@@ -5,141 +5,318 @@
     },
     {
       "path": "pages/home/navigate-fail/index"
-    },
-    {
-      "path": "pages-more/result/result-page"
-    },
-    {
-      "path": "pages-more/indexes/custom/index"
-    },
-    {
-      "path": "pages-more/indexes/base/index"
-    },
-    {
-      "path": "pages-more/side-bar/base/index"
-    },
-    {
-      "path": "pages-more/side-bar/switch/index"
-    },
-    {
-      "path": "pages-more/side-bar/with-icon/index"
-    },
-    {
-      "path": "pages-more/side-bar/custom/index"
-    },
-    {
-      "path": "pages-more/button/button"
-    },
-    {
-      "path": "pages-more/divider/divider"
-    },
-    {
-      "path": "pages-more/fab/fab"
-    },
-    {
-      "path": "pages-more/icon/icon"
-    },
-    {
-      "path": "pages-more/link/link"
-    },
-    {
-      "path": "pages-more/col/col"
-    },
-    {
-      "path": "pages-more/paragraph/paragraph"
-    },
-    {
-      "path": "pages-more/back-top/back-top"
-    },
-    {
-      "path": "pages-more/drawer/drawer"
-    },
-    {
-      "path": "pages-more/indexes/indexes"
-    },
-    {
-      "path": "pages-more/navbar/navbar"
-    },
-    {
-      "path": "pages-more/side-bar/side-bar"
-    },
-    {
-      "path": "pages-more/steps/steps"
-    },
-    {
-      "path": "pages-more/tab-bar/tab-bar"
-    },
-    {
-      "path": "pages-more/tabs/tabs"
-    },
-    {
-      "path": "pages-more/avatar/avatar"
-    },
-    {
-      "path": "pages-more/badge/badge"
-    },
-    {
-      "path": "pages-more/cell/cell"
-    },
-    {
-      "path": "pages-more/collapse/collapse"
-    },
-    {
-      "path": "pages-more/comment/comment"
-    },
-    {
-      "path": "pages-more/count-down/count-down"
-    },
-    {
-      "path": "pages-more/empty/empty"
-    },
-    {
-      "path": "pages-more/footer/footer"
-    },
-    {
-      "path": "pages-more/grid/grid"
-    },
-    {
-      "path": "pages-more/image/image"
-    },
-    {
-      "path": "pages-more/image-viewer/image-viewer"
-    },
-    {
-      "path": "pages-more/progress/progress"
-    },
-    {
-      "path": "pages-more/qrcode/qrcode"
-    },
-    {
-      "path": "pages-more/result/result"
-    },
-    {
-      "path": "pages-more/segmented/segmented"
-    },
-    {
-      "path": "pages-more/skeleton/skeleton"
-    },
-    {
-      "path": "pages-more/sticky/sticky"
-    },
-    {
-      "path": "pages-more/swiper/swiper"
-    },
-    {
-      "path": "pages-more/table/table"
-    },
-    {
-      "path": "pages-more/tag/tag"
-    },
-    {
-      "path": "pages-more/watermark/watermark"
-    },
-    {
-      "path": "pages-more/config-provider/config-provider"
     }
   ],
   "subPackages": [
+    {
+      "root": "pages-more/button",
+      "pages": [
+        {
+          "path": "button"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/divider",
+      "pages": [
+        {
+          "path": "divider"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/fab",
+      "pages": [
+        {
+          "path": "fab"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/icon",
+      "pages": [
+        {
+          "path": "icon"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/link",
+      "pages": [
+        {
+          "path": "link"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/col",
+      "pages": [
+        {
+          "path": "col"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/paragraph",
+      "pages": [
+        {
+          "path": "paragraph"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/back-top",
+      "pages": [
+        {
+          "path": "back-top"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/drawer",
+      "pages": [
+        {
+          "path": "drawer"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/indexes",
+      "pages": [
+        {
+          "path": "base/index"
+        },
+        {
+          "path": "custom/index"
+        },
+        {
+          "path": "indexes"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/navbar",
+      "pages": [
+        {
+          "path": "navbar"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/side-bar",
+      "pages": [
+        {
+          "path": "base/index"
+        },
+        {
+          "path": "custom/index"
+        },
+        {
+          "path": "side-bar"
+        },
+        {
+          "path": "switch/index"
+        },
+        {
+          "path": "with-icon/index"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/steps",
+      "pages": [
+        {
+          "path": "steps"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/tab-bar",
+      "pages": [
+        {
+          "path": "tab-bar"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/tabs",
+      "pages": [
+        {
+          "path": "tabs"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/avatar",
+      "pages": [
+        {
+          "path": "avatar"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/badge",
+      "pages": [
+        {
+          "path": "badge"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/cell",
+      "pages": [
+        {
+          "path": "cell"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/collapse",
+      "pages": [
+        {
+          "path": "collapse"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/comment",
+      "pages": [
+        {
+          "path": "comment"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/count-down",
+      "pages": [
+        {
+          "path": "count-down"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/empty",
+      "pages": [
+        {
+          "path": "empty"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/footer",
+      "pages": [
+        {
+          "path": "footer"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/grid",
+      "pages": [
+        {
+          "path": "grid"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/image",
+      "pages": [
+        {
+          "path": "image"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/image-viewer",
+      "pages": [
+        {
+          "path": "image-viewer"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/progress",
+      "pages": [
+        {
+          "path": "progress"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/qrcode",
+      "pages": [
+        {
+          "path": "qrcode"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/result",
+      "pages": [
+        {
+          "path": "result"
+        },
+        {
+          "path": "result-page"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/segmented",
+      "pages": [
+        {
+          "path": "segmented"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/skeleton",
+      "pages": [
+        {
+          "path": "skeleton"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/sticky",
+      "pages": [
+        {
+          "path": "sticky"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/swiper",
+      "pages": [
+        {
+          "path": "swiper"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/table",
+      "pages": [
+        {
+          "path": "table"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/tag",
+      "pages": [
+        {
+          "path": "tag"
+        }
+      ]
+    },
+    {
+      "root": "pages-more/watermark",
+      "pages": [
+        {
+          "path": "watermark"
+        }
+      ]
+    },
     {
       "root": "pages-more/calendar",
       "pages": [
@@ -459,6 +636,14 @@
           "path": "chat-loading"
         }
       ]
+    },
+    {
+      "root": "pages-more/config-provider",
+      "pages": [
+        {
+          "path": "config-provider"
+        }
+      ]
     }
   ],
   "globalStyle": {
@@ -614,10 +799,6 @@
       {
         "name": "watermark",
         "pathName": "pages-more/watermark/watermark"
-      },
-      {
-        "name": "config-provider",
-        "pathName": "pages-more/config-provider/config-provider"
       },
       {
         "name": "calendar",
@@ -778,6 +959,346 @@
       {
         "name": "chat-loading",
         "pathName": "pages-more/chat-loading/chat-loading"
+      },
+      {
+        "name": "config-provider",
+        "pathName": "pages-more/config-provider/config-provider"
+      },
+      {
+        "name": "button",
+        "pathName": "pages-more/button/button"
+      },
+      {
+        "name": "divider",
+        "pathName": "pages-more/divider/divider"
+      },
+      {
+        "name": "fab",
+        "pathName": "pages-more/fab/fab"
+      },
+      {
+        "name": "icon",
+        "pathName": "pages-more/icon/icon"
+      },
+      {
+        "name": "link",
+        "pathName": "pages-more/link/link"
+      },
+      {
+        "name": "col",
+        "pathName": "pages-more/col/col"
+      },
+      {
+        "name": "paragraph",
+        "pathName": "pages-more/paragraph/paragraph"
+      },
+      {
+        "name": "back-top",
+        "pathName": "pages-more/back-top/back-top"
+      },
+      {
+        "name": "drawer",
+        "pathName": "pages-more/drawer/drawer"
+      },
+      {
+        "name": "base/index",
+        "pathName": "pages-more/indexes/base/index"
+      },
+      {
+        "name": "custom/index",
+        "pathName": "pages-more/indexes/custom/index"
+      },
+      {
+        "name": "indexes",
+        "pathName": "pages-more/indexes/indexes"
+      },
+      {
+        "name": "navbar",
+        "pathName": "pages-more/navbar/navbar"
+      },
+      {
+        "name": "base/index",
+        "pathName": "pages-more/side-bar/base/index"
+      },
+      {
+        "name": "custom/index",
+        "pathName": "pages-more/side-bar/custom/index"
+      },
+      {
+        "name": "side-bar",
+        "pathName": "pages-more/side-bar/side-bar"
+      },
+      {
+        "name": "switch/index",
+        "pathName": "pages-more/side-bar/switch/index"
+      },
+      {
+        "name": "with-icon/index",
+        "pathName": "pages-more/side-bar/with-icon/index"
+      },
+      {
+        "name": "steps",
+        "pathName": "pages-more/steps/steps"
+      },
+      {
+        "name": "tab-bar",
+        "pathName": "pages-more/tab-bar/tab-bar"
+      },
+      {
+        "name": "tabs",
+        "pathName": "pages-more/tabs/tabs"
+      },
+      {
+        "name": "avatar",
+        "pathName": "pages-more/avatar/avatar"
+      },
+      {
+        "name": "badge",
+        "pathName": "pages-more/badge/badge"
+      },
+      {
+        "name": "cell",
+        "pathName": "pages-more/cell/cell"
+      },
+      {
+        "name": "collapse",
+        "pathName": "pages-more/collapse/collapse"
+      },
+      {
+        "name": "comment",
+        "pathName": "pages-more/comment/comment"
+      },
+      {
+        "name": "count-down",
+        "pathName": "pages-more/count-down/count-down"
+      },
+      {
+        "name": "empty",
+        "pathName": "pages-more/empty/empty"
+      },
+      {
+        "name": "footer",
+        "pathName": "pages-more/footer/footer"
+      },
+      {
+        "name": "grid",
+        "pathName": "pages-more/grid/grid"
+      },
+      {
+        "name": "image",
+        "pathName": "pages-more/image/image"
+      },
+      {
+        "name": "image-viewer",
+        "pathName": "pages-more/image-viewer/image-viewer"
+      },
+      {
+        "name": "progress",
+        "pathName": "pages-more/progress/progress"
+      },
+      {
+        "name": "qrcode",
+        "pathName": "pages-more/qrcode/qrcode"
+      },
+      {
+        "name": "result",
+        "pathName": "pages-more/result/result"
+      },
+      {
+        "name": "result-page",
+        "pathName": "pages-more/result/result-page"
+      },
+      {
+        "name": "segmented",
+        "pathName": "pages-more/segmented/segmented"
+      },
+      {
+        "name": "skeleton",
+        "pathName": "pages-more/skeleton/skeleton"
+      },
+      {
+        "name": "sticky",
+        "pathName": "pages-more/sticky/sticky"
+      },
+      {
+        "name": "swiper",
+        "pathName": "pages-more/swiper/swiper"
+      },
+      {
+        "name": "table",
+        "pathName": "pages-more/table/table"
+      },
+      {
+        "name": "tag",
+        "pathName": "pages-more/tag/tag"
+      },
+      {
+        "name": "watermark",
+        "pathName": "pages-more/watermark/watermark"
+      },
+      {
+        "name": "calendar",
+        "pathName": "pages-more/calendar/calendar"
+      },
+      {
+        "name": "cascader",
+        "pathName": "pages-more/cascader/cascader"
+      },
+      {
+        "name": "checkbox",
+        "pathName": "pages-more/checkbox/checkbox"
+      },
+      {
+        "name": "color-picker",
+        "pathName": "pages-more/color-picker/color-picker"
+      },
+      {
+        "name": "date-time-picker",
+        "pathName": "pages-more/date-time-picker/date-time-picker"
+      },
+      {
+        "name": "form",
+        "pathName": "pages-more/form/form"
+      },
+      {
+        "name": "input",
+        "pathName": "pages-more/input/input"
+      },
+      {
+        "name": "picker",
+        "pathName": "pages-more/picker/picker"
+      },
+      {
+        "name": "radio",
+        "pathName": "pages-more/radio/radio"
+      },
+      {
+        "name": "rate",
+        "pathName": "pages-more/rate/rate"
+      },
+      {
+        "name": "search",
+        "pathName": "pages-more/search/search"
+      },
+      {
+        "name": "slider",
+        "pathName": "pages-more/slider/slider"
+      },
+      {
+        "name": "stepper",
+        "pathName": "pages-more/stepper/stepper"
+      },
+      {
+        "name": "switch",
+        "pathName": "pages-more/switch/switch"
+      },
+      {
+        "name": "textarea",
+        "pathName": "pages-more/textarea/textarea"
+      },
+      {
+        "name": "tree-select",
+        "pathName": "pages-more/tree-select/tree-select"
+      },
+      {
+        "name": "upload",
+        "pathName": "pages-more/upload/upload"
+      },
+      {
+        "name": "action-sheet",
+        "pathName": "pages-more/action-sheet/action-sheet"
+      },
+      {
+        "name": "dialog",
+        "pathName": "pages-more/dialog/dialog"
+      },
+      {
+        "name": "dropdown-menu",
+        "pathName": "pages-more/dropdown-menu/dropdown-menu"
+      },
+      {
+        "name": "guide",
+        "pathName": "pages-more/guide/guide"
+      },
+      {
+        "name": "loading",
+        "pathName": "pages-more/loading/loading"
+      },
+      {
+        "name": "message",
+        "pathName": "pages-more/message/message"
+      },
+      {
+        "name": "notice-bar",
+        "pathName": "pages-more/notice-bar/notice-bar"
+      },
+      {
+        "name": "overlay",
+        "pathName": "pages-more/overlay/overlay"
+      },
+      {
+        "name": "popover",
+        "pathName": "pages-more/popover/popover"
+      },
+      {
+        "name": "popup",
+        "pathName": "pages-more/popup/popup"
+      },
+      {
+        "name": "pull-down-refresh",
+        "pathName": "pages-more/pull-down-refresh/pull-down-refresh"
+      },
+      {
+        "name": "swipe-cell",
+        "pathName": "pages-more/swipe-cell/swipe-cell"
+      },
+      {
+        "name": "toast",
+        "pathName": "pages-more/toast/toast"
+      },
+      {
+        "name": "chat-list",
+        "pathName": "pages-more/chat-list/chat-list"
+      },
+      {
+        "name": "chat-message",
+        "pathName": "pages-more/chat-message/chat-message"
+      },
+      {
+        "name": "chat-sender",
+        "pathName": "pages-more/chat-sender/chat-sender"
+      },
+      {
+        "name": "chat-record",
+        "pathName": "pages-more/chat-record/chat-record"
+      },
+      {
+        "name": "chat-markdown",
+        "pathName": "pages-more/chat-markdown/chat-markdown"
+      },
+      {
+        "name": "chat-content",
+        "pathName": "pages-more/chat-content/chat-content"
+      },
+      {
+        "name": "chat-thinking",
+        "pathName": "pages-more/chat-thinking/chat-thinking"
+      },
+      {
+        "name": "attachments",
+        "pathName": "pages-more/attachments/attachments"
+      },
+      {
+        "name": "chat-actionbar",
+        "pathName": "pages-more/chat-actionbar/chat-actionbar"
+      },
+      {
+        "name": "chat-loading",
+        "pathName": "pages-more/chat-loading/chat-loading"
+      },
+      {
+        "name": "config-provider",
+        "pathName": "pages-more/config-provider/config-provider"
       }
     ]
   },

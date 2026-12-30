@@ -3,7 +3,6 @@
 exports[`Form Form base demo works fine 1`] = `
 <base>
   <t-form
-    class="form"
     data="{{
       Object {
         "age": 3,

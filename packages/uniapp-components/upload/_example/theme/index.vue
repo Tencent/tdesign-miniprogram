@@ -1,5 +1,5 @@
 <template>
-  <view class="wrapper">
+  <view>
     <view class="upload-demo">
       <view class="upload-demo__title">宫格布局上传</view>
       <t-upload

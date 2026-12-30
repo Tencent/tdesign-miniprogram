@@ -1,18 +1,21 @@
-// @import (css) '../common/index.wxss';
-.t-transition-enter {
+@import '../common/style/base.less';
+
+@transition: ~'@{prefix}-transition';
+
+.@{transition}-enter {
   opacity: 0;
 }
 
-.t-transition-enter-to {
+.@{transition}-enter-to {
   opacity: 1;
   transition: opacity 1s;
 }
 
-.t-transition-leave {
+.@{transition}-leave {
   opacity: 1;
 }
 
-.t-transition-leave-to {
+.@{transition}-leave-to {
   opacity: 0;
   transition: opacity 1s;
 }

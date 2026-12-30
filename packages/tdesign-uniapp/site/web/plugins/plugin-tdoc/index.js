@@ -19,6 +19,9 @@ export default (mode) =>
     ],
     transforms: getTransforms(mode), // 解析markdown 数据
     markdown: {
+      init({ md }) {
+        md.core.ruler.disable('curly_attributes', true);
+      },
       anchor: {
         tabIndex: false,
         config: (anchor) => ({

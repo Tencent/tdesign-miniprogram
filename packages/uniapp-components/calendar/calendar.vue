@@ -448,7 +448,10 @@ export default {
 
       onWatchMinMaxDate() {
         const { firstDayOfWeek, minDate, maxDate } = this;
-        firstDayOfWeek && (this.base.firstDayOfWeek = firstDayOfWeek);
+        if (this.base.firstDayOfWeek !== firstDayOfWeek) {
+          this.base.firstDayOfWeek = firstDayOfWeek;
+          this.days = this.base.getDays(this.globalConfig.weekdays);
+        }
         minDate && (this.base.minDate = minDate);
         maxDate && (this.base.maxDate = maxDate);
         this.calcMonths();
@@ -462,8 +465,9 @@ export default {
 };
 </script>
 <style scoped src="./calendar.css"></style>
-<style scoped>
-.t-calendar-switch-mode--none > .t-calendar__months {
+<style scoped lang="less">
+@import '../common/style/base.less';
+.@{prefix}-calendar-switch-mode--none > .@{prefix}-calendar__months {
   /* support mp-alipay */
   width: 100%;
 }

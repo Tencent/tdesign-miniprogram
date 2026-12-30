@@ -1,5 +1,7 @@
 <template>
-  <t-qrcode value="https://tdesign.tencent.com/" icon="https://tdesign.gtimg.com/site/tdesign-logo.png" />
+  <view>
+    <t-qrcode value="https://tdesign.tencent.com/" icon="https://tdesign.gtimg.com/site/tdesign-logo.png" />
+  </view>
 </template>
 
 <script>

@@ -18,7 +18,7 @@
         :placeholder="placeholder"
         :placeholder-class="classPrefix + '__placeholder ' + placeholderClass"
         :placeholder-style="placeholderStyle"
-        :value="dataValue"
+        :value="renderValue"
         :auto-height="!!autosize"
         :auto-focus="autofocus"
         :fixed="fixed"
@@ -90,8 +90,8 @@ export default {
         classPrefix: name,
         count: 0,
         tools,
-
         dataValue: coalesce(this.value, this.defaultValue, ''),
+        renderValue: coalesce(this.value, this.defaultValue, ''),
       };
     },
     watch: {
@@ -119,12 +119,23 @@ export default {
         const { maxcharacter, maxlength } = this;
         const { value, count } = this.calculateValue(val, maxcharacter, maxlength);
 
-        this.dataValue = val;
+        // dataValue 为截断后的状态值，供 change 同步读取
+        this.dataValue = value;
+        this.count = count;
 
-        nextTick().then(() => {
-          this.dataValue = value;
-          this.count = count;
-        });
+        // renderValue 仅用于回显，与状态分离
+        this.syncRenderValue(val, value);
+      },
+
+      syncRenderValue(val, value) {
+        if (this.renderValue === value && val !== value) {
+          this.renderValue = val;
+          nextTick().then(() => {
+            this.renderValue = value;
+          });
+          return;
+        }
+        this.renderValue = value;
       },
 
       calculateValue(value, maxcharacter, maxlength) {

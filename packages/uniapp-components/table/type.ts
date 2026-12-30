@@ -187,7 +187,7 @@ export interface CellData<T extends TableRowData = TableRowData> extends BaseTab
   type: 'th' | 'td';
 }
 
-export interface BaseTableColParams<T> {
+export interface BaseTableColParams<T extends TableRowData = TableRowData> {
   col: BaseTableCol<T>;
   colIndex: number;
 }

@@ -42,10 +42,4 @@ export default {
   width: 200rpx;
   font-size: 16px;
 }
-
-.demo-rate__transparent {
-  background-color: transparent;
-  padding-left: 32rpx;
-  border: 0;
-}
 </style>

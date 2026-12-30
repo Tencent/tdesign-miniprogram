@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download pr id
-        uses: dawidd6/action-download-artifact@v8
+        uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
@@ -21,7 +21,13 @@ jobs:
 
       - name: Output pr id
         id: pr
-        run: echo "id=$(cat pr-id.txt)" >> $GITHUB_OUTPUT
+        run: |
+          pr_id=$(cat pr-id.txt)
+          if ! [[ "$pr_id" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid PR id in pr-id.txt: expected digits only"
+            exit 1
+          fi
+          echo "id=$pr_id" >> "$GITHUB_OUTPUT"
 
       - name: auto-changelog
         uses: TDesignOteam/flow-pilot-action@develop

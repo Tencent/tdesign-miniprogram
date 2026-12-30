@@ -25,7 +25,7 @@
       <t-demo title="04 引用">
         <refer-demo />
       </t-demo>
-      <t-demo title="05 流式输出光标">
+      <t-demo title="05 文字出现方式">
         <tail-demo />
       </t-demo>
     </view>

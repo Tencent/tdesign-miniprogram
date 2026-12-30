@@ -7,6 +7,7 @@ const { deleteFolder } = require('t-comm');
 const { config, DIST_BLACK_LIST } = require('./config');
 const { copy } = require('./core.js');
 const { generateDts } = require('./typescript');
+const { assertNoUnicodePropertyEscapes } = require('../../../../../script/transform-unicode-regex');
 
 // 在 dist 根目录生成快捷样式入口，方便用户直接引用
 // 例如：@import '@tdesign/uniapp/theme.css'
@@ -84,6 +85,12 @@ async function main() {
     sourceGlob: chatSourceGlob,
     sourceDir: chatSourceDir,
   });
+  // 展开在小程序端由 gulp 管道完成，这里在复制出口（core.js copy）完成，两端保持一致。
+  // 发布前再统一校验两个产物目录，避免任何入口漏掉导致真机白屏（issue #4694 / #4740）。
+  const checked = [targetDir, chatTargetDir].map((dir) => assertNoUnicodePropertyEscapes(dir));
+  console.log(
+    `[transform-unicode-regex] uniapp 产物校验通过，unicode / uniapp-chat 共 ${checked[0] + checked[1]} 个文件`,
+  );
 }
 
 async function prepareOne({ targetDir, sourceGlob, sourceDir }) {

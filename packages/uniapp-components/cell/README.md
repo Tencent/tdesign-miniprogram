@@ -132,7 +132,7 @@ t-class-title | 标题样式类
 --td-cell-description-color | @text-color-secondary | -
 --td-cell-description-font | @font-body-medium | -
 --td-cell-height | auto | -
---td-cell-horizontal-padding | 32rpx | -
+--td-cell-horizontal-padding | @spacer-2 | -
 --td-cell-hover-color | @bg-color-secondarycontainer | -
 --td-cell-image-height | 96rpx | -
 --td-cell-image-width | 96rpx | -
@@ -146,4 +146,4 @@ t-class-title | 标题样式类
 --td-cell-right-icon-size | 48rpx | -
 --td-cell-title-color | @text-color-primary | -
 --td-cell-title-font | @font-body-large | -
---td-cell-vertical-padding | 32rpx | -
+--td-cell-vertical-padding | @spacer-2 | -

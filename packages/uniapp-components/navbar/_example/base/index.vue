@@ -1,7 +1,7 @@
 <template>
   <view>
     <view class="block">
-      <t-navbar title="标题文字" t-class-title="nav-title" :fixed="false" />
+      <t-navbar title="标题文字" :fixed="false" />
     </view>
 
     <view class="block">

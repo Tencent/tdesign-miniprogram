@@ -42,14 +42,4 @@ export default {
   background-color: var(--td-bg-color-container);
   padding: 32rpx;
 }
-
-.demo-container {
-  padding: 32rpx;
-  background-color: #fff;
-}
-
-.text {
-  margin-left: 10rpx;
-  margin-bottom: 32rpx;
-}
 </style>

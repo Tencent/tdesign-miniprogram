@@ -29,7 +29,7 @@ z-index | Number | 999999 | \- | N
 name | params | description
 -- | -- | --
 back | `(context: { e: MouseEvent, current: number, total: number  })` | \-
-change | `(current: number, context?: { e: MouseEvent,  total: number })` | \-
+change | `(context: { current: number })` | \-
 finish | `(context: { e: MouseEvent, current: number, total: number  })` | \-
 next-step-click | `(context: { e: MouseEvent, next: number, current: number, total: number  })` | \-
 skip | `(context: { e: MouseEvent, current: number, total: number  })` | \-

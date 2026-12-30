@@ -1,8 +1,8 @@
 @import '../common/style/base.less';
 
 @cell-height: var(--td-cell-height, auto);
-@cell-vertical-padding: var(--td-cell-vertical-padding, 32rpx);
-@cell-horizontal-padding: var(--td-cell-horizontal-padding, 32rpx);
+@cell-vertical-padding: var(--td-cell-vertical-padding, @spacer-2);
+@cell-horizontal-padding: var(--td-cell-horizontal-padding, @spacer-2);
 @cell-bg-color: var(--td-cell-bg-color, @bg-color-container);
 @cell-hover-color: var(--td-cell-hover-color, @bg-color-secondarycontainer);
 @cell-border-color: var(--td-cell-border-color, @component-stroke);
@@ -57,8 +57,13 @@
     font-size: @cell-note-font-size;
   }
 
-  &__title {
-    margin-right: @spacer-2;
+  &__title:not(:empty) + &__note:not(:empty),
+  &__title:not(:empty) + &__note:empty + &__right:not(:empty) {
+    margin-left: @spacer-2;
+  }
+
+  &__note:not(:empty) + &__right:not(:empty) {
+    margin-left: calc(@spacer / 2);
   }
 
   &__title,
@@ -95,10 +100,6 @@
       height: @cell-image-height;
       width: @cell-image-width;
     }
-  }
-
-  &__note:not(:empty) + &__right {
-    margin-left: calc(@spacer / 2);
   }
 
   &__right {

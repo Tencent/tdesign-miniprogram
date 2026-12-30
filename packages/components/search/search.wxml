@@ -76,6 +76,6 @@
     bind:tap="onSelectOption"
     aria-role="option"
   >
-    <rich-text slot="title" nodes="{{_this.highLight(item, value)}}"></rich-text>
+    <rich-text slot="title" nodes="{{_this.highLight(item, value, classPrefix)}}"></rich-text>
   </t-cell>
 </view>

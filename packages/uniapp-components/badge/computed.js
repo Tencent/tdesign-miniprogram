@@ -17,6 +17,7 @@ export const hasUnit = function (unit) {
     unit.indexOf('rem') > 0 ||
     unit.indexOf('%') > 0 ||
     unit.indexOf('vh') > 0 ||
+    unit.indexOf('vw') > 0 ||
     unit.indexOf('vm') > 0
   );
 };

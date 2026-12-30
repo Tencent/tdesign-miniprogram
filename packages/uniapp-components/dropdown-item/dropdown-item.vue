@@ -42,7 +42,7 @@
                 tabindex="0"
                 :checked="dataValue === item[valueAlias]"
                 icon="line"
-                :t-class="classPrefix + '__radio-item radio ' + tClassColumnItem"
+                :t-class="classPrefix + '__radio-item ' + tClassColumnItem"
                 :t-class-label="tClassColumnItemLabel"
                 :value="item[valueAlias]"
                 :label="item[labelAlias]"
@@ -410,15 +410,16 @@ export default {
 };
 </script>
 <style scoped src="./dropdown-item.css"></style>
-<style scoped>
-.t-dropdown-item__scroll {
+<style scoped lang="less">
+@import '../common/style/base.less';
+.@{prefix}-dropdown-item__scroll {
   width: 100%;
 }
-:deep(.t-dropdown-item__footer-btn) {
+:deep(.@{prefix}-dropdown-item__footer-btn) {
   flex: 1;
 }
 
-:deep(.t-dropdown-item__footer-btn + .t-dropdown-item__footer-btn) {
+:deep(.@{prefix}-dropdown-item__footer-btn + .@{prefix}-dropdown-item__footer-btn) {
   margin-left: 32rpx;
 }
 </style>

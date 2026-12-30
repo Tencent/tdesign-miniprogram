@@ -2,7 +2,7 @@
   <view>
     <t-radio :default-checked="true" allow-uncheck icon="line" label="单选" relation-key="-1" />
 
-    <view class="gutter" style="height: 32rpx" relation-key="-1" />
+    <view style="height: 32rpx" />
 
     <t-radio :default-checked="true" allow-uncheck icon="dot" label="单选" relation-key="-1" />
   </view>

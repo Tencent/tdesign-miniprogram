@@ -106,7 +106,11 @@ export default class Calendar extends SuperComponent {
     },
 
     'firstDayOfWeek,minDate,maxDate'(firstDayOfWeek, minDate, maxDate) {
-      firstDayOfWeek && (this.base.firstDayOfWeek = firstDayOfWeek);
+      if (this.base.firstDayOfWeek !== firstDayOfWeek) {
+        this.base.firstDayOfWeek = firstDayOfWeek;
+        const weekdays = this.data.globalConfig?.weekdays;
+        if (weekdays) this.setData({ days: this.base.getDays(weekdays) });
+      }
       minDate && (this.base.minDate = minDate);
       maxDate && (this.base.maxDate = maxDate);
       this.calcMonths();

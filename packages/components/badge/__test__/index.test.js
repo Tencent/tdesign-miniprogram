@@ -209,6 +209,9 @@ describe('badge', () => {
 
     const $count = comp.querySelector('.badge >>> .t-badge--basic');
     expect($count.dom.style.top).toBe('20em');
+
+    comp.setData({ offset: ['5vw', '10vw'] });
+    expect($count.dom.style.top).toBe('10vw');
   });
 
   it(':offset number without unit', async () => {

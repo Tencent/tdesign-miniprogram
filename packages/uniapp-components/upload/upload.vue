@@ -933,13 +933,13 @@ export default {
         let itemSelector;
         let wrapSelector;
         // #ifdef H5 || APP
-        itemSelector = isListTheme ? `.${classPrefix}__list-item` : `.t-grid-item`;
-        wrapSelector = isListTheme ? `.${classPrefix}__list` : `.t-grid`;
+        itemSelector = isListTheme ? `.${classPrefix}__list-item` : `.${prefix}-grid-item`;
+        wrapSelector = isListTheme ? `.${classPrefix}__list` : `.${prefix}-grid`;
         // #endif
         // #ifndef H5 || APP
         // 小程序端 grid 布局的节点在 t-grid/t-grid-item 自定义组件内部，需用 >>> 跨组件选择
-        itemSelector = isListTheme ? `.${classPrefix}__list-item` : `.${classPrefix} >>> .t-grid-item`;
-        wrapSelector = isListTheme ? `.${classPrefix}__list` : `.${classPrefix} >>> .t-grid`;
+        itemSelector = isListTheme ? `.${classPrefix}__list-item` : `.${classPrefix} >>> .${prefix}-grid-item`;
+        wrapSelector = isListTheme ? `.${classPrefix}__list` : `.${classPrefix} >>> .${prefix}-grid`;
         // #endif
 
         return {
