@@ -448,7 +448,10 @@ export default {
 
       onWatchMinMaxDate() {
         const { firstDayOfWeek, minDate, maxDate } = this;
-        firstDayOfWeek && (this.base.firstDayOfWeek = firstDayOfWeek);
+        if (this.base.firstDayOfWeek !== firstDayOfWeek) {
+          this.base.firstDayOfWeek = firstDayOfWeek;
+          this.days = this.base.getDays(this.globalConfig.weekdays);
+        }
         minDate && (this.base.minDate = minDate);
         maxDate && (this.base.maxDate = maxDate);
         this.calcMonths();
