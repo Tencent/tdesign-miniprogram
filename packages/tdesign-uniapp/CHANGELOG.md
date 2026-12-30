@@ -5,6 +5,18 @@ toc: false
 docClass: timeline
 ---
 
+## 🌈 1.1.1 `2026-12-30`
+
+### 🐞 Bug Fixes
+
+- `Badge`: 修复 `offset` 使用 `vw` 单位时不生效的问题 @Kelpy2004 ([#4778](https://github.com/Tencent/tdesign-miniprogram/pull/4778))
+- `Cell`: 修正 `title`、`note`、`right` 元素之间的间距计算 @anlyyao ([#4771](https://github.com/Tencent/tdesign-miniprogram/pull/4771))
+- `DateTimePicker`: 纠正 CSS 变量名拼写错误（--td-data-time-picker-year-width → --td-date-time-picker-year-width） @anlyyao ([#4773](https://github.com/Tencent/tdesign-miniprogram/pull/4773))
+- `SwiperNav`: 修复 `fraction` 指示器文案不居中的问题 @anlyyao ([#4773](https://github.com/Tencent/tdesign-miniprogram/pull/4773))
+- `Textarea`: 修复 `change` 事件抛出超过 `maxlength` 的 `value` @anlyyao ([#4764](https://github.com/Tencent/tdesign-miniprogram/pull/4764))
+- `TreeSelect`: 纠正 CSS 变量名拼写错误（--td-tree-colum-* → --td-tree-column-*） @anlyyao ([#4773](https://github.com/Tencent/tdesign-miniprogram/pull/4773))
+- `ColorPicker`: 修正 `change/close` 事件类型与运行时 `emit` 不一致 @novlan1 ([#4774](https://github.com/Tencent/tdesign-miniprogram/pull/4774))
+
 ## 🌈 1.1.0 `2026-12-10`
 
 ### 🚀 Features
