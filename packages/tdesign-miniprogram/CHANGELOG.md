@@ -5,6 +5,21 @@ toc: false
 docClass: timeline
 ---
 
+## 🌈 1.18.2 `2026-12-30`
+
+### 🚀 Features
+
+- `ChatMarkdown`: 新增流式稳定前缀缓存与 CJK 友好强调，并在构建期展开 marked 的 Unicode 属性转义以兼容安卓真机 @anlyyao ([#4759](https://github.com/Tencent/tdesign-miniprogram/pull/4759))
+
+### 🐞 Bug Fixes
+
+- `Badge`: 修复 `offset` 使用 `vw` 单位时不生效的问题 @Kelpy2004 ([#4778](https://github.com/Tencent/tdesign-miniprogram/pull/4778))
+- `Calendar`: 修复动态切换每周起始日后星期标题与日期错位的问题 @u7-u7 ([#4779](https://github.com/Tencent/tdesign-miniprogram/pull/4779))
+- `Cell`: 修正 `title`、`note`、`right` 元素之间的间距计算 @anlyyao ([#4771](https://github.com/Tencent/tdesign-miniprogram/pull/4771))
+- `DateTimePicker`: 纠正 CSS 变量名拼写错误（--td-data-time-picker-year-width → --td-date-time-picker-year-width） @anlyyao ([#4773](https://github.com/Tencent/tdesign-miniprogram/pull/4773))
+- `SwiperNav`: 修复 `fraction` 指示器文案不居中的问题 @anlyyao ([#4773](https://github.com/Tencent/tdesign-miniprogram/pull/4773))
+- `TreeSelect`: 纠正 CSS 变量名拼写错误（--td-tree-colum-* → --td-tree-column-*） @anlyyao ([#4773](https://github.com/Tencent/tdesign-miniprogram/pull/4773))
+
 ## 🌈 1.18.1 `2026-12-10`
 
 ### 🚀 Features
