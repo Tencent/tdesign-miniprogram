@@ -57,5 +57,5 @@ export interface TdPopoverProps {
   /**
    * 确认框显示或隐藏时触发
    */
-  onVisibleChange?: (visible: boolean) => void;
+  onVisibleChange?: (context: { visible: boolean }) => void;
 }

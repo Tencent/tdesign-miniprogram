@@ -51,7 +51,7 @@ visible | Boolean | undefined | 是否显示气泡确认框。支持语法糖 `v
 
 名称 | 参数 | 描述
 -- | -- | --
-visible-change | `(visible: boolean)` | 确认框显示或隐藏时触发
+visible-change | `(context: { visible: boolean })` | 确认框显示或隐藏时触发
 
 ### Popover Slots
 

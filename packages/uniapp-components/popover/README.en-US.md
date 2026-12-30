@@ -19,7 +19,7 @@ visible | Boolean | undefined | `v-model:visible` is supported | N
 
 name | params | description
 -- | -- | --
-visible-change | `(visible: boolean)` | \-
+visible-change | `(context: { visible: boolean })` | \-
 
 ### Popover Slots
 
