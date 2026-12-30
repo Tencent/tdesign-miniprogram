@@ -73,6 +73,25 @@ describe('chat-markdown', () => {
       expect(getBlockTypes(render({ content: table, options: { gfm: false } }))).toEqual(['paragraph']);
     });
 
+    it(': GFM tasks render as ordinary list items without task markers', () => {
+      const content = '✅ 任务列表：\n\n- [ ] 未完成任务\n- [x] 已完成任务';
+      const comp = render({ content });
+      const { textContent } = comp.querySelector('.markdown').dom;
+
+      expect(getBlockTypes(comp)).toEqual(['paragraph', 'list']);
+      expect(textContent).toContain('未完成任务');
+      expect(textContent).toContain('已完成任务');
+      expect(textContent).not.toMatch(/\[[ x]\]/);
+    });
+
+    it(': keeps literal task markers when GFM is disabled', () => {
+      const comp = render({ content: '- [ ] 未完成任务\n- [x] 已完成任务', options: { gfm: false } });
+      const { textContent } = comp.querySelector('.markdown').dom;
+
+      expect(textContent).toContain('[ ] 未完成任务');
+      expect(textContent).toContain('[x] 已完成任务');
+    });
+
     it(': fixes inline code nested inside emphasis', () => {
       const comp = render({ content: 'a**`code`**' });
       const { tokens } = getNodes(comp)[0];

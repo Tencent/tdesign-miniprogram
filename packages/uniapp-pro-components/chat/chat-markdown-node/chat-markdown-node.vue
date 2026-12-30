@@ -159,7 +159,7 @@
         <chat-markdown-tail v-if="item.isTail" :content="item.tailContent" />
       </block>
 
-      <block v-else>
+      <block v-else-if="item.type !== 'checkbox'">
         <view
           :class="classPrefix + '-raw ' + classPrefix + '-inline'"
           :data-type="item.type"

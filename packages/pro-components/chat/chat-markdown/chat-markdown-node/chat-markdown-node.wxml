@@ -116,7 +116,7 @@
     </view>
     <tail-component wx:if="{{item.isTail}}" content="{{item.tailContent}}" />
   </block>
-  <block wx:else>
+  <block wx:elif="{{item.type!=='checkbox'}}">
     <view
       class="{{classPrefix}}-raw {{classPrefix}}-inline"
       data-type="{{item.type}}"
