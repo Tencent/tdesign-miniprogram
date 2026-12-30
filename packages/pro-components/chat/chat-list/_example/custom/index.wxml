@@ -1,4 +1,4 @@
-<view class="chat-box chart-chat" style="height: {{contentHeight}};">
+<view class="chat-box" style="height: {{contentHeight}};">
   <t-chat>
     <block wx:for="{{chatList}}" wx:key="chatId" wx:for-index="chatIndex">
       <t-chat-message
@@ -48,7 +48,6 @@
     </view>
   </t-chat>
   <t-chat-actionbar
-    class="popover-actionbar"
     placement="longpress"
     bind:actions="handlePopoverAction"
     longPressPosition="{{longPressPosition}}"

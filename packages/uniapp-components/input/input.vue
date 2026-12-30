@@ -358,14 +358,15 @@ export default {
 };
 </script>
 <style scoped src="./input.css"></style>
-<style scoped>
+<style scoped lang="less">
+@import '../common/style/base.less';
 /* #ifdef H5 */
-.t-input--disabled {
+.@{prefix}-input--disabled {
   :deep(input) {
     pointer-events: none;
   }
 }
-.t-input--readonly {
+.@{prefix}-input--readonly {
   :deep(input) {
     pointer-events: none;
   }

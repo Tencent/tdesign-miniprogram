@@ -1,6 +1,6 @@
 <template>
   <view>
-    <t-empty t-class="empty-cls" t-class-image="t-empty__image" :image="image" description="描述文字" />
+    <t-empty t-class-image="t-empty__image" :image="image" description="描述文字" />
   </view>
 </template>
 

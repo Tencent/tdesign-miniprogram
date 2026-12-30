@@ -46,7 +46,6 @@
               tabindex="0"
               icon="line"
               class="{{classPrefix}}__radio-item {{prefix}}-class-column-item"
-              t-class="radio"
               t-class-label="{{prefix}}-class-column-item-label"
               value="{{item[valueAlias]}}"
               label="{{item[labelAlias]}}"

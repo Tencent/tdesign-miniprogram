@@ -5,27 +5,15 @@ exports[`ChatLoading ChatLoading base demo works fine 1`] = `
   <wx-view
     class="chat-example"
   >
-    <wx-view
-      class="chat-example-block"
-    >
-      <t-chat-loading
-        animation="gradient"
-      />
-    </wx-view>
-    <wx-view
-      class="chat-example-block"
-    >
-      <t-chat-loading
-        animation="moving"
-      />
-    </wx-view>
-    <wx-view
-      class="chat-example-block"
-    >
-      <t-chat-loading
-        animation="dots"
-      />
-    </wx-view>
+    <t-chat-loading
+      animation="gradient"
+    />
+    <t-chat-loading
+      animation="moving"
+    />
+    <t-chat-loading
+      animation="dots"
+    />
   </wx-view>
 </base>
 `;
@@ -35,14 +23,10 @@ exports[`ChatLoading ChatLoading text demo works fine 1`] = `
   <wx-view
     class="chat-example"
   >
-    <wx-view
-      class="chat-example-block"
-    >
-      <t-chat-loading
-        animation="dots"
-        text="加载中..."
-      />
-    </wx-view>
+    <t-chat-loading
+      animation="dots"
+      text="加载中..."
+    />
   </wx-view>
 </wx-text>
 `;

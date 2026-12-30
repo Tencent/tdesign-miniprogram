@@ -14,10 +14,6 @@
   margin: 22rpx 0;
 }
 
-.swiper-switch .t-switch__label {
-  display: none;
-}
-
 .cell {
   padding: 10rpx 0;
   font-size: 28rpx;
@@ -39,10 +35,6 @@
 
 .cell .swiper-slider {
   margin: 32rpx 0;
-}
-
-.swiper-box-vertical .item {
-  line-height: 400rpx;
 }
 
 .swiper-box-option {

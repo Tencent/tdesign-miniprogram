@@ -2,9 +2,7 @@
   <view>
     <t-toast ref="t-toast" />
 
-    <view class="box">
-      <t-button theme="primary" size="large" variant="outline" block @click="handleToast"> 禁止滑动和点击 </t-button>
-    </view>
+    <t-button theme="primary" size="large" variant="outline" block @click="handleToast"> 禁止滑动和点击 </t-button>
   </view>
 </template>
 

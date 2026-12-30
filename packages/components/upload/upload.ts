@@ -235,8 +235,8 @@ export default class Upload extends SuperComponent {
     return {
       // list 布局使用非拖拽态的 list-item 选择器获取尺寸（因为拖拽态 DOM 尚未渲染）
       // grid 布局使用 grid-item 选择器（grid/grid-item 在两种态下都存在）
-      itemSelector: isListTheme ? `.${classPrefix}__list-item` : `.${classPrefix} >>> .t-grid-item`,
-      wrapSelector: isListTheme ? `.${classPrefix}__list` : `.${classPrefix} >>> .t-grid`,
+      itemSelector: isListTheme ? `.${classPrefix}__list-item` : `.${classPrefix} >>> .${prefix}-grid-item`,
+      wrapSelector: isListTheme ? `.${classPrefix}__list` : `.${classPrefix} >>> .${prefix}-grid`,
     };
   }
 

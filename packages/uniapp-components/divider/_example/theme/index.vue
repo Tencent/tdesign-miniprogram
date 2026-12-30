@@ -31,10 +31,6 @@ export default {
   line-height: 40rpx;
 }
 
-.demo-5 {
-  margin: 0 32rpx;
-}
-
 /* 兼容skyline写法，后续skyline支持border-top后可删除 */
 .skyline-dashed {
   border-style: unset !important;

@@ -1,6 +1,6 @@
 <template>
   <view class="skyline">
-    <t-demo-navbar custom-class="block" title="Input" />
+    <t-demo-navbar title="Input" />
     <scroll-view scroll-y type="list" class="scroll-view">
       <view class="input-example">
         <view class="demo-title"> Input 输入框 </view>

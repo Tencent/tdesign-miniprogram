@@ -225,29 +225,30 @@ export default {
 };
 </script>
 <style scoped src="./button.css"></style>
-<style scoped>
+<style scoped lang="less">
+@import '../common/style/base.less';
 /* #ifdef MP-QQ */
 /* 适配 qq 小程序 */
-.t-button--outline {
+.@{prefix}-button--outline {
   border-style: solid;
   border-width: 1px;
 }
-.t-button--ghost {
+.@{prefix}-button--ghost {
   border-style: solid;
   border-width: 1px;
 }
 /* #endif */
 
 /* #ifdef H5 || MP-WEIXIN */
-:deep(.t-button__loading) + .t-button__content:not(:empty) {
+:deep(.@{prefix}-button__loading) + .@{prefix}-button__content:not(:empty) {
   margin-left: 8rpx;
 }
-:deep(.t-button__icon) + .t-button__content:not(:empty) {
+:deep(.@{prefix}-button__icon) + .@{prefix}-button__content:not(:empty) {
   margin-left: 8rpx;
 }
 /* #endif */
 
-.t-button {
+.@{prefix}-button {
   /* support my-alipay */
   margin-left: auto;
   margin-right: auto;

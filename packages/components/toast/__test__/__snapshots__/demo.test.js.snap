@@ -5,55 +5,51 @@ exports[`Toast Toast base demo works fine 1`] = `
   <t-toast
     id="t-toast"
   />
-  <wx-view
-    class="box"
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showText"
   >
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showText"
-    >
-      纯文本
-    </t-button>
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showMultiText"
-    >
-      多行文字
-    </t-button>
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showHorizontalText"
-    >
-      带横向图标
-    </t-button>
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showVerticalText"
-    >
-      带竖向图标
-    </t-button>
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showLoading"
-    >
-      加载状态
-    </t-button>
-  </wx-view>
+    纯文本
+  </t-button>
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showMultiText"
+  >
+    多行文字
+  </t-button>
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showHorizontalText"
+  >
+    带横向图标
+  </t-button>
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showVerticalText"
+  >
+    带竖向图标
+  </t-button>
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showLoading"
+  >
+    加载状态
+  </t-button>
 </base>
 `;
 
@@ -63,28 +59,24 @@ exports[`Toast Toast close demo works fine 1`] = `
     id="t-toast"
   />
   <wx-view
-    class="box"
+    class="toast-example"
   >
-    <wx-view
-      class="toast-example"
+    <t-button
+      size="large"
+      theme="primary"
+      variant="outline"
+      bind:tap="handleShow"
     >
-      <t-button
-        size="large"
-        theme="primary"
-        variant="outline"
-        bind:tap="handleShow"
-      >
-        显示提示
-      </t-button>
-      <t-button
-        size="large"
-        theme="primary"
-        variant="outline"
-        bind:tap="handleHide"
-      >
-        关闭提示
-      </t-button>
-    </wx-view>
+      显示提示
+    </t-button>
+    <t-button
+      size="large"
+      theme="primary"
+      variant="outline"
+      bind:tap="handleHide"
+    >
+      关闭提示
+    </t-button>
   </wx-view>
 </close>
 `;
@@ -94,19 +86,15 @@ exports[`Toast Toast cover demo works fine 1`] = `
   <t-toast
     id="t-toast"
   />
-  <wx-view
-    class="box"
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="handleToast"
   >
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="handleToast"
-    >
-      禁止滑动和点击
-    </t-button>
-  </wx-view>
+    禁止滑动和点击
+  </t-button>
 </cover>
 `;
 
@@ -115,36 +103,32 @@ exports[`Toast Toast theme demo works fine 1`] = `
   <t-toast
     id="t-toast"
   />
-  <wx-view
-    class="box"
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showSuccessToast"
   >
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showSuccessToast"
-    >
-      成功提示
-    </t-button>
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showWarningToast"
-    >
-      警告提示
-    </t-button>
-    <t-button
-      block="{{true}}"
-      size="large"
-      theme="primary"
-      variant="outline"
-      bind:tap="showErrorToast"
-    >
-      错误提示
-    </t-button>
-  </wx-view>
+    成功提示
+  </t-button>
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showWarningToast"
+  >
+    警告提示
+  </t-button>
+  <t-button
+    block="{{true}}"
+    size="large"
+    theme="primary"
+    variant="outline"
+    bind:tap="showErrorToast"
+  >
+    错误提示
+  </t-button>
 </theme>
 `;

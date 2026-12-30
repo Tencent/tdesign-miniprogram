@@ -462,8 +462,9 @@ export default {
 };
 </script>
 <style scoped src="./calendar.css"></style>
-<style scoped>
-.t-calendar-switch-mode--none > .t-calendar__months {
+<style scoped lang="less">
+@import '../common/style/base.less';
+.@{prefix}-calendar-switch-mode--none > .@{prefix}-calendar__months {
   /* support mp-alipay */
   width: 100%;
 }

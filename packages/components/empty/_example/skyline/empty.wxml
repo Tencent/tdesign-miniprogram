@@ -1,5 +1,5 @@
 <view class="skyline">
-  <t-navbar class="demo-navbar" title="Empty" leftArrow />
+  <t-navbar class="demo-navbar" title="Empty" leftArrow placeholder />
   <scroll-view scroll-y type="list" class="scroll-view">
     <view class="demo">
       <view class="demo-title">Empty 空状态</view>
