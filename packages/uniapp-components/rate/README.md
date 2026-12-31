@@ -28,6 +28,8 @@ import TRate from '@tdesign/uniapp/rate/rate.vue';
 
 自定义评分数量
 
+`count` 控制图标数量。用 5 颗星表示 10 分时，开启 `allow-half`，将业务分数除以 2 传给 `value`，再将 `change` 事件返回的 `value` 乘以 2 保存。例如，7 分显示为 3.5 颗星。
+
 {{ count }}
 
 带描述评分
