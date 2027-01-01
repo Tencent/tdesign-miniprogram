@@ -145,7 +145,8 @@ export default {
       add(a, b) {
         const maxLen = Math.max(this.getLen(a), this.getLen(b));
         const base = 10 ** maxLen;
-        const result = Math.round(a * base + b * base) / base;
+        // 仅输入负号或小数点时不是有效数字，按 0 处理
+        const result = Math.round((Number(a) || 0) * base + b * base) / base;
         // 保留运算涉及的最大小数位数，避免精度信息丢失
         return maxLen > 0 ? result.toFixed(maxLen) : result;
       },
@@ -154,8 +155,9 @@ export default {
         const { min, max, step } = this;
         // 使用字符串形式计算小数位数，避免数字隐式转换导致末尾0丢失
         const len = Math.max(this.getLen(step), this.getLen(String(value)));
+        const num = Number(value) || 0;
         // 超过边界取边界值
-        return Math.max(Math.min(max, value, Number.MAX_SAFE_INTEGER), min, Number.MIN_SAFE_INTEGER).toFixed(len);
+        return Math.max(Math.min(max, num, Number.MAX_SAFE_INTEGER), min, Number.MIN_SAFE_INTEGER).toFixed(len);
       },
 
       setValue(value) {
@@ -192,7 +194,9 @@ export default {
       },
 
       filterIllegalChar(value) {
-        const v = String(value).replace(/[^0-9.]/g, '');
+        // min 小于 0 时，保留开头的负号
+        const illegalChar = this.min < 0 ? /[^0-9.-]|(?!^)-/g : /[^0-9.]/g;
+        const v = String(value).replace(illegalChar, '');
         const indexOfDot = v.indexOf('.');
         if (this.integer && indexOfDot !== -1) {
           return v.split('.')[0];

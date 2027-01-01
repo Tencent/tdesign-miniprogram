@@ -280,5 +280,89 @@ describe('stepper', () => {
         value: 88,
       });
     });
+
+    it(': input with negative min', async () => {
+      const handleBlur = jest.fn();
+      const handleChange = jest.fn();
+      const id = simulate.load({
+        template: `<t-stepper
+        class="base"
+        value="{{value}}"
+        min="{{min}}"
+        max="{{max}}"
+        integer="{{integer}}"
+        bind:blur="handleBlur"
+        bind:change="handleChange"
+        ></t-stepper>`,
+        data: {
+          value: -3,
+          min: -10,
+          max: 10,
+          integer: true,
+        },
+        methods: {
+          handleBlur,
+          handleChange,
+        },
+        usingComponents: {
+          't-stepper': stepper,
+        },
+      });
+      const comp = simulate.render(id);
+      comp.attach(document.createElement('parent-wrapper'));
+
+      const { instance } = comp.querySelector('.base');
+      const $input = comp.querySelector('.base >>> .t-stepper__input');
+      const $plus = comp.querySelector('.base >>> .t-stepper__plus');
+
+      // 仅聚焦再失焦，未修改内容，值保持不变
+      $input.dispatchEvent('blur', { detail: { value: '-3' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe(-3);
+      expect(handleBlur.mock.calls[0][0].detail).toStrictEqual({ value: '-3' });
+      expect(handleChange).toHaveBeenCalledTimes(0);
+
+      // 输入负数
+      $input.dispatchEvent('input', { detail: { value: '-5' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe(-5);
+      $input.dispatchEvent('blur', { detail: { value: '-5' } });
+      await simulate.sleep(0);
+      expect(handleChange).toHaveBeenCalledTimes(1);
+      expect(handleChange.mock.calls[0][0].detail).toStrictEqual({ value: -5 });
+
+      // 仅保留开头的负号
+      $input.dispatchEvent('input', { detail: { value: '-5-3' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe(-53);
+
+      // 仅输入负号，失焦前点击加号或直接失焦，均按 0 处理
+      $input.dispatchEvent('input', { detail: { value: '-' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe('-');
+      $plus.dispatchEvent('tap');
+      await simulate.sleep(0);
+      expect(handleChange.mock.calls[1][0].detail).toStrictEqual({ value: 1 });
+      $input.dispatchEvent('input', { detail: { value: '-' } });
+      await simulate.sleep(0);
+      $input.dispatchEvent('blur', { detail: { value: '-' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe(0);
+
+      // 支持小数时，仅输入小数点也按 0 处理
+      comp.setData({ integer: false });
+      $input.dispatchEvent('input', { detail: { value: '.' } });
+      await simulate.sleep(0);
+      $input.dispatchEvent('blur', { detail: { value: '.' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe(0);
+      expect(handleBlur.mock.calls[3][0].detail).toStrictEqual({ value: '0' });
+
+      // min 不小于 0 时，负号仍被过滤
+      comp.setData({ min: 0 });
+      $input.dispatchEvent('input', { detail: { value: '-5' } });
+      await simulate.sleep(0);
+      expect(instance.data.currentValue).toBe(5);
+    });
   });
 });
