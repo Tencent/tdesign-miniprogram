@@ -53,7 +53,7 @@
           :placeholder-class="
             tools.cls(classPrefix + '__placeholder', [['disabled', disabled]]) + ' ' + placeholderClass
           "
-          :value="dataValue"
+          :value="renderValue"
           :password="type === 'password'"
           :type="type === 'password' ? 'text' : type"
           :focus="focus"
@@ -192,6 +192,7 @@ export default {
       'update:value',
     ],
     data() {
+      const value = coalesce(this.value, this.defaultValue);
       return {
         prefix,
         classPrefix: name,
@@ -199,7 +200,8 @@ export default {
         showClearIcon: true,
         tools,
 
-        dataValue: coalesce(this.value, this.defaultValue),
+        dataValue: value,
+        renderValue: value,
       };
     },
     watch: {
@@ -230,9 +232,13 @@ export default {
 
       value: {
         handler(v) {
+          // 值来自组件自身输入时，保留 updateValue 的回显流程，避免原生输入框停留在未截断的内容
+          if (v !== this.dataValue) {
+            this.renderValue = v;
+          }
           this.dataValue = v;
           nextTick().then(() => {
-            this.dataValue = v;
+            this.renderValue = v;
 
             if (this[RELATION_MAP.FormKey] && this[RELATION_MAP.FormKey].onValueChange) {
               this[RELATION_MAP.FormKey].onValueChange(v);
@@ -250,29 +256,22 @@ export default {
     methods: {
       getInputClass,
       updateValue(value) {
-        // this.rawValue = value;
-        this.dataValue = value;
-
         const { allowInputOverMax, maxcharacter, maxlength } = this;
+        let inputValue = value;
+        let count = isDef(value) ? String(value).length : 0;
+
         if (!allowInputOverMax && maxcharacter && maxcharacter > 0 && !Number.isNaN(maxcharacter)) {
-          const { length, characters } = getCharacterLength('maxcharacter', value, maxcharacter);
-          nextTick().then(() => {
-            this.dataValue = characters;
-          });
-          this.count = length;
+          ({ characters: inputValue, length: count } = getCharacterLength('maxcharacter', value, maxcharacter));
         } else if (!allowInputOverMax && maxlength && maxlength > 0 && !Number.isNaN(maxlength)) {
-          const { length, characters } = getCharacterLength('maxlength', value, maxlength);
-          nextTick().then(() => {
-            this.dataValue = characters;
-          });
-          this.count = length;
-        } else {
-          nextTick().then(() => {
-            this.dataValue = value;
-          });
-          this.dataValue = value;
-          this.count = isDef(value) ? String(value).length : 0;
+          ({ characters: inputValue, length: count } = getCharacterLength('maxlength', value, maxlength));
         }
+
+        this.dataValue = inputValue;
+        this.count = count;
+        this.renderValue = value;
+        nextTick().then(() => {
+          this.renderValue = inputValue;
+        });
       },
 
       updateClearIconVisible(value = false) {
